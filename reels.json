@@ -642,6 +642,25 @@
         "switching off heater",
         "fan drying clothes"
       ]
+    },
+    "124_rice_freeze": {
+      "date": "2026-11-29",
+      "sha": "a0c749cdd95c5e29",
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [
+        "out/124_rice_freeze/photos/00.jpg",
+        null,
+        null,
+        "out/124_rice_freeze/photos/03.jpg",
+        "out/124_rice_freeze/photos/04.jpg"
+      ],
+      "queries": [
+        "cooked rice bowl",
+        "rice portion container",
+        "flat rice wrap",
+        "freezer food containers",
+        "microwave heating food"
+      ]
     }
   },
   "approved": {
