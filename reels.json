@@ -645,13 +645,13 @@
     },
     "124_rice_freeze": {
       "date": "2026-11-29",
-      "sha": "a0c749cdd95c5e29",
+      "sha": "e35b654ea37e1631",
       "music": "atlasaudio-happy-ukulele-617574.mp3",
       "photos": [
         "out/124_rice_freeze/photos/00.jpg",
         null,
         null,
-        "out/124_rice_freeze/photos/03.jpg",
+        null,
         "out/124_rice_freeze/photos/04.jpg"
       ],
       "queries": [
