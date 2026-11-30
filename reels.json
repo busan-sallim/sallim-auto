@@ -706,6 +706,25 @@
         "buttoned coat hanging",
         "closet coats spaced"
       ]
+    },
+    "127_doorlock_battery": {
+      "date": "2026-11-30",
+      "sha": "ef13b5eeabd39173",
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [
+        "out/127_doorlock_battery/photos/00.jpg",
+        "out/127_doorlock_battery/photos/01.jpg",
+        "out/127_doorlock_battery/photos/02.jpg",
+        "out/127_doorlock_battery/photos/03.jpg",
+        null
+      ],
+      "queries": [
+        "digital door lock",
+        "cold winter door",
+        "door lock low battery",
+        "aa batteries",
+        "door lock keypad"
+      ]
     }
   },
   "approved": {
