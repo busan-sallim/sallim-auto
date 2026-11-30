@@ -661,6 +661,25 @@
         "freezer food containers",
         "microwave heating food"
       ]
+    },
+    "125_shower_filter": {
+      "date": "2026-11-30",
+      "sha": "22d27b5f1ceb3e68",
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [
+        "out/125_shower_filter/photos/00.jpg",
+        "out/125_shower_filter/photos/01.jpg",
+        null,
+        "out/125_shower_filter/photos/03.jpg",
+        "out/125_shower_filter/photos/04.jpg"
+      ],
+      "queries": [
+        "shower head",
+        "shower filter cartridge",
+        "dirty water filter",
+        "shower head install",
+        "bathroom shower"
+      ]
     }
   },
   "approved": {
