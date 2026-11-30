@@ -101,7 +101,8 @@ jobs:
           git config user.email "sallim-bot@users.noreply.github.com"
           git add out/
           git commit -m "카드 이미지: ${{ steps.pick.outputs.stem }}" || true
-          git push
+          # 2026-11-30 주간 점검: 다른 작업이 먼저 올리면 push 가 막혀 11/24 카드가 빠짐 → 받아 합친 뒤 올리기(3번까지)
+          ok=; for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && ok=1 && break; sleep 7; done; [ -n "$ok" ]
 
       - name: 인스타·스레드 발행
         if: steps.pick.outputs.stem != '' && !inputs.dry_run
@@ -116,7 +117,7 @@ jobs:
           python scripts/build_links.py   # 프로필 링크 모음 페이지 갱신
           git add published.json docs/
           git commit -m "발행 기록: ${{ steps.pick.outputs.stem }}" || true
-          git push
+          ok=; for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && ok=1 && break; sleep 7; done; [ -n "$ok" ]
 
       # 2026-11-09 주간 점검: 깃허브 예약이 5~6시간씩 늦게 돌아 스레드 밤 슬롯(21~24시)이 한 번도 안 나감
       #   → 카드뉴스를 올린 이 실행이 21:05까지 기다렸다가 같은 카드를 스레드 밤 글로 올린다 (시간·횟수는 그대로)
