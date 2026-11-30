@@ -61,8 +61,22 @@ def save(d: dict):
     REELS_LOG.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+# 2026-11-30 클로드 운영 결정(사용자 위임): 릴스 하루 1개 → 2개. 두 번째는 첫 번째보다 5시간 뒤부터.
+#   근거: 릴스 도달 글당 약 110명 = 카드(약 9명)의 12배, 6주째 글당 도달은 그대로라 '올리는 수'가 팔로워 유입을 정함
+PER_DAY, GAP_HOURS = 2, 5
+
+
 def made_today() -> bool:
-    return any(r.get("date") == today() and (r.get("instagram") or r.get("threads")) for r in load()["posts"].values())
+    """True = 지금은 올리지 않음 (오늘 몫을 다 올렸거나, 직전 릴스와 간격이 짧음)"""
+    todays = [r for r in load()["posts"].values() if r.get("date") == today() and (r.get("instagram") or r.get("threads"))]
+    if len(todays) >= PER_DAY:
+        return True
+    if not todays:
+        return False
+    last = max((r.get("at") or 0) for r in todays)
+    if not last:  # 시각 기록이 없던 예전 기록: 저녁 6시 이후에만 두 번째를 올림
+        return datetime.datetime.now(ZoneInfo("Asia/Seoul")).hour < 18
+    return time.time() - last < GAP_HOURS * 3600
 
 
 def score(stem: str) -> float:
@@ -343,6 +357,7 @@ def publish(stem: str):
         except Exception as e:
             errors.append(f"스레드 영상 실패: {e}")
     rec["date"] = today()
+    rec["at"] = int(time.time())
     rec["music"] = d["prepared"].get(stem, {}).get("music")
     if rec.get("instagram") or rec.get("threads"):
         d["music"]["last"] = rec["music"]

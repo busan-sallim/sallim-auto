@@ -44,7 +44,9 @@ LEFT, RIGHT_SAFE = 90, 150          # 오른쪽은 인스타 버튼 자리라 �
 TEXT_W = W - LEFT - RIGHT_SAFE
 BPM = 100
 BEAT = 60 / BPM                     # 0.6초
-HOOK_BEATS, SLIDE_BEATS, END_BEATS = 5, 6, 5   # 3.0초 / 장당 3.6초 / 3.0초
+# 2026-11-30 클로드 운영 결정: 평균 시청 3.0초인데 훅이 3.0초라 본문을 보기 전에 넘김 → 훅 1.2초, 장당 3.0초, 마무리 1.8초
+#   (4장 기준 24초 → 15초. 짧을수록 끝까지 보는 비율·다시 보기가 늘어 공식 신호 '시청 시간·유지율'에 유리)
+HOOK_BEATS, SLIDE_BEATS, END_BEATS = 2, 5, 3   # 1.2초 / 장당 3.0초 / 1.8초
 
 
 # ---------- 이징(속도 변화) ----------
@@ -307,9 +309,9 @@ def draw_hook(fr, sc, lt):
         pad = 18
         d.rounded_rectangle((x - pad, y - 6, x + lay.width + pad, y + sc.lh - 22), 18, fill=MUSTARD)
         paste(fr, lay, x, y, 1.0, s)
-    # 제목: 0.7초부터 아래에서 올라옴
+    # 제목: 0.25초부터 아래에서 올라옴 (훅이 1.2초로 짧아져 앞당김)
     for k, lay in enumerate(sc.title):
-        q = ease_out_cubic(progress(lt, 0.7 + k * 0.08, 0.4))
+        q = ease_out_cubic(progress(lt, 0.25 + k * 0.08, 0.3))
         paste(fr, lay, LEFT, sc.title_y + k * 84 + 30 * (1 - q), q)
 
 
@@ -394,7 +396,7 @@ def draw_end(fr, sc, lt):
     d = ImageDraw.Draw(fr)
     d.rectangle((0, 0, W, H), fill=INK)
     # 책갈피 아이콘 (저장 버튼 모양) 통통
-    q = progress(lt, 0.3, 0.45)
+    q = progress(lt, 0.1, 0.35)
     if q > 0:
         s = ease_out_back(q, 2.5)
         bob = math.sin(max(0, lt - 0.75) * math.tau / (BEAT * 2)) * 10
@@ -402,13 +404,13 @@ def draw_end(fr, sc, lt):
         d.polygon([(bx, by), (bx + bw, by), (bx + bw, by + bh), (bx + bw / 2, by + bh * 0.72), (bx, by + bh)], fill=MUSTARD)
     y = 790
     for k, lay in enumerate(sc.lines):
-        q = progress(lt, 0.45 + k * BEAT / 2, 0.3)
+        q = progress(lt, 0.15 + k * 0.15, 0.25)
         if q > 0:
             paste(fr, lay, LEFT, y + 40 * (1 - ease_out_cubic(q)), min(1, q * 3), 0.6 + 0.4 * ease_out_back(q, 2))
         y += 120 + 26
-    u = ease_out_cubic(progress(lt, 1.6, 0.35))
+    u = ease_out_cubic(progress(lt, 0.7, 0.3))
     d.rectangle((LEFT, y + 30, LEFT + int(170 * u), y + 42), fill=MUSTARD)
-    q = ease_out_cubic(progress(lt, 1.8, 0.4))
+    q = ease_out_cubic(progress(lt, 0.8, 0.3))
     paste(fr, sc.sub1, LEFT, y + 90 + 20 * (1 - q), q)
     paste(fr, sc.sub2, LEFT, y + 160 + 20 * (1 - q), q)
 
