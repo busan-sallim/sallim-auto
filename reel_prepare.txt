@@ -1,2 +1,1 @@
-126_coat_hanger
-pick=0=1,1=-,2=0,3=1,4=3
+127_doorlock_battery
