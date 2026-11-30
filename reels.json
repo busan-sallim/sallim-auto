@@ -725,6 +725,27 @@
         "aa batteries",
         "door lock keypad"
       ]
+    },
+    "128_kettle_scale": {
+      "date": "2026-11-30",
+      "sha": "45319255025d4c4d",
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [
+        "out/128_kettle_scale/photos/00.jpg",
+        null,
+        null,
+        "out/128_kettle_scale/photos/03.jpg",
+        "out/128_kettle_scale/photos/04.jpg",
+        "out/128_kettle_scale/photos/05.jpg"
+      ],
+      "queries": [
+        "electric kettle",
+        "limescale kettle bottom",
+        "citric acid powder",
+        "kettle boiling",
+        "rinsing kettle sink",
+        "cleaning products bottles"
+      ]
     }
   },
   "approved": {
