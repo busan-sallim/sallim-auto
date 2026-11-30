@@ -680,6 +680,25 @@
         "shower head install",
         "bathroom shower"
       ]
+    },
+    "126_coat_hanger": {
+      "date": "2026-11-30",
+      "sha": "a0cad93a48b7f258",
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [
+        "out/126_coat_hanger/photos/00.jpg",
+        null,
+        "out/126_coat_hanger/photos/02.jpg",
+        "out/126_coat_hanger/photos/03.jpg",
+        "out/126_coat_hanger/photos/04.jpg"
+      ],
+      "queries": [
+        "coat on hanger",
+        "wire hanger",
+        "wooden wide hanger",
+        "buttoned coat hanging",
+        "closet coats spaced"
+      ]
     }
   },
   "approved": {
