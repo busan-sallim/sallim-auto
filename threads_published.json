@@ -453,5 +453,12 @@
     "slot": "morning",
     "kind": "own",
     "at": 1796078729
+  },
+  "044_curtain_hook": {
+    "id": "18415660540092538",
+    "date": "2026-12-01",
+    "slot": "lunch",
+    "kind": "own",
+    "at": 1796092349
   }
 }
