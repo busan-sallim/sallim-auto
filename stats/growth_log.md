@@ -46,3 +46,10 @@
 | 1 (11/16) | 76 | 18 | 7 | 104 | 3.0 | 2 |
 | 2 (11/23) | 75 | 21 | 5 | 110 | 2.5 | 0 |
 | 3 (11/30) | 74 | 22 | 6 | 112 | 3.0 | 1 |
+
+## 2026-12-01 1단계 착수 (영상 클립 + 합성 목소리)
+- 만든 것: `voice_preview.txt` → `.github/workflows/voice_preview.yml` (미리보기 전용, 발행 안 함). 원고별 대본 `voice/<원고>.json`, `scripts/voice_tts.py`·`reel_voice.py`
+- 목소리: Supertonic(무료, 깃허브 안에서 계산, 코드 버전 고정). SkillSpector 검사 0/100 SAFE(`review/voice/supertonic_scan.md`). 화면 'AI 음성' 표시, 발행 캡션에도 표시해야 함
+- 유료 AI 영상 생성: 안 씀 (돈 대비 근거 없음)
+- 첫 미리보기 `docs/preview/voice_129_potato_onion.mp4` 20초: 장면 6개 중 영상 1·사진 5. 픽사베이에 보관법 장면 영상이 거의 없음 → 다음 원고는 손동작이 있는 소재(닦기·접기·자르기)를 먼저 고른다
+- 남은 것: 목소리 듣고 확정 → 발행·승인 흐름에 연결 (첫 발행 12/7까지)
