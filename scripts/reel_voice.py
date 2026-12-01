@@ -39,7 +39,7 @@ def candidates(stem: str):
     spec = spec_of(stem)
     scenes = spec["scenes"]
     tw, th, lw = 300, 170, 300
-    canvas = Image.new("RGB", (lw + PER_SCENE * tw, len(scenes) * (th + 10)), "white")
+    canvas = Image.new("RGB", (lw + PER_SCENE * tw, 2 * len(scenes) * (th + 10)), "white")
     d = ImageDraw.Draw(canvas)
     f, fn = reel.card_font("Medium", 20), reel.card_font("Black", 34)
     found = []
@@ -57,7 +57,7 @@ def candidates(stem: str):
                         if len(picks) < PER_SCENE:
                             picks.append(h)
                         break
-        y = i * (th + 10)
+        y = 2 * i * (th + 10)
         for j, ln in enumerate(reel.wrap(d, f"[{i}] {sc['say']}", f, lw - 16)[:6]):
             d.text((8, y + 6 + j * 26), ln, font=f, fill=(20, 20, 20))
         for k, h in enumerate(picks):
@@ -69,8 +69,18 @@ def candidates(stem: str):
                 canvas.paste(reel.cover(im, tw - 6, th - 6), (x + 3, y + 3))
             d.rectangle((x + 3, y + 3, x + 48, y + 46), fill=(232, 163, 61))
             d.text((x + 14, y + 2), str(k), font=fn, fill=(20, 20, 20))
-        found.append([{"id": h["id"], "tags": h.get("tags", ""), "sec": h.get("duration")} for h in picks])
-        print(i, len(picks))
+        row = [{"id": h["id"], "tags": h.get("tags", ""), "sec": h.get("duration")} for h in picks]
+        row += [None] * (PER_SCENE - len(row))
+        # 둘째 줄: 사진 후보 (맞는 영상이 없는 장면은 사진에 움직임을 준다). 번호 6~11
+        for k, c in enumerate(media.pixabay_candidates(sc["photo"], PER_SCENE, hook=(i == 0))):
+            x, py = lw + k * tw, y + th + 10
+            im = Image.open(io.BytesIO(requests.get(c["thumb"], headers=media.UA, timeout=60).content))
+            canvas.paste(reel.cover(im, tw - 6, th - 6), (x + 3, py + 3))
+            d.rectangle((x + 3, py + 3, x + 66, py + 46), fill=(90, 190, 255))
+            d.text((x + 12, py + 2), str(k + PER_SCENE), font=fn, fill=(20, 20, 20))
+            row.append({"id": c["id"], "tags": c["tags"], "photo": True})
+        found.append(row)
+        print(i, len(picks), len(row) - PER_SCENE)
     out = ROOT / "review" / "voice"
     out.mkdir(parents=True, exist_ok=True)
     canvas.save(out / f"{stem}_cands.jpg", quality=85)
@@ -120,7 +130,11 @@ def render(stem: str, picks: str, wavdir: Path):
     ff = reel.FFMPEG
     parts, clips = [], {}
     for i, sc in enumerate(spec["scenes"]):
-        vid = cands[i][chosen[i]]["id"]
+        item = cands[i][chosen[i]]
+        vid, still = item["id"], bool(item.get("photo"))
+        if vid not in clips and still:
+            clips[vid] = work / f"photo_{vid}.jpg"
+            clips[vid].write_bytes(requests.get(media.pixabay_by_id(vid), headers=media.UA, timeout=180).content)
         if vid not in clips:
             v = api(id=vid)[0]["videos"]
             url = next(v[k]["url"] for k in ("large", "medium", "small") if v.get(k, {}).get("url"))
@@ -131,7 +145,8 @@ def render(stem: str, picks: str, wavdir: Path):
         dur = seconds(wav) + lead + 0.18
         lines = sc["show"]
         total = sum(len(x) for x in lines)
-        cmd = [ff, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(clips[vid]), "-i", str(work / "label.png")]
+        src = ["-loop", "1", "-framerate", str(FPS)] if still else ["-stream_loop", "-1"]
+        cmd = [ff, "-y", "-loglevel", "error", *src, "-i", str(clips[vid]), "-i", str(work / "label.png")]
         t, spans = 0.0, []
         for k, line in enumerate(lines):  # 글자 수에 비례해 말과 맞춰 한 줄씩 쌓는다
             png = work / f"cap_{i}_{k}.png"
@@ -142,8 +157,9 @@ def render(stem: str, picks: str, wavdir: Path):
         cmd += ["-i", str(wav)]
         top = 1180 - 90 * len(lines)
         # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
+        zoom = 0.16 if still else 0.07  # 사진은 더 크게 움직인다
         fc = (f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-              f"scale=w='{W}*(1+0.07*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.07:saturation=1.08,setsar=1[v0];"
+              f"scale=w='{W}*(1+{zoom}*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.07:saturation=1.08,setsar=1[v0];"
               f"[v0][1:v]overlay=0:0[v1]")
         last = "v1"
         for k in range(len(lines)):

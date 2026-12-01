@@ -1,12 +1,85 @@
 {
-  "voice": "F1",
-  "speed": 1.15,
-  "scenes": [
-    {"say": "감자 옆에 양파, 아직 두세요?", "show": ["감자 옆에 양파", "아직 두세요?"], "videos": ["onion potato", "potatoes", "onions"]},
-    {"say": "붙여 두면 서로 빨리 무르거나 싹이 날 수 있어요.", "show": ["붙여 두면 서로", "빨리 무르거나", "싹이 날 수 있어요"], "videos": ["onion", "onions market", "vegetables basket"]},
-    {"say": "감자는 어둡고 서늘한 곳에 둬요.", "show": ["감자는", "어둡고 서늘한 곳"], "videos": ["potatoes", "potato harvest", "potato sack"]},
-    {"say": "양파는 망에 담아 바람 통하는 곳에 둬요.", "show": ["양파는 망에 담아", "바람 통하는 곳"], "videos": ["onions", "onion harvest", "onion drying"]},
-    {"say": "감자 싹과 초록색 부분은 넉넉히 도려내세요.", "show": ["싹과 초록 부분은", "넉넉히 도려내기"], "videos": ["peeling potato", "cutting potato", "potato sprout"]},
-    {"say": "저장해 두고, 장 본 날 꺼내 보세요.", "show": ["저장해 두고", "장 본 날 꺼내 보기"], "videos": ["kitchen vegetables", "grocery vegetables", "kitchen cooking"]}
-  ]
+ "voice": "F1",
+ "speed": 1.15,
+ "scenes": [
+  {
+   "say": "감자 옆에 양파, 아직 두세요?",
+   "show": [
+    "감자 옆에 양파",
+    "아직 두세요?"
+   ],
+   "videos": [
+    "onion potato",
+    "potatoes",
+    "onions"
+   ],
+   "photo": "potatoes and onions"
+  },
+  {
+   "say": "붙여 두면 서로 빨리 무르거나 싹이 날 수 있어요.",
+   "show": [
+    "붙여 두면 서로",
+    "빨리 무르거나",
+    "싹이 날 수 있어요"
+   ],
+   "videos": [
+    "onion",
+    "onions market",
+    "vegetables basket"
+   ],
+   "photo": "potatoes onions basket"
+  },
+  {
+   "say": "감자는 어둡고 서늘한 곳에 둬요.",
+   "show": [
+    "감자는",
+    "어둡고 서늘한 곳"
+   ],
+   "videos": [
+    "potatoes",
+    "potato harvest",
+    "potato sack"
+   ],
+   "photo": "potatoes sack"
+  },
+  {
+   "say": "양파는 망에 담아 바람 통하는 곳에 둬요.",
+   "show": [
+    "양파는 망에 담아",
+    "바람 통하는 곳"
+   ],
+   "videos": [
+    "onions",
+    "onion harvest",
+    "onion drying"
+   ],
+   "photo": "onions net bag"
+  },
+  {
+   "say": "감자 싹과 초록색 부분은 넉넉히 도려내세요.",
+   "show": [
+    "싹과 초록 부분은",
+    "넉넉히 도려내기"
+   ],
+   "videos": [
+    "peeling potato",
+    "cutting potato",
+    "potato sprout"
+   ],
+   "photo": "sprouting potato"
+  },
+  {
+   "say": "저장해 두고, 장 본 날 꺼내 보세요.",
+   "show": [
+    "저장해 두고",
+    "장 본 날 꺼내 보기"
+   ],
+   "videos": [
+    "kitchen vegetables",
+    "grocery vegetables",
+    "kitchen cooking"
+   ],
+   "photo": "vegetables shopping bag"
+  }
+ ]
 }
