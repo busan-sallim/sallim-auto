@@ -18,7 +18,8 @@ style = tts.get_voice_style(voice_name=spec.get("voice", "F1"))
 for i, sc in enumerate(spec["scenes"]):
     # pitch > 1 = 높은 목소리: 느리게 만든 뒤 그만큼 빨리 감아 말 속도는 유지 (2026-12-01 사용자가 고른 4번)
     f = float(spec.get("pitch", 1.0))
-    wav, _ = tts.synthesize(sc["say"], voice_style=style, lang="ko", speed=max(0.7, float(spec.get("speed", 1.1)) / f))
+    wav, dur = tts.synthesize(sc["say"], voice_style=style, lang="ko", total_steps=32, speed=max(0.7, float(spec.get("speed", 1.1)) / f))
+    wav = wav[:, : int(float(np.ravel(dur)[0]) * tts.sample_rate)]  # 샘플과 같게 뒤 여백 자르기
     if f != 1.0:
         x = wav[0]
         wav = np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x).astype(x.dtype)[None, :]

@@ -1,6 +1,6 @@
 {
- "voice": "F2",
- "speed": 1.18,
+ "voice": "M5",
+ "speed": 1.22,
  "scenes": [
   {
    "say": "잠깐! 감자랑 양파, 같이 두셨어요?",
@@ -82,5 +82,5 @@
    "photo": "vegetables shopping bag"
   }
  ],
- "pitch": 1.22
+ "pitch": 1.0
 }
