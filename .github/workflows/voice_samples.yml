@@ -1,0 +1,47 @@
+name: 목소리 샘플 (발행 안 함)
+
+on:
+  push:
+    paths: ["voice_samples.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  voice:   # 외부 코드는 여기서만, 열쇠·쓰기 권한 없음
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "git+https://github.com/supertone-inc/supertonic-py@df0f9686dac7fbbde391b759e2ee5286a3737622"
+      - run: python scripts/voice_samples.py tts /tmp/wav
+      - uses: actions/upload-artifact@v4
+        with: { name: wav, path: /tmp/wav }
+
+  video:
+    needs: voice
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt numpy imageio-ffmpeg
+      - name: 프리텐다드 글꼴 받기
+        run: |
+          curl -sSL -o /tmp/p.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
+          unzip -q -o /tmp/p.zip -d /tmp/p
+          mkdir -p fonts
+          for w in Black Bold Medium; do cp "$(find /tmp/p -name "Pretendard-$w.otf" | head -1)" fonts/; done
+      - uses: actions/download-artifact@v4
+        with: { name: wav, path: /tmp/wav }
+      - run: python scripts/voice_samples.py video /tmp/wav
+      - run: |
+          git config user.name "sallim-bot"
+          git config user.email "sallim-bot@users.noreply.github.com"
+          git add docs/preview/voice_samples.mp4
+          git commit -m "목소리 샘플 영상"
+          git pull --rebase -q && git push
