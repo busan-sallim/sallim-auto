@@ -1,0 +1,199 @@
+"""1단계 릴스: 움직이는 영상 클립(픽사베이 무료) + 한국어 합성 목소리 + 말에 맞춰 바뀌는 큰 자막
+
+  python scripts/reel_voice.py candidates <원고>                  장면별 영상 후보 확인표
+  python scripts/reel_voice.py render <원고> <picks> <wav 폴더>    picks 예: 0=1,1=0,2=3 (장면=후보 번호)
+미리보기 전용: docs/preview/ 에만 만들고 어디에도 발행하지 않는다.
+"""
+import io
+import json
+import os
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import media  # noqa: E402
+import reel  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+W, H, FPS = 1080, 1920, 30
+PER_SCENE = 6
+
+
+def spec_of(stem: str) -> dict:
+    return json.loads((ROOT / "voice" / f"{stem}.json").read_text(encoding="utf-8"))
+
+
+def api(**params) -> list:
+    r = requests.get("https://pixabay.com/api/videos/", headers=media.UA, timeout=30,
+                     params={"key": os.environ["PIXABAY_KEY"].strip(), "safesearch": "true", **params})
+    r.raise_for_status()
+    return r.json().get("hits", [])
+
+
+def candidates(stem: str):
+    spec = spec_of(stem)
+    scenes = spec["scenes"]
+    tw, th, lw = 300, 170, 300
+    canvas = Image.new("RGB", (lw + PER_SCENE * tw, len(scenes) * (th + 10)), "white")
+    d = ImageDraw.Draw(canvas)
+    f, fn = reel.card_font("Medium", 20), reel.card_font("Black", 34)
+    found = []
+    for i, sc in enumerate(scenes):
+        seen, picks, queues = set(), [], []
+        for q in sc["videos"]:
+            queues.append([h for h in api(q=q, per_page=30)
+                           if not any(w.strip() in " " + h.get("tags", "").lower().replace(",", " ") + " " for w in media.PEOPLE)])
+        while len(picks) < PER_SCENE and any(queues):  # 검색어를 돌아가며 한 개씩
+            for qu in queues:
+                while qu:
+                    h = qu.pop(0)
+                    if h["id"] not in seen:
+                        seen.add(h["id"])
+                        if len(picks) < PER_SCENE:
+                            picks.append(h)
+                        break
+        y = i * (th + 10)
+        for j, ln in enumerate(reel.wrap(d, f"[{i}] {sc['say']}", f, lw - 16)[:6]):
+            d.text((8, y + 6 + j * 26), ln, font=f, fill=(20, 20, 20))
+        for k, h in enumerate(picks):
+            v = h["videos"]
+            thumb = (v.get("small") or v.get("tiny")).get("thumbnail")
+            x = lw + k * tw
+            if thumb:
+                im = Image.open(io.BytesIO(requests.get(thumb, headers=media.UA, timeout=60).content))
+                canvas.paste(reel.cover(im, tw - 6, th - 6), (x + 3, y + 3))
+            d.rectangle((x + 3, y + 3, x + 48, y + 46), fill=(232, 163, 61))
+            d.text((x + 14, y + 2), str(k), font=fn, fill=(20, 20, 20))
+        found.append([{"id": h["id"], "tags": h.get("tags", ""), "sec": h.get("duration")} for h in picks])
+        print(i, len(picks))
+    out = ROOT / "review" / "voice"
+    out.mkdir(parents=True, exist_ok=True)
+    canvas.save(out / f"{stem}_cands.jpg", quality=85)
+    (out / f"{stem}_cands.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def seconds(wav: Path) -> float:
+    with wave.open(str(wav), "rb") as w:
+        return w.getnframes() / w.getframerate()
+
+
+def caption_png(text: str, hot: bool, out: Path):
+    """큰 흰 글씨 + 검은 테두리. 마지막 줄(hot)은 머스타드 바탕"""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    size = 112
+    while size > 70 and d.textlength(text, font=reel.card_font("Black", size)) > W - 140:
+        size -= 4
+    f = reel.card_font("Black", size)
+    tw = int(d.textlength(text, font=f))
+    im = Image.new("RGBA", (W, size + 90), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    x = (W - tw) // 2
+    if hot:
+        dr.rounded_rectangle((x - 34, 14, x + tw + 34, size + 70), 24, fill=(232, 163, 61, 255))
+        dr.text((x, 22), text, font=f, fill=(34, 34, 34))
+    else:
+        dr.text((x, 22), text, font=f, fill=(255, 255, 255), stroke_width=11, stroke_fill=(12, 12, 12))
+    im.save(out)
+
+
+def label_png(out: Path):
+    f = reel.card_font("Bold", 34)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((48, 150, 48 + int(d.textlength("AI 음성", font=f)) + 36, 208), 14, fill=(0, 0, 0, 130))
+    d.text((66, 157), "AI 음성", font=f, fill=(255, 255, 255))
+    im.save(out)
+
+
+def render(stem: str, picks: str, wavdir: Path):
+    spec = spec_of(stem)
+    cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8"))
+    chosen = {int(a): int(b) for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
+    work = ROOT / "out" / stem / "voice"
+    work.mkdir(parents=True, exist_ok=True)
+    label_png(work / "label.png")
+    ff = reel.FFMPEG
+    parts, clips = [], {}
+    for i, sc in enumerate(spec["scenes"]):
+        vid = cands[i][chosen[i]]["id"]
+        if vid not in clips:
+            v = api(id=vid)[0]["videos"]
+            url = next(v[k]["url"] for k in ("large", "medium", "small") if v.get(k, {}).get("url"))
+            clips[vid] = work / f"clip_{vid}.mp4"
+            clips[vid].write_bytes(requests.get(url, headers=media.UA, timeout=180).content)
+        wav = wavdir / f"{i:02d}.wav"
+        lead = 0.0 if i == 0 else 0.08
+        dur = seconds(wav) + lead + 0.18
+        lines = sc["show"]
+        total = sum(len(x) for x in lines)
+        cmd = [ff, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(clips[vid]), "-i", str(work / "label.png")]
+        t, spans = 0.0, []
+        for k, line in enumerate(lines):  # 글자 수에 비례해 말과 맞춰 한 줄씩 쌓는다
+            png = work / f"cap_{i}_{k}.png"
+            caption_png(line, k == len(lines) - 1, png)
+            cmd += ["-i", str(png)]
+            spans.append(t)
+            t += dur * 0.85 * len(line) / total
+        cmd += ["-i", str(wav)]
+        top = 1180 - 90 * len(lines)
+        # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
+        fc = (f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"scale=w='{W}*(1+0.07*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.07:saturation=1.08,setsar=1[v0];"
+              f"[v0][1:v]overlay=0:0[v1]")
+        last = "v1"
+        for k in range(len(lines)):
+            s = 0.0 if i == 0 and k == 0 else spans[k]  # 첫 화면부터 글이 보인다
+            slide = "0" if i == 0 and k == 0 else f"70*pow(max(0\\,1-(t-{s:.2f})/0.22)\\,3)"
+            fc += f";[{last}][{k + 2}:v]overlay=0:'{top + k * 190}+{slide}':enable='gte(t\\,{s:.2f})'[c{k}]"
+            last = f"c{k}"
+        fc += f";[{len(lines) + 2}:a]adelay={int(lead * 1000)}:all=1,apad,aresample=44100[a]"
+        part = work / f"part_{i}.mp4"
+        cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", str(FPS),
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2", str(part)]
+        subprocess.run(cmd, check=True)
+        parts.append(part)
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
+    joined = work / "joined.mp4"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)], check=True)
+    out = ROOT / "docs" / "preview" / f"voice_{stem}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    track = media.pick_track(None)
+    if track:  # 음악은 목소리 아래에 작게
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(ROOT / "music" / track["file"]),
+                        "-filter_complex", "[1:a]volume=0.14[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "-b:a", "160k",
+                        "-movflags", "+faststart", "-shortest", str(out)], check=True)
+    else:
+        out.write_bytes(joined.read_bytes())
+    # 확인표: 장면마다 처음·끝 화면
+    shots = []
+    start = 0.0
+    for p in parts:
+        probe = subprocess.run([ff, "-i", str(p)], capture_output=True, text=True).stderr
+        h, m, s = probe.split("Duration: ")[1].split(",")[0].split(":")
+        length = int(h) * 3600 + int(m) * 60 + float(s)
+        for at in (start + 0.05, start + length - 0.15):
+            raw = subprocess.run([ff, "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(out), "-frames:v", "1",
+                                  "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, check=True).stdout
+            shots.append(Image.open(io.BytesIO(raw)).convert("RGB").resize((270, 480)))
+        start += length
+    sheet = Image.new("RGB", (270 * len(parts), 960), "white")
+    for n, im in enumerate(shots):
+        sheet.paste(im, ((n // 2) * 270, (n % 2) * 480))
+    sheet.save(ROOT / "review" / "voice" / f"{stem}_sheet.jpg", quality=85)
+    print(f"{out} ({start:.1f}초)")
+
+
+if __name__ == "__main__":
+    mode, stem = sys.argv[1], sys.argv[2]
+    if mode == "candidates":
+        candidates(stem)
+    else:
+        render(stem, sys.argv[3], Path(sys.argv[4]))
