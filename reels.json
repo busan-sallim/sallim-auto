@@ -746,6 +746,14 @@
         "rinsing kettle sink",
         "cleaning products bottles"
       ]
+    },
+    "129_potato_onion": {
+      "date": "2026-12-01",
+      "sha": "1650562f104ce0a6",
+      "voice": true,
+      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "photos": [],
+      "queries": []
     }
   },
   "approved": {
