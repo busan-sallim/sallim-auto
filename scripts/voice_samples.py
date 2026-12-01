@@ -6,8 +6,20 @@ from pathlib import Path
 TEXT = "잠깐! 감자랑 양파, 같이 두셨어요? 그럼 둘 다 빨리 상할 수 있어요!"
 # (화면 설명, 목소리, 높이 배수)  배수 1.0 = 그대로, 클수록 아기처럼
 # 2차: 참고 영상의 높이(중간값 약 330Hz)에 맞춘 캐릭터풍. 번호는 6번부터
-VOICES = [("강아지 느낌 A", "F2", 1.40), ("강아지 느낌 B", "F4", 1.36), ("강아지 느낌 C (더 높게)", "F2", 1.55)]
-FIRST = 6
+# 3차: 4번(F2, 1.22) 바탕. 음질 단계 8→32, 천천히, 핵심 구절은 더 느리고 크게. 번호는 9번부터
+VOICES = [("다정하게 (높이 낮춤)", "F2", 1.14), ("4번 높이 + 또박또박", "F2", 1.22), ("다른 목소리 + 또박또박", "F4", 1.16)]
+FIRST = 9
+# (구절, 말 빠르기, 크기, 뒤에 쉬는 초)
+PHRASES = [("잠깐만요!", 1.05, 1.0, 0.22), ("감자랑 양파,", 0.95, 1.15, 0.16), ("같이 두셨어요?", 1.05, 1.0, 0.36),
+           ("그러면요,", 1.05, 0.95, 0.12), ("둘 다!", 0.9, 1.2, 0.16), ("빨리 상할 수 있어요.", 1.02, 1.05, 0.30),
+           ("따로따로 두면,", 0.98, 1.05, 0.14), ("훨씬 좋아요!", 1.05, 1.1, 0.0)]
+
+
+def resample(x, f):
+    """f 배로 빨리 감기(높이 올림). 잡음이 안 생기게 주파수 영역에서 자른다"""
+    import numpy as np
+    n = int(len(x) / f)
+    return np.fft.irfft(np.fft.rfft(x)[: n // 2 + 1], n) * (n / len(x))
 
 
 def tts(out: Path):
@@ -16,12 +28,20 @@ def tts(out: Path):
     out.mkdir(parents=True, exist_ok=True)
     engine = TTS(auto_download=True)
     for i, (_, name, f) in enumerate(VOICES, 1):
-        # 느리게 만든 뒤 f 배로 빨리 감으면 말 속도는 그대로, 높이만 올라간다
-        wav, _ = engine.synthesize(TEXT, voice_style=engine.get_voice_style(voice_name=name), lang="ko", speed=max(0.7, 1.25 / f))
-        x = wav[0]
-        if f != 1.0:
-            x = np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x).astype(wav.dtype)
-        engine.save_audio(x[None, :], str(out / f"{i}.wav"))
+        style = engine.get_voice_style(voice_name=name)
+        parts = []
+        for text, speed, gain, pause in PHRASES:
+            wav, dur = engine.synthesize(text, voice_style=style, lang="ko", total_steps=32, speed=max(0.7, speed / f))
+            x = wav[0][: int(float(np.ravel(dur)[0]) * engine.sample_rate)].astype(np.float64)
+            x *= gain * 0.09 / max(1e-4, np.sqrt((x ** 2).mean()))  # 구절마다 크기를 고르게 한 뒤 강조
+            y = resample(x, f)
+            fade = min(len(y) // 2, int(0.012 * engine.sample_rate))
+            y[:fade] *= np.linspace(0, 1, fade)
+            y[-fade:] *= np.linspace(1, 0, fade)
+            parts += [y, np.zeros(int(pause * engine.sample_rate))]
+        y = np.concatenate(parts)
+        y = np.clip(y, -0.97, 0.97).astype(np.float32)
+        engine.save_audio(y[None, :], str(out / f"{i}.wav"))
 
 
 def video(src: Path):
@@ -44,7 +64,7 @@ def video(src: Path):
         parts.append(part)
     lst = src / "list.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    out = root / "docs" / "preview" / "voice_samples2.mp4"
+    out = root / "docs" / "preview" / "voice_samples3.mp4"
     subprocess.run([reel.FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(out)], check=True)
 
