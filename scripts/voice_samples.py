@@ -5,8 +5,9 @@ from pathlib import Path
 
 TEXT = "잠깐! 감자랑 양파, 같이 두셨어요? 그럼 둘 다 빨리 상할 수 있어요!"
 # (화면 설명, 목소리, 높이 배수)  배수 1.0 = 그대로, 클수록 아기처럼
-VOICES = [("밝은 목소리 A", "F2", 1.0), ("밝은 목소리 B", "F4", 1.0), ("밝은 목소리 C", "F5", 1.0),
-          ("아기 느낌 (약하게)", "F2", 1.22), ("아기 느낌 (강하게)", "F4", 1.38)]
+# 2차: 참고 영상의 높이(중간값 약 330Hz)에 맞춘 캐릭터풍. 번호는 6번부터
+VOICES = [("강아지 느낌 A", "F2", 1.40), ("강아지 느낌 B", "F4", 1.36), ("강아지 느낌 C (더 높게)", "F2", 1.55)]
+FIRST = 6
 
 
 def tts(out: Path):
@@ -16,7 +17,7 @@ def tts(out: Path):
     engine = TTS(auto_download=True)
     for i, (_, name, f) in enumerate(VOICES, 1):
         # 느리게 만든 뒤 f 배로 빨리 감으면 말 속도는 그대로, 높이만 올라간다
-        wav, _ = engine.synthesize(TEXT, voice_style=engine.get_voice_style(voice_name=name), lang="ko", speed=1.18 / f)
+        wav, _ = engine.synthesize(TEXT, voice_style=engine.get_voice_style(voice_name=name), lang="ko", speed=max(0.7, 1.25 / f))
         x = wav[0]
         if f != 1.0:
             x = np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x).astype(wav.dtype)
@@ -32,7 +33,7 @@ def video(src: Path):
     for i, (label, _, _) in enumerate(VOICES, 1):
         im = Image.new("RGB", (1080, 1920), (246, 241, 231))
         d = ImageDraw.Draw(im)
-        for text, size, y, color in ((f"{i}번", 300, 560, (232, 163, 61)), (label, 80, 980, (34, 34, 34)), ("AI 음성", 40, 1200, (90, 90, 90))):
+        for text, size, y, color in ((f"{i + FIRST - 1}번", 300, 560, (232, 163, 61)), (label, 80, 980, (34, 34, 34)), ("AI 음성", 40, 1200, (90, 90, 90))):
             f = reel.card_font("Black", size)
             d.text(((1080 - d.textlength(text, font=f)) / 2, y), text, font=f, fill=color)
         png, part = src / f"{i}.png", src / f"{i}.mp4"
@@ -43,7 +44,7 @@ def video(src: Path):
         parts.append(part)
     lst = src / "list.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    out = root / "docs" / "preview" / "voice_samples.mp4"
+    out = root / "docs" / "preview" / "voice_samples2.mp4"
     subprocess.run([reel.FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(out)], check=True)
 
