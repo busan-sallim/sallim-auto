@@ -42,6 +42,6 @@ jobs:
       - run: |
           git config user.name "sallim-bot"
           git config user.email "sallim-bot@users.noreply.github.com"
-          git add docs/preview/voice_samples3.mp4
+          git add docs/preview/voice_samples4.mp4
           git commit -m "목소리 샘플 영상"
           git pull --rebase -q && git push
