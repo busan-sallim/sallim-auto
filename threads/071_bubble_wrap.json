@@ -1,0 +1,24 @@
+{
+  "text": "창가만 가면 으슬으슬하다면 유리부터 보세요.\n\n분무기로 유리에 물을 뿌리고 뽁뽁이를 붙이면 테이프 없이 잘 붙어요.\n\n창틀 틈으로 바람이 들면 문풍지도 같이 붙여 주세요.\n\n어느 창이 제일 추워요?",
+  "image": "out/020_draft_window/4.jpg",
+  "topic": "겨울살림",
+  "source": "020_draft_window",
+  "link": "https://link.coupang.com/a/h54UCNgjxk",
+  "product": "단열 뽁뽁이(에어캡)",
+  "review": {
+    "date": "2026-12-01",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "이미 검수·발행한 원고 내용만 사용, 써 본 것처럼 쓰지 않음, 안전 문구·계절·맞춤법 확인, 질문은 개인정보 안 물음",
+    "hash": "318fb3b1113edc26"
+  },
+  "final_check": {
+    "date": "2026-12-01",
+    "by": "claude",
+    "note": "사진을 열어 보고 글과 일치 확인, 500자 이내",
+    "hash": "318fb3b1113edc26"
+  }
+}
