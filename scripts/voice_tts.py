@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 from supertonic import TTS
 
 spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -15,6 +16,11 @@ out.mkdir(parents=True, exist_ok=True)
 tts = TTS(auto_download=True)
 style = tts.get_voice_style(voice_name=spec.get("voice", "F1"))
 for i, sc in enumerate(spec["scenes"]):
-    wav, _ = tts.synthesize(sc["say"], voice_style=style, lang="ko", speed=float(spec.get("speed", 1.1)))
+    # pitch > 1 = 높은 목소리: 느리게 만든 뒤 그만큼 빨리 감아 말 속도는 유지 (2026-12-01 사용자가 고른 4번)
+    f = float(spec.get("pitch", 1.0))
+    wav, _ = tts.synthesize(sc["say"], voice_style=style, lang="ko", speed=max(0.7, float(spec.get("speed", 1.1)) / f))
+    if f != 1.0:
+        x = wav[0]
+        wav = np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x).astype(x.dtype)[None, :]
     tts.save_audio(wav, str(out / f"{i:02d}.wav"))
     print(i, sc["say"])

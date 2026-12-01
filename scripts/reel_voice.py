@@ -120,7 +120,7 @@ def label_png(out: Path):
     im.save(out)
 
 
-def render(stem: str, picks: str, wavdir: Path):
+def render(stem: str, picks: str, wavdir: Path, final: bool = False):
     spec = spec_of(stem)
     cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8"))
     raw = {int(a): b for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
@@ -168,8 +168,8 @@ def render(stem: str, picks: str, wavdir: Path):
               f"[v0][1:v]overlay=0:0[v1]")
         last = "v1"
         for k in range(len(lines)):
-            s = 0.0 if i == 0 and k == 0 else spans[k]  # 첫 화면부터 글이 보인다
-            slide = "0" if i == 0 and k == 0 else f"70*pow(max(0\\,1-(t-{s:.2f})/0.22)\\,3)"
+            s = 0.0 if i == 0 else spans[k]  # 첫 화면은 질문 전체가 바로 보인다
+            slide = "0" if i == 0 else f"70*pow(max(0\\,1-(t-{s:.2f})/0.22)\\,3)"
             fc += f";[{last}][{k + 2}:v]overlay=0:'{top + k * 190}+{slide}':enable='gte(t\\,{s:.2f})'[c{k}]"
             last = f"c{k}"
         fc += f";[{len(lines) + 2}:a]adelay={int(lead * 1000)}:all=1,apad,aresample=44100[a]"
@@ -183,9 +183,11 @@ def render(stem: str, picks: str, wavdir: Path):
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
     joined = work / "joined.mp4"
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)], check=True)
-    out = ROOT / "docs" / "preview" / f"voice_{stem}.mp4"
+    out = ROOT / "docs" / "reels" / f"{stem}.mp4" if final else ROOT / "docs" / "preview" / f"voice_{stem}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    track = media.pick_track(None)
+    import publish_reel
+    data = publish_reel.load()
+    track = media.pick_track(data["music"].get("last"))
     if track:  # 음악은 목소리 아래에 작게
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(ROOT / "music" / track["file"]),
                         "-filter_complex", "[1:a]volume=0.14[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
@@ -209,6 +211,11 @@ def render(stem: str, picks: str, wavdir: Path):
     for n, im in enumerate(shots):
         sheet.paste(im, ((n // 2) * 270, (n % 2) * 480))
     sheet.save(ROOT / "review" / "voice" / f"{stem}_sheet.jpg", quality=85)
+    if final:  # 발행 대기 목록에 올림. 승인(--approve) 전에는 발행되지 않는다
+        data["prepared"][stem] = {"date": publish_reel.today(), "sha": publish_reel.sha(out), "voice": True,
+                                  "music": track["file"] if track else "음악 없음", "photos": [], "queries": []}
+        data["approved"].pop(stem, None)
+        publish_reel.save(data)
     print(f"{out} ({start:.1f}초)")
 
 
@@ -217,4 +224,4 @@ if __name__ == "__main__":
     if mode == "candidates":
         candidates(stem)
     else:
-        render(stem, sys.argv[3], Path(sys.argv[4]))
+        render(stem, sys.argv[3], Path(sys.argv[4]), final="final" in sys.argv[5:])

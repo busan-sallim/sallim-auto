@@ -102,6 +102,8 @@ def pick() -> str:
     for f in sorted(REEL_DIR.glob("*.json")) if REEL_DIR.exists() else []:
         if done.get(f.stem, {}).get("instagram") or f.stem in load()["approved"]:
             continue
+        if (ROOT / "voice" / f"{f.stem}.json").exists():  # 음성 릴스는 voice_preview.txt 흐름으로 만든다
+            continue
         if not problems(json.loads(f.read_text(encoding="utf-8")), need_final=False):
             return f.stem
     cut = (datetime.datetime.now(ZoneInfo("Asia/Seoul")) - datetime.timedelta(days=3)).strftime("%Y-%m-%d")
@@ -278,8 +280,10 @@ def wait_public(url: str):
     raise RuntimeError(f"영상 주소가 아직 열리지 않아요: {url}")
 
 
-def caption(post: dict, threads: bool, only_reel: bool = False) -> str:
+def caption(post: dict, threads: bool, only_reel: bool = False, voice: bool = False) -> str:
     tail = "저장해 두고 살림할 때 꺼내 보세요 🧺" if only_reel else "카드뉴스 전체는 프로필에서 저장해 두세요 🧺"
+    if voice:  # 합성 음성 표시 (음성 모델 사용 조건)
+        tail += "\n🔊 AI 합성 음성을 사용했어요"
     base = P.build_text({**post, "caption": post["caption"].strip() + "\n\n" + tail}, threads)
     src = media.photo_source()
     credit = f"\n\n사진: {src}" if src else ""
@@ -343,16 +347,17 @@ def publish(stem: str):
     url = video_url(stem)
     wait_public(url)
     rec = d["posts"].setdefault(stem, {})
+    voice = bool(d["prepared"].get(stem, {}).get("voice"))
     errors = []
     if not rec.get("instagram"):
         try:
-            rec["instagram"] = post_ig_reel(url, caption(post, False, reel_only(stem)))
+            rec["instagram"] = post_ig_reel(url, caption(post, False, reel_only(stem), voice))
             print("인스타 릴스 발행 완료")
         except Exception as e:
             errors.append(f"인스타 릴스 실패: {e}")
     if not rec.get("threads"):
         try:
-            rec["threads"] = post_threads_video(url, caption(post, True, reel_only(stem)))
+            rec["threads"] = post_threads_video(url, caption(post, True, reel_only(stem), voice))
             print("스레드 영상 발행 완료")
         except Exception as e:
             errors.append(f"스레드 영상 실패: {e}")

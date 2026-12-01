@@ -1,7 +1,8 @@
 name: 음성 릴스 미리보기 (발행 안 함)
 
 # voice_preview.txt 첫 줄 = 원고 이름. 둘째 줄이 없으면 안전 검사 + 영상 후보 확인표,
-# 둘째 줄에 pick=0=1,1=10f,… 가 있으면 목소리를 만들고 미리보기 영상을 만든다. 인스타·스레드에는 올리지 않는다.
+# 둘째 줄에 pick=0=1,1=10f,… 가 있으면 목소리를 만들고 영상을 만든다. 셋째 줄에 final 이 있으면 docs/reels 에 두고
+# reels.json 에 '준비됨'으로 적는다(클로드 승인 --approve 전에는 발행 안 됨). 이 작업 자체는 아무 데도 올리지 않는다.
 on:
   push:
     paths: ["voice_preview.txt"]
@@ -19,12 +20,14 @@ jobs:
     outputs:
       stem: ${{ steps.p.outputs.stem }}
       picks: ${{ steps.p.outputs.picks }}
+      final: ${{ steps.p.outputs.final }}
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - id: p
         run: |
           echo "stem=$(sed -n 1p voice_preview.txt | tr -cd 'a-z0-9_')" >> "$GITHUB_OUTPUT"
+          echo "final=$(grep -x final voice_preview.txt || true)" >> "$GITHUB_OUTPUT"
           echo "picks=$(grep -oP '^pick=\K[0-9=,f]+' voice_preview.txt || true)" >> "$GITHUB_OUTPUT"
 
   scan:   # 외부 코드 안전 검사 (열쇠 없음, 읽기 전용)
@@ -109,10 +112,10 @@ jobs:
         with: { name: wav, path: /tmp/wav }
       - env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
-        run: python scripts/reel_voice.py render "${{ needs.plan.outputs.stem }}" "${{ needs.plan.outputs.picks }}" /tmp/wav
+        run: python scripts/reel_voice.py render "${{ needs.plan.outputs.stem }}" "${{ needs.plan.outputs.picks }}" /tmp/wav ${{ needs.plan.outputs.final }}
       - run: |
           git config user.name "sallim-bot"
           git config user.email "sallim-bot@users.noreply.github.com"
-          git add docs/preview review/voice
-          git commit -m "음성 릴스 미리보기: ${{ needs.plan.outputs.stem }}"
+          for p in docs/preview docs/reels review/voice reels.json; do [ -e "$p" ] && git add "$p"; done
+          git commit -m "음성 릴스 영상: ${{ needs.plan.outputs.stem }}"
           git pull --rebase -q && git push
