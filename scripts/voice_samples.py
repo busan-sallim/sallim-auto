@@ -4,19 +4,25 @@ import sys
 from pathlib import Path
 
 TEXT = "잠깐! 감자랑 양파, 같이 두셨어요? 그럼 둘 다 빨리 상할 수 있어요!"
-# (화면 설명, 목소리). 4차(2026-12-01): 4번이 이상하다고 해서 높이 조작 없이 원래 목소리 그대로. 번호는 12번부터
-VOICES = [("원래 목소리 가", "F1"), ("원래 목소리 나", "F3"), ("원래 목소리 다", "F4"), ("원래 목소리 라", "F2")]
-FIRST = 12
+# (화면 설명, 목소리, 말 빠르기, 높이 배수). 5차(2026-12-01): 남자 목소리 15개 = 기본 남자 5명 x 말투 3가지
+STYLES = [("보통", 1.05, 1.0), ("밝고 빠르게", 1.22, 1.0), ("살짝 높게", 1.12, 1.08)]
+VOICES = [(f"남자 {k} · {label}", f"M{k}", speed, f) for k in range(1, 6) for label, speed, f in STYLES]
+FIRST = 1
 
 
 def tts(out: Path):
+    import numpy as np
     from supertonic import TTS
     out.mkdir(parents=True, exist_ok=True)
     engine = TTS(auto_download=True)
-    for i, (_, name) in enumerate(VOICES, 1):
-        wav, _ = engine.synthesize(TEXT, voice_style=engine.get_voice_style(voice_name=name), lang="ko",
-                                   total_steps=32, speed=1.05)
-        engine.save_audio(wav, str(out / f"{i}.wav"))
+    for i, (_, name, speed, f) in enumerate(VOICES, 1):
+        wav, dur = engine.synthesize(TEXT, voice_style=engine.get_voice_style(voice_name=name), lang="ko",
+                                     total_steps=32, speed=max(0.7, speed / f))
+        x = wav[0][: int(float(np.ravel(dur)[0]) * engine.sample_rate)]
+        if f != 1.0:  # 잡음이 덜 생기게 주파수 영역에서 줄인다
+            n = int(len(x) / f)
+            x = np.fft.irfft(np.fft.rfft(x)[: n // 2 + 1], n) * (n / len(x))
+        engine.save_audio(x.astype(np.float32)[None, :], str(out / f"{i}.wav"))
 
 
 def video(src: Path):
@@ -25,7 +31,7 @@ def video(src: Path):
     import reel
     root = Path(__file__).resolve().parent.parent
     parts = []
-    for i, (label, _) in enumerate(VOICES, 1):
+    for i, (label, *_) in enumerate(VOICES, 1):
         im = Image.new("RGB", (1080, 1920), (246, 241, 231))
         d = ImageDraw.Draw(im)
         for text, size, y, color in ((f"{i + FIRST - 1}번", 300, 560, (232, 163, 61)), (label, 80, 980, (34, 34, 34)), ("AI 음성", 40, 1200, (90, 90, 90))):
@@ -39,7 +45,7 @@ def video(src: Path):
         parts.append(part)
     lst = src / "list.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    out = root / "docs" / "preview" / "voice_samples4.mp4"
+    out = root / "docs" / "preview" / "voice_samples5.mp4"
     subprocess.run([reel.FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(out)], check=True)
 
