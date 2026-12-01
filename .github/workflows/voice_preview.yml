@@ -1,7 +1,7 @@
 name: 음성 릴스 미리보기 (발행 안 함)
 
 # voice_preview.txt 첫 줄 = 원고 이름. 둘째 줄이 없으면 안전 검사 + 영상 후보 확인표,
-# 둘째 줄에 pick=0=1,1=0,… 가 있으면 목소리를 만들고 미리보기 영상을 만든다. 인스타·스레드에는 올리지 않는다.
+# 둘째 줄에 pick=0=1,1=10f,… 가 있으면 목소리를 만들고 미리보기 영상을 만든다. 인스타·스레드에는 올리지 않는다.
 on:
   push:
     paths: ["voice_preview.txt"]
@@ -25,7 +25,7 @@ jobs:
       - id: p
         run: |
           echo "stem=$(sed -n 1p voice_preview.txt | tr -cd 'a-z0-9_')" >> "$GITHUB_OUTPUT"
-          echo "picks=$(grep -oP '^pick=\K[0-9=,]+' voice_preview.txt || true)" >> "$GITHUB_OUTPUT"
+          echo "picks=$(grep -oP '^pick=\K[0-9=,f]+' voice_preview.txt || true)" >> "$GITHUB_OUTPUT"
 
   scan:   # 외부 코드 안전 검사 (열쇠 없음, 읽기 전용)
     needs: plan

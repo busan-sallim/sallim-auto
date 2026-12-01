@@ -123,7 +123,9 @@ def label_png(out: Path):
 def render(stem: str, picks: str, wavdir: Path):
     spec = spec_of(stem)
     cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8"))
-    chosen = {int(a): int(b) for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
+    raw = {int(a): b for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
+    chosen = {i: int(b.rstrip("f")) for i, b in raw.items()}
+    fitted = {i for i, b in raw.items() if b.endswith("f")}  # 번호 뒤 f = 자르지 않고 전체를 보여 줌(흐린 배경)
     work = ROOT / "out" / stem / "voice"
     work.mkdir(parents=True, exist_ok=True)
     label_png(work / "label.png")
@@ -158,8 +160,11 @@ def render(stem: str, picks: str, wavdir: Path):
         top = 1180 - 90 * len(lines)
         # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
         zoom = 0.16 if still else 0.07  # 사진은 더 크게 움직인다
-        fc = (f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-              f"scale=w='{W}*(1+{zoom}*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.07:saturation=1.08,setsar=1[v0];"
+        base = f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        if i in fitted:
+            base = (f"[0:v]fps={FPS},split[b0][f0];[b0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                    f"boxblur=28:4[b1];[f0]scale={W}:-2[f1];[b1][f1]overlay=0:180,")
+        fc = (base + f"scale=w='{W}*(1+{zoom}*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.03:saturation=1.08,setsar=1[v0];"
               f"[v0][1:v]overlay=0:0[v1]")
         last = "v1"
         for k in range(len(lines)):
