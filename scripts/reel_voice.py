@@ -177,7 +177,8 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
         cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", str(FPS),
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-ar", "44100", "-ac", "2", str(part)]
-        subprocess.run(cmd, check=True)
+        print(f"장면 {i}: {dur:.2f}초 만드는 중", flush=True)
+        subprocess.run(cmd, check=True, timeout=420)
         parts.append(part)
     lst = work / "list.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")

@@ -24,4 +24,4 @@ for i, sc in enumerate(spec["scenes"]):
         x = wav[0]
         wav = np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x).astype(x.dtype)[None, :]
     tts.save_audio(wav, str(out / f"{i:02d}.wav"))
-    print(i, sc["say"])
+    print(i, f"{wav.shape[1] / tts.sample_rate:.2f}초", sc["say"], flush=True)
