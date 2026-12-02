@@ -1,0 +1,52 @@
+{
+  "tag": "청소",
+  "title": "리모컨 손때, 물티슈로 닦으면 고장 나요",
+  "cover_title": "리모컨 버튼 끈적하죠?",
+  "subtitle": "배터리 빼고 살짝만 닦아요",
+  "slides": [
+    {
+      "head": "배터리부터 빼기",
+      "body": "닦기 전에 배터리를 빼요. 전기가 통하는 채로 닦으면 고장 날 수 있어요."
+    },
+    {
+      "head": "천에 묻혀 닦기",
+      "body": "물이나 세정제를 바로 뿌리면 버튼 틈으로 스며요. 천에 살짝 묻혀 꼭 짠 뒤 닦아요."
+    },
+    {
+      "head": "틈은 면봉으로",
+      "body": "버튼 사이 때는 면봉으로 살살 긁어 내요. 이쑤시개는 고무를 찢을 수 있어요."
+    },
+    {
+      "head": "알코올 쓸 땐 불 조심",
+      "body": "소독용 에탄올을 천에 묻혀 써도 돼요. 불 근처에선 쓰지 말고 다 마른 뒤 배터리를 넣어요."
+    }
+  ],
+  "caption": "온 가족이 매일 만지는 리모컨, 생각보다 손때가 많아요.\n고장 안 나게 닦는 법이에요.\n\n💬 집에 리모컨 몇 개 있어요?\n저장해두고 대청소할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "리모컨청소",
+    "손때청소",
+    "대청소",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "tv remote control",
+  "photos": [
+    "tv remote control",
+    "removing remote batteries",
+    "cloth wiping remote",
+    "cotton swab cleaning buttons",
+    "clean remote on table"
+  ],
+  "cover_query": "tv remote control",
+  "role": "관심",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "8bec7d6b33198254"
+  }
+}

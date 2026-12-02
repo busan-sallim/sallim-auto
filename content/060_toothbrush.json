@@ -1,0 +1,52 @@
+{
+  "tag": "욕실",
+  "title": "칫솔 뚜껑 씌워 두면 오히려 안 좋아요",
+  "cover_title": "젖은 칫솔에 뚜껑 덮죠?",
+  "subtitle": "바람 통하게 두는 게 먼저예요",
+  "slides": [
+    {
+      "head": "물기 털고 세우기",
+      "body": "쓴 뒤 흐르는 물에 헹구고 물기를 털어 머리가 위로 가게 세워요."
+    },
+    {
+      "head": "젖은 채 덮지 않기",
+      "body": "젖은 칫솔에 뚜껑을 씌우면 습기가 갇혀요. 덮어야 하면 다 마른 뒤에 덮어요."
+    },
+    {
+      "head": "서로 닿지 않게",
+      "body": "가족 칫솔끼리 머리가 닿지 않게 간격을 둬요. 칫솔은 각자 따로 써요."
+    },
+    {
+      "head": "석 달에 한 번 교체",
+      "body": "솔이 벌어지면 잘 안 닦여요. 보통 3개월쯤 되면 새 걸로 바꿔요."
+    }
+  ],
+  "caption": "칫솔 위생 챙긴다고 뚜껑 씌워 두는 집 많죠.\n젖은 채로 덮으면 오히려 습기가 갇혀요.\n\n💬 칫솔, 보통 얼마 만에 바꾸세요?\n저장해두고 욕실 정리할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "칫솔보관",
+    "욕실정리",
+    "욕실살림",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "toothbrushes in cup",
+  "photos": [
+    "toothbrushes in cup",
+    "rinsing toothbrush",
+    "toothbrush cap",
+    "toothbrush holder family",
+    "new toothbrush"
+  ],
+  "cover_query": "toothbrush cup",
+  "role": "관심",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "20fb89f45c4a2eba"
+  }
+}

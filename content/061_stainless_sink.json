@@ -1,0 +1,52 @@
+{
+  "tag": "주방 청소",
+  "title": "스텐 싱크대 물때, 락스 말고 베이킹소다예요",
+  "cover_title": "싱크대가 뿌옇게 얼룩지죠?",
+  "subtitle": "결 따라 닦고 물기만 없애요",
+  "slides": [
+    {
+      "head": "베이킹소다 뿌리기",
+      "body": "젖은 싱크대에 베이킹소다를 골고루 뿌려요. 부드러운 스펀지로 닦을 준비를 해요."
+    },
+    {
+      "head": "결 따라 닦기",
+      "body": "스테인리스는 결이 있어요. 결 방향으로 문지르면 흠집이 덜 보여요. 철수세미는 피해요."
+    },
+    {
+      "head": "락스는 오래 두지 않기",
+      "body": "염소계 표백제를 오래 두면 얼룩이나 녹이 생길 수 있어요. 썼다면 물로 바로 헹궈요."
+    },
+    {
+      "head": "마지막엔 마른 행주",
+      "body": "물기가 마르며 하얀 물때가 남아요. 설거지 끝나고 마른 행주로 한 번 닦아 주세요."
+    }
+  ],
+  "caption": "반짝이던 싱크대가 어느새 뿌옇고 얼룩덜룩하죠.\n센 세제보다 닦는 방향이 중요해요.\n\n💬 설거지 끝나고 싱크대까지 닦는 편이에요?\n저장해두고 주말 청소 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "싱크대청소",
+    "물때청소",
+    "주방청소",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "stainless steel kitchen sink",
+  "photos": [
+    "stainless steel kitchen sink",
+    "sprinkling baking soda sink",
+    "scrubbing sink sponge",
+    "rinsing sink water",
+    "drying sink towel"
+  ],
+  "cover_query": "stainless kitchen sink",
+  "role": "관심",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "8480658374bc15cb"
+  }
+}

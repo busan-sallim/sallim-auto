@@ -1,0 +1,52 @@
+{
+  "tag": "겨울 살림",
+  "title": "겨울 정전기, 문고리 잡기 전에 이것만",
+  "cover_title": "문고리만 잡으면 따끔하죠?",
+  "subtitle": "습도랑 손 습관만 바꿔도 덜해요",
+  "slides": [
+    {
+      "head": "실내 습도 올리기",
+      "body": "공기가 마르면 정전기가 잘 생겨요. 젖은 수건이나 빨래를 널어 습도를 40~60%로 맞춰요."
+    },
+    {
+      "head": "헹굴 때 유연제",
+      "body": "합성섬유 옷은 헹굼 때 섬유유연제를 조금 넣으면 정전기가 덜 생겨요."
+    },
+    {
+      "head": "손 보습하기",
+      "body": "손이 건조할수록 더 따끔해요. 손 씻은 뒤 핸드크림을 발라 두세요."
+    },
+    {
+      "head": "벽부터 짚기",
+      "body": "금속 손잡이를 잡기 전에 벽이나 나무를 손바닥으로 먼저 짚어요. 손끝보다 덜 따끔해요."
+    }
+  ],
+  "caption": "겨울만 되면 문고리, 차 문 잡을 때마다 깜짝 놀라죠.\n집에서 바로 할 수 있는 것만 모았어요.\n\n💬 정전기 제일 심한 곳이 어디예요?\n저장해두고 따끔한 날 꺼내 보세요 🧺",
+  "hashtags": [
+    "정전기",
+    "겨울살림",
+    "실내습도",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "door handle hand winter",
+  "photos": [
+    "door handle hand winter",
+    "indoor humidity laundry drying",
+    "fabric softener laundry",
+    "hand cream",
+    "hand touching wall"
+  ],
+  "cover_query": "door handle hand",
+  "role": "관심",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "6719bce0272e289a"
+  }
+}

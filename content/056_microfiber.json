@@ -1,0 +1,52 @@
+{
+  "tag": "청소",
+  "title": "극세사 걸레, 유연제 넣고 빨면 물을 못 먹어요",
+  "cover_title": "극세사 걸레, 닦아도 물기 남죠?",
+  "subtitle": "빨 때 이것만 빼면 다시 잘 닦여요",
+  "slides": [
+    {
+      "head": "유연제 빼기",
+      "body": "섬유유연제가 가는 실 사이를 막아 물과 먼지를 덜 잡아요. 세제만 넣고 빨아요."
+    },
+    {
+      "head": "따로 빨기",
+      "body": "수건·면 옷이랑 같이 빨면 보풀이 잔뜩 붙어요. 걸레끼리만 모아서 빨아요."
+    },
+    {
+      "head": "뜨거운 열 피하기",
+      "body": "너무 뜨거운 물이나 건조기 고온은 실을 상하게 해요. 미지근한 물, 그늘 건조가 좋아요."
+    },
+    {
+      "head": "용도별로 나누기",
+      "body": "주방용·욕실용·바닥용 색을 정해 두면 섞여 쓰일 일이 없어요."
+    }
+  ],
+  "caption": "극세사 걸레가 처음엔 잘 닦였는데 점점 물기가 번지기만 하죠.\n빨래 습관 때문일 수 있어요.\n\n💬 걸레는 어떤 거 쓰세요?\n저장해두고 걸레 빨 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "극세사걸레",
+    "청소용품",
+    "걸레빨래",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "microfiber cloths",
+  "photos": [
+    "microfiber cloths",
+    "fabric softener bottle",
+    "washing cloths separately",
+    "drying cloths shade",
+    "colorful cleaning cloths"
+  ],
+  "cover_query": "microfiber cloth",
+  "role": "전문",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "f4049e1dd42b5a4e"
+  }
+}

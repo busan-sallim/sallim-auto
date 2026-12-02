@@ -1,0 +1,52 @@
+{
+  "tag": "겨울 살림",
+  "title": "추워서 창문 안 열면 집이 더 눅눅해져요",
+  "cover_title": "겨울이라 환기 안 하죠?",
+  "subtitle": "10분만 열어도 공기가 바뀌어요",
+  "slides": [
+    {
+      "head": "맞바람으로 짧게",
+      "body": "창문 두 곳을 마주 열면 공기가 빨리 바뀌어요. 아침저녁 10분쯤이면 집이 덜 식어요."
+    },
+    {
+      "head": "요리 뒤엔 바로",
+      "body": "굽고 볶은 뒤엔 레인지후드를 켜고 창문도 잠깐 열어요. 냄새와 수증기가 같이 빠져요."
+    },
+    {
+      "head": "샤워 뒤 욕실",
+      "body": "샤워 뒤 욕실 문을 닫고 환풍기를 돌려요. 수증기가 방으로 퍼지면 결로가 생기기 쉬워요."
+    },
+    {
+      "head": "미세먼지 많은 날",
+      "body": "공기가 나쁜 날엔 짧게 여러 번 열어요. 아예 닫아 두면 집 안 공기가 더 탁해질 수 있어요."
+    }
+  ],
+  "caption": "겨울엔 난방비 아까워서 창문을 꽁꽁 닫아 두게 되죠.\n짧게라도 공기를 바꿔야 결로도 덜해요.\n\n💬 겨울에 하루 몇 번 환기하세요?\n저장해두고 아침에 꺼내 보세요 🧺",
+  "hashtags": [
+    "겨울환기",
+    "결로예방",
+    "겨울살림",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "opening window winter",
+  "photos": [
+    "opening window winter",
+    "two windows open",
+    "kitchen range hood",
+    "bathroom exhaust fan",
+    "window fine dust city"
+  ],
+  "cover_query": "opening window",
+  "role": "전문",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "6366a2cdcb188c55"
+  }
+}

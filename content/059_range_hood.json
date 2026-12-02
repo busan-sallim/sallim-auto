@@ -1,0 +1,52 @@
+{
+  "tag": "주방 청소",
+  "title": "레인지후드 필터, 긁지 말고 불려서 닦아요",
+  "cover_title": "후드 필터 기름때, 끈적하죠?",
+  "subtitle": "따뜻한 물에 불리면 쉽게 닦여요",
+  "slides": [
+    {
+      "head": "전원 끄고 식히기",
+      "body": "요리 직후엔 필터가 뜨거워요. 전원을 끄고 충분히 식힌 뒤 고무장갑 끼고 빼요."
+    },
+    {
+      "head": "따뜻한 물에 불리기",
+      "body": "큰 통에 따뜻한 물과 주방세제를 풀고 필터를 20~30분 담가 둬요."
+    },
+    {
+      "head": "부드러운 솔로",
+      "body": "불린 뒤 부드러운 솔로 결을 따라 닦아요. 알루미늄 필터는 베이킹소다·과탄산에 담그면 색이 변할 수 있어요."
+    },
+    {
+      "head": "완전히 말려 끼우기",
+      "body": "물기가 남으면 기름때가 더 잘 붙어요. 바짝 말린 뒤 끼우고, 한 달에 한 번쯤 닦아요."
+    }
+  ],
+  "caption": "후드 필터 오랜만에 빼 보면 기름이 뚝뚝 떨어져 놀라죠.\n힘으로 긁기 전에 불려 보세요.\n\n💬 후드 필터, 얼마 만에 닦으세요?\n저장해두고 연말 대청소 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "후드청소",
+    "기름때청소",
+    "주방청소",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "kitchen range hood filter",
+  "photos": [
+    "kitchen range hood filter",
+    "range hood switch",
+    "soaking filter in sink",
+    "brushing metal filter",
+    "clean range hood"
+  ],
+  "cover_query": "kitchen range hood",
+  "role": "전문",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "f7d0f2c7da5818e4"
+  }
+}

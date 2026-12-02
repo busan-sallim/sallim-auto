@@ -1,0 +1,52 @@
+{
+  "tag": "주방",
+  "title": "들기름을 참기름 옆에 두면 금방 상해요",
+  "cover_title": "들기름, 실온에 두고 쓰죠?",
+  "subtitle": "양념마다 자리가 달라요",
+  "slides": [
+    {
+      "head": "들기름은 냉장",
+      "body": "들기름은 빨리 산패해요. 뚜껑 꼭 닫아 냉장고에 두고 되도록 빨리 써요."
+    },
+    {
+      "head": "참기름은 서늘한 실온",
+      "body": "참기름은 냉장고에 넣으면 뿌옇게 굳어요. 햇빛 안 드는 서늘한 곳이 좋아요."
+    },
+    {
+      "head": "고춧가루는 냉동",
+      "body": "고춧가루는 습기와 벌레에 약해요. 지퍼백에 나눠 냉동해 두면 색도 오래 가요."
+    },
+    {
+      "head": "가스레인지 옆은 피하기",
+      "body": "불 옆은 열 때문에 기름 맛이 빨리 변해요. 양념통은 불에서 떨어진 곳에 둬요."
+    }
+  ],
+  "caption": "들기름, 참기름 나란히 두고 쓰는 집 많죠.\n둘은 보관법이 달라요.\n\n💬 양념통, 어디에 두고 쓰세요?\n저장해두고 장 보고 와서 꺼내 보세요 🧺",
+  "hashtags": [
+    "들기름보관",
+    "양념보관",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "",
+  "photo": "sesame oil bottles",
+  "photos": [
+    "sesame oil bottles",
+    "perilla oil bottle fridge",
+    "sesame oil pantry",
+    "red pepper powder bag freezer",
+    "spice rack away from stove"
+  ],
+  "cover_query": "sesame oil bottle",
+  "role": "관심",
+  "review": {
+    "date": "2026-12-02",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
+    "hash": "97fc298fb309b82e"
+  }
+}
