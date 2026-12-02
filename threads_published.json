@@ -489,5 +489,12 @@
     "slot": "night",
     "kind": "own",
     "at": 1796191023
+  },
+  "038_tangerine_box": {
+    "id": "17926916400223353",
+    "date": "2026-12-03",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1796251921
   }
 }
