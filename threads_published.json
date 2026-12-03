@@ -511,5 +511,12 @@
     "slot": "night",
     "kind": "own",
     "at": 1796275078
+  },
+  "039_dish_timing": {
+    "id": "18137790775662347",
+    "date": "2026-12-04",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1796335954
   }
 }
