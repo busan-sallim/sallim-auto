@@ -121,12 +121,25 @@ def problems(post: dict, need_final: bool = True) -> list[str]:
     if len(tags) > (4 if post.get("link") else 5):
         out.append("해시태그 초과 (쿠팡 링크 글은 #광고 포함 5개라 4개까지)")
     out += overflow(post)
-    if post.get("link") and not re.match(r"^https://(link\.)?coupang\.com/", post["link"]):
-        out.append("링크가 쿠팡 파트너스 주소가 아님")
+    out += link_problems(post)
     if post.get("link") and not post.get("product"):
         out.append("링크 글인데 제품 이름(product)이 없음")
     return out
 
+
+
+def link_problems(post: dict) -> list[str]:
+    """쿠팡 주소 확인. 내 상품(seller=own)은 쿠팡 상품 주소(www.coupang.com/vp/products/…)도 허용"""
+    link = post.get("link")
+    if not link:
+        return []
+    if post.get("seller") == "own":
+        if re.match(r"^https://(link\.coupang\.com/|(www\.)?coupang\.com/vp/products/)", link):
+            return []
+        return ["내 상품 링크가 쿠팡 상품 주소가 아님"]
+    if not re.match(r"^https://(link\.)?coupang\.com/", link):
+        return ["링크가 쿠팡 파트너스 주소가 아님"]
+    return []
 
 def threads_problems(post: dict, root: Path = ROOT) -> list[str]:
     """스레드 전용 글(threads/) 자동 안전망 — 막는 것만"""
@@ -163,8 +176,7 @@ def threads_problems(post: dict, root: Path = ROOT) -> list[str]:
     for i in imgs:
         if not (root / i).exists():
             out.append(f"사진 파일 없음: {i}")
-    if post.get("link") and not re.match(r"^https://(link\.)?coupang\.com/", post["link"]):
-        out.append("링크가 쿠팡 파트너스 주소가 아님")
+    out += link_problems(post)
     if post.get("link") and not post.get("product"):
         out.append("링크 글인데 제품 이름(product)이 없음")
     return out

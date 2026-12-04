@@ -26,9 +26,15 @@ LOG = ROOT / "published.json"
 IG_API = "https://graph.instagram.com/v23.0"
 TH_API = "https://graph.threads.net/v1.0"
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+OWN_DISCLOSURE = "이 게시물은 게시자가 직접 판매하는 상품을 소개하는 광고입니다."
 
 
 # ---------- 기록 ----------
+
+def disclosure(post: dict) -> str:
+    """내 쿠팡 상품(seller=own)이면 '직접 판매' 광고 문구, 아니면 쿠팡 파트너스 수수료 문구"""
+    return OWN_DISCLOSURE if post.get("seller") == "own" else DISCLOSURE
+
 def load_log() -> dict:
     if LOG.exists():
         return json.loads(LOG.read_text(encoding="utf-8"))
@@ -127,7 +133,7 @@ def build_text(post: dict, for_threads: bool) -> str:
     parts = []
     if post.get("link"):
         # 공정위 지침: 수수료 문구는 '더보기' 전에 보이는 첫 줄에
-        parts.append("[광고] " + DISCLOSURE)
+        parts.append("[광고] " + disclosure(post))
     parts.append(post["caption"].strip())
     if post.get("link"):
         # 스레드는 게시물 안 링크가 눌림 → 바로 넣기 / 인스타 캡션 링크는 안 눌림 → 스레드로 안내

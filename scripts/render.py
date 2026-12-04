@@ -17,6 +17,7 @@ MUSTARD = "#E8A33D"
 SOFT = "#6B655C"  # 보조 글씨(연한 먹색)
 BRAND = "부산여자 살림코칭"
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다."
+OWN_DISCLOSURE = "이 게시물은 게시자가 직접 판매하는\n상품을 소개하는 광고입니다."
 
 COVER_TITLE_Y = 420       # 표지 제목 시작 높이
 COVER_TITLE_Y_LINK = 480  # 쿠팡 링크 글은 위에 수수료 문구가 들어가서 조금 내림
@@ -31,6 +32,11 @@ FALLBACK = {
     "Medium": "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc",
 }
 
+
+
+def disclosure(post: dict) -> str:
+    """내 쿠팡 상품(seller=own)이면 '직접 판매' 광고 문구, 아니면 쿠팡 파트너스 수수료 문구"""
+    return OWN_DISCLOSURE if post.get("seller") == "own" else DISCLOSURE
 
 def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     p = FONT_DIR / f"Pretendard-{weight}.otf"
@@ -100,7 +106,7 @@ def cover(post: dict, total: int) -> Image.Image:
     if post.get("link"):
         fd = font("Bold", 30)
         d.rectangle((90, 268, 98, 352), fill=MUSTARD)
-        draw_lines(d, DISCLOSURE.split("\n"), fd, 118, 270, INK, 12)
+        draw_lines(d, disclosure(post).split("\n"), fd, 118, 270, INK, 12)
     # 큰 제목
     ft = font("Black", 108)
     lines = wrap(d, post["title"], ft, W - 180)
@@ -157,7 +163,7 @@ def cover_photo(post: dict, total: int, photo: Image.Image, style: str = "full")
         top = 0
         if link:  # 수수료 문구는 표지 맨 위
             top = 130
-            draw_lines(d, DISCLOSURE.split("\n"), font("Bold", 28), 60, 30, INK, 10)
+            draw_lines(d, disclosure(post).split("\n"), font("Bold", 28), 60, 30, INK, 10)
         ph = 720 - (130 if link else 0)
         im.paste(fill(photo, W, ph), (0, top))
         y = top + ph
@@ -187,7 +193,7 @@ def cover_photo(post: dict, total: int, photo: Image.Image, style: str = "full")
     if link:
         fd = font("Bold", 28)
         d.rounded_rectangle((60, 50, W - 60, 160), radius=18, fill="#222222")
-        draw_lines(d, DISCLOSURE.split("\n"), fd, 90, 66, CREAM, 10)
+        draw_lines(d, disclosure(post).split("\n"), fd, 90, 66, CREAM, 10)
     pill(d, 90, 190 if link else 90, tag, font("Bold", 40), MUSTARD, INK)
     ft, lines = fit_title(d, title, W - 180, 4)
     fs = font("Medium", 44)
@@ -246,7 +252,7 @@ def ending(post: dict, total: int) -> Image.Image:
     d.text((90, y + 175), "@busan_sallim", font=font("Medium", 42), fill=CREAM)
     if post.get("link"):
         fd = font("Medium", 30)
-        draw_lines(d, DISCLOSURE.split("\n"), fd, 90, H - 230, "#B8B1A6", 10)
+        draw_lines(d, disclosure(post).split("\n"), fd, 90, H - 230, "#B8B1A6", 10)
     f = font("Medium", 30)
     num = f"{total} / {total}"
     d.text((W - 90 - d.textlength(num, font=f), H - 110), num, font=f, fill="#B8B1A6")

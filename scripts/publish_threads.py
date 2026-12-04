@@ -114,19 +114,19 @@ def next_threads_post() -> Path | None:
 
 
 # ---------- 글 만들기 ----------
-def ad_line() -> str:
-    return "[광고] " + P.DISCLOSURE
+def ad_line(post: dict | None = None) -> str:
+    return "[광고] " + P.disclosure(post or {})
 
 
-def link_reply(link: str, product: str) -> str:
-    return f"{ad_line()}\n\n👉 {product or '글에 나온 제품'} 보러 가기\n{link}"
+def link_reply(link: str, product: str, post: dict | None = None) -> str:
+    return f"{ad_line(post)}\n\n👉 {product or '글에 나온 제품'} 보러 가기\n{link}"
 
 
 def card_text(post: dict) -> str:
     """카드뉴스 원고(이미 검수·최종 확인된 내용)로 스레드용 짧은 글 만들기"""
     parts = []
     if post.get("link"):
-        parts.append(ad_line())
+        parts.append(ad_line(post))
     parts.append(post.get("cover_title") or post["title"])
     parts.append("\n".join(f"✔ {s['head']}" for s in post["slides"]))
     q = next((l for l in post.get("caption", "").splitlines() if l.startswith("💬")), "")
@@ -138,7 +138,7 @@ def card_text(post: dict) -> str:
 
 
 def own_text(post: dict) -> str:
-    parts = [ad_line()] if post.get("link") else []
+    parts = [ad_line(post)] if post.get("link") else []
     parts.append(post["text"].strip())
     if post.get("topic"):
         parts.append("#" + post["topic"].lstrip("#"))
@@ -249,7 +249,7 @@ def main():
         print(f"[미리보기] 슬롯={slot} 글={name} ({kind}) 사진 {len(imgs)}장 / {len(text)}자")
         print(text)
         if link:
-            print("---- 첫 댓글 ----\n" + link_reply(link, product))
+            print("---- 첫 댓글 ----\n" + link_reply(link, product, post))
         return
 
     if kind == "card":
@@ -276,7 +276,7 @@ def main():
 
     if link and reply_ok:
         try:
-            rec["reply"] = post_reply(pid, link_reply(link, product), tok)
+            rec["reply"] = post_reply(pid, link_reply(link, product, post), tok)
             save(TLOG, {**load(TLOG), name: rec})
             print("첫 댓글(링크) 완료")
         except Exception as e:

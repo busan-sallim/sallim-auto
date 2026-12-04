@@ -30,6 +30,7 @@ IG_API = "https://graph.instagram.com/v23.0"
 KEYWORDS = ["링크", "link", "LINK", "Link"]
 WINDOW_DAYS = 7
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+OWN_DISCLOSURE = "이 게시물은 게시자가 직접 판매하는 상품을 소개하는 광고입니다."
 LINK_PAGE = "https://busan-sallim.github.io/sallim-auto/"
 
 DM_OPENERS = [
@@ -89,7 +90,7 @@ def targets(test_stem: str | None) -> list[dict]:
         if (today - dt.date.fromisoformat(rec["date"])).days > WINDOW_DAYS * 2:
             continue
         out.append({"stem": stem, "media": rec["instagram"], "link": post["link"],
-                    "product": post.get("product") or "글에 나온 제품", "test": stem == test_stem})
+                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": stem == test_stem})
     # 릴스로 올린 쿠팡 링크 글 (릴스 전용 원고 포함). 릴스는 게시물 번호가 따로라 따로 살펴본다
     rl = ROOT / "reels.json"
     reels = json.loads(rl.read_text(encoding="utf-8")).get("posts", {}) if rl.exists() else {}
@@ -104,14 +105,14 @@ def targets(test_stem: str | None) -> list[dict]:
         if not post.get("link") or (today - dt.date.fromisoformat(rec["date"])).days > WINDOW_DAYS * 2:
             continue
         out.append({"stem": stem + " (릴스)", "media": media, "link": post["link"],
-                    "product": post.get("product") or "글에 나온 제품", "test": False})
+                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": False})
     return out
 
 
 def dm_text(t: dict) -> str:
     parts = []
     if not t["test"]:
-        parts.append("[광고] " + DISCLOSURE)  # 공정위 지침: 수수료 문구는 맨 앞
+        parts.append("[광고] " + (OWN_DISCLOSURE if t.get("own") else DISCLOSURE))  # 공정위 지침: 수수료 문구는 맨 앞
     parts.append(random.choice(DM_OPENERS))
     parts.append(f"👉 {t['product']}\n{t['link']}")
     parts.append(random.choice(DM_CLOSERS))
