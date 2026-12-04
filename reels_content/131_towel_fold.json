@@ -1,0 +1,50 @@
+{
+  "tag": "정리수납",
+  "hook": "수건장 매번 무너지죠?",
+  "title": "수건은 세 번 접어 세워 두세요",
+  "subtitle": "꺼낼 때 옆 수건이 안 무너져요",
+  "slides": [
+    {
+      "head": "세로로 3등분",
+      "body": "수건을 길게 펴고 세로로 세 번 접어 긴 띠를 만들어요."
+    },
+    {
+      "head": "반으로 두 번",
+      "body": "긴 띠를 반으로 접고 한 번 더 접으면 도톰한 네모가 돼요."
+    },
+    {
+      "head": "눕히지 말고 세우기",
+      "body": "접힌 쪽이 앞으로 오게 세워서 나란히 꽂아요. 하나 빼도 옆이 안 쓰러져요."
+    },
+    {
+      "head": "다 마른 뒤 접기",
+      "body": "덜 마른 채 접어 두면 냄새가 나기 쉬워요. 완전히 말린 뒤 접어요."
+    }
+  ],
+  "caption": "수건 하나 꺼냈는데 수건장이 와르르 무너지죠.\n세 번 접어 세워 두면 하나씩 쏙 빠져요.\n\n💬 수건, 눕혀 쌓는 편이에요 세우는 편이에요?\n저장해두고 빨래 갤 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "수건접기",
+    "정리수납",
+    "욕실정리",
+    "살림팁"
+  ],
+  "link": "",
+  "product": "",
+  "photos": [
+    "folded towels stack",
+    "folding towel lengthwise",
+    "folding towel in half",
+    "towels standing in drawer",
+    "drying towels on rack"
+  ],
+  "review": {
+    "date": "2026-12-04",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "1차 검수: 널리 알려진 방법, 과장 없음, 칼날·전기·뜨거운 물 안전 문구 포함, 신원 정보 없음, 최근 주제와 중복 없음",
+    "hash": "000aaea9d05b34ff"
+  }
+}

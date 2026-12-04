@@ -1,0 +1,50 @@
+{
+  "tag": "주방 살림",
+  "hook": "마늘, 아직 하나씩 까요?",
+  "title": "마늘은 물에 불리면 잘 까져요",
+  "subtitle": "껍질이 말랑해져서 손이 덜 아파요",
+  "slides": [
+    {
+      "head": "쪽으로 나누기",
+      "body": "통마늘을 손으로 눌러 쪽마다 떼어 놓아요."
+    },
+    {
+      "head": "물에 담가 두기",
+      "body": "미지근한 물에 10분쯤 담가 두면 껍질이 말랑해져요."
+    },
+    {
+      "head": "꼭지부터 벗기기",
+      "body": "꼭지 쪽을 살짝 잘라 내고 껍질을 밀면 잘 벗겨지는 편이에요. 칼은 손끝을 오므리고 써요."
+    },
+    {
+      "head": "통에 넣고 흔들기",
+      "body": "뚜껑 있는 통에 넣고 세게 흔들어도 껍질이 꽤 떨어져요. 남은 건 손으로 마무리해요."
+    }
+  ],
+  "caption": "마늘 하나하나 까다 보면 손톱이 아프죠.\n물에 잠깐 불리면 껍질이 말랑해져서 훨씬 수월해요.\n\n💬 마늘, 통으로 사세요 깐 걸로 사세요?\n저장해두고 김장·요리 전에 꺼내 보세요 🧺",
+  "hashtags": [
+    "마늘까기",
+    "주방살림",
+    "살림팁",
+    "요리팁"
+  ],
+  "link": "",
+  "product": "",
+  "photos": [
+    "garlic bulbs",
+    "separating garlic cloves",
+    "garlic cloves soaking water bowl",
+    "peeling garlic clove knife",
+    "garlic in jar shaking"
+  ],
+  "review": {
+    "date": "2026-12-04",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "1차 검수: 널리 알려진 방법, 과장 없음, 칼날·전기·뜨거운 물 안전 문구 포함, 신원 정보 없음, 최근 주제와 중복 없음",
+    "hash": "be92d67f8d33dabc"
+  }
+}

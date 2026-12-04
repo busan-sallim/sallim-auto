@@ -1,0 +1,55 @@
+{
+  "tag": "주방 살림",
+  "hook": "도마 하나로 고기·채소 다?",
+  "title": "도마는 고기용·채소용 나눠 써요",
+  "subtitle": "날고기 즙이 채소에 옮을 수 있어요",
+  "slides": [
+    {
+      "head": "용도별로 나누기",
+      "body": "날고기·생선용과 바로 먹는 채소·과일용 도마를 따로 써요. 색으로 나누면 헷갈리지 않아요."
+    },
+    {
+      "head": "하나뿐이라면 순서",
+      "body": "도마가 하나라면 채소를 먼저 썰고, 고기는 마지막에 썰어요."
+    },
+    {
+      "head": "쓰고 바로 씻기",
+      "body": "고기를 썬 도마는 세제로 바로 씻고 뜨거운 물로 헹궈요. 뜨거운 물에 손 데지 않게 조심해요."
+    },
+    {
+      "head": "세워서 말리기",
+      "body": "물기가 고이지 않게 세워서 바람 잘 드는 곳에서 말려요."
+    },
+    {
+      "head": "칼질은 도마 위에서만",
+      "body": "칼은 손끝을 오므리고 천천히 써요. 칼자국이 깊어지면 도마를 바꿀 때예요."
+    }
+  ],
+  "caption": "고기 썬 도마에 바로 채소 썰고 있진 않나요?\n날고기 즙이 옮지 않게 도마는 나눠 쓰는 게 기본이에요.\n\n💬 집에 도마 몇 개 쓰세요?\n저장해두고 장 보고 손질할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "도마",
+    "주방위생",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "",
+  "product": "",
+  "photos": [
+    "cutting board vegetables meat",
+    "two colored cutting boards",
+    "chopping vegetables board",
+    "washing cutting board sink",
+    "cutting boards standing drying",
+    "knife on cutting board"
+  ],
+  "review": {
+    "date": "2026-12-04",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "1차 검수: 널리 알려진 방법, 과장 없음, 칼날·전기·뜨거운 물 안전 문구 포함, 신원 정보 없음, 최근 주제와 중복 없음",
+    "hash": "bd80b31560228ef1"
+  }
+}
