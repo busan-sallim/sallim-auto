@@ -518,5 +518,12 @@
     "slot": "morning",
     "kind": "card",
     "at": 1796335954
+  },
+  "064_curtain_night": {
+    "id": "17967095823247367",
+    "date": "2026-12-04",
+    "slot": "lunch",
+    "kind": "own",
+    "at": 1796346844
   }
 }
