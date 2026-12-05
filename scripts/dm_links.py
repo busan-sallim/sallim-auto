@@ -30,7 +30,7 @@ IG_API = "https://graph.instagram.com/v23.0"
 KEYWORDS = ["링크", "link", "LINK", "Link"]
 WINDOW_DAYS = 7
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
-OWN_DISCLOSURE = DISCLOSURE  # 2026-12-05 사용자 결정: 내 상품도 파트너스 링크 + 파트너스 문구
+OWN_DISCLOSURE = "이 게시물은 게시자가 직접 판매하는 상품을 소개하는 광고입니다."
 LINK_PAGE = "https://busan-sallim.github.io/sallim-auto/"
 
 DM_OPENERS = [

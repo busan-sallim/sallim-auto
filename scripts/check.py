@@ -134,10 +134,9 @@ def link_problems(post: dict) -> list[str]:
     if not link:
         return []
     if post.get("seller") == "own":
-        # 파트너스 문구를 붙이므로 수수료가 실제로 생기는 파트너스 링크만 허용
-        if re.match(r"^https://link\.coupang\.com/", link):
+        if re.match(r"^https://(link\.coupang\.com/|(www\.)?coupang\.com/vp/products/)", link):
             return []
-        return ["내 상품도 파트너스 링크(link.coupang.com)여야 함 — 파트너스 문구와 맞아야 함"]
+        return ["내 상품 링크가 쿠팡 상품 주소가 아님"]
     if not re.match(r"^https://(link\.)?coupang\.com/", link):
         return ["링크가 쿠팡 파트너스 주소가 아님"]
     return []

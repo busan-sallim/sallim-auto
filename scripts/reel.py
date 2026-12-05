@@ -285,7 +285,8 @@ def build(post: dict, photos=None):
 
     ad = None
     if post.get("link"):
-        msg = "유료 광고 포함 · 쿠팡 파트너스 수수료를 받아요"
+        msg = ("광고 · 제가 직접 판매하는 상품이에요" if post.get("seller") == "own"
+               else "유료 광고 포함 · 쿠팡 파트너스 수수료를 받아요")
         ad = text_layer(msg, card_font("Bold", 38), INK)
     return scenes, t, ad
 

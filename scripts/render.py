@@ -17,7 +17,7 @@ MUSTARD = "#E8A33D"
 SOFT = "#6B655C"  # 보조 글씨(연한 먹색)
 BRAND = "부산여자 살림코칭"
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다."
-OWN_DISCLOSURE = DISCLOSURE  # 2026-12-05 사용자 결정: 내 상품도 파트너스 문구
+OWN_DISCLOSURE = "이 게시물은 게시자가 직접 판매하는\n상품을 소개하는 광고입니다."
 
 COVER_TITLE_Y = 420       # 표지 제목 시작 높이
 COVER_TITLE_Y_LINK = 480  # 쿠팡 링크 글은 위에 수수료 문구가 들어가서 조금 내림
