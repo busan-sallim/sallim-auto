@@ -540,5 +540,12 @@
     "slot": "morning",
     "kind": "card",
     "at": 1796421841
+  },
+  "066_airfryer_heater": {
+    "id": "18447847543179081",
+    "date": "2026-12-05",
+    "slot": "lunch",
+    "kind": "own",
+    "at": 1796442120
   }
 }
