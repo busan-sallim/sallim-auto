@@ -43,7 +43,7 @@ def card(it: dict) -> str:
     return f"""
       <li class="item">
         <span class="tag">{e(it.get("tag", ""))}</span>
-        <p class="title">{e(it["title"])}</p>{'<p class="ad">[광고] 제가 직접 판매하는 상품이에요.</p>' if it.get("seller") == "own" else ""}
+        <p class="title">{e(it["title"])}</p>
         <a class="btn" href="{e(it["link"])}" target="_blank" rel="sponsored noopener">
           {e(it.get("product") or "글에 나온 제품")} 보러 가기 <span aria-hidden="true">→</span>
         </a>
