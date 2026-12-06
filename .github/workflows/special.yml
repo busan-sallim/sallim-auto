@@ -1,0 +1,46 @@
+name: 특별 영상 1회 발행
+
+on:
+  push:
+    paths: ["special_now.txt"]   # 첫 줄에 special/ 안의 이름을 적어 올리면 그 영상을 바로 올린다
+  workflow_dispatch:
+    inputs:
+      stem:
+        description: "special/ 안의 이름 (예: haedal_december)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IDENTITY_WORDS: ${{ secrets.IDENTITY_WORDS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 발행
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: |
+          s="${{ inputs.stem }}"
+          [ -z "$s" ] && s=$(head -1 special_now.txt | tr -d '[:space:]')
+          python scripts/publish_special.py "$s"
+      - name: 기록 저장
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add special/*.json
+          git commit -m "특별 영상 발행 기록" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
