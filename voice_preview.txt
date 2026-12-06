@@ -1,3 +1,1 @@
-129_potato_onion
-pick=0=7,1=10f,2=8,3=6,4=0,5=6
-# 대사 2차
+131_towel_fold

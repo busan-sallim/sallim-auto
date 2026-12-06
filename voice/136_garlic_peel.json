@@ -1,0 +1,85 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "scenes": [
+  {
+   "say": "마늘, 아직 손톱으로 하나씩 까요? 물 한 그릇이면 쉬워져요!",
+   "show": [
+    "마늘 아직 손톱으로?",
+    "물 한 그릇이면!"
+   ],
+   "videos": [
+    "garlic",
+    "peeling garlic",
+    "garlic cloves"
+   ],
+   "photo": "garlic bulbs"
+  },
+  {
+   "say": "먼저 통마늘을 꾹 눌러서 쪽마다 떼어 놔요.",
+   "show": [
+    "통마늘 꾹",
+    "쪽마다 떼기"
+   ],
+   "videos": [
+    "garlic cloves",
+    "garlic bulb",
+    "separating garlic"
+   ],
+   "photo": "garlic cloves separated"
+  },
+  {
+   "say": "미지근한 물에 10분쯤! 껍질이 말랑해져요.",
+   "show": [
+    "미지근한 물 10분",
+    "껍질 말랑"
+   ],
+   "videos": [
+    "garlic in water",
+    "bowl of water",
+    "garlic cloves"
+   ],
+   "photo": "garlic cloves in bowl of water"
+  },
+  {
+   "say": "칼 쓸 땐 손끝 오므리고! 꼭지를 살짝 자르고 껍질을 밀어요.",
+   "show": [
+    "손끝 오므리고",
+    "꼭지 자르고 밀기"
+   ],
+   "videos": [
+    "peeling garlic",
+    "cutting garlic",
+    "garlic knife"
+   ],
+   "photo": "peeling garlic clove"
+  },
+  {
+   "say": "더 귀찮다면? 뚜껑 있는 통에 넣고 세게 흔들어요! 남은 건 손으로 마무리해요.",
+   "show": [
+    "통에 넣고 흔들기",
+    "남은 건 손으로"
+   ],
+   "videos": [
+    "shaking jar",
+    "peeled garlic",
+    "jar with lid"
+   ],
+   "photo": "peeled garlic cloves"
+  },
+  {
+   "say": "오늘 마늘 깔 땐 물부터 받아 보세요! 저장해 두고 따라 해요.",
+   "show": [
+    "오늘은 물부터",
+    "받아 보세요!"
+   ],
+   "videos": [
+    "peeled garlic",
+    "garlic",
+    "cooking garlic"
+   ],
+   "photo": "peeled garlic bowl"
+  }
+ ]
+}

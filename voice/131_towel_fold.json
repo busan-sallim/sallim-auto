@@ -1,0 +1,85 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "scenes": [
+  {
+   "say": "수건장, 하나 빼면 와르르 무너지죠? 문제는 접는 방법이에요!",
+   "show": [
+    "수건장 와르르?",
+    "범인은 접는 법!"
+   ],
+   "videos": [
+    "folding towel",
+    "towels stack",
+    "folded towels"
+   ],
+   "photo": "folded towels shelf"
+  },
+  {
+   "say": "먼저 세로로 길게! 3등분으로 접어서 긴 띠를 만들어요.",
+   "show": [
+    "세로로 3등분",
+    "긴 띠 만들기"
+   ],
+   "videos": [
+    "folding towel",
+    "towel folding hands",
+    "folding laundry"
+   ],
+   "photo": "folding white towel"
+  },
+  {
+   "say": "그다음 반으로, 한 번 더 반! 도톰한 네모가 돼요.",
+   "show": [
+    "반으로 접고",
+    "한 번 더 반!"
+   ],
+   "videos": [
+    "folding towel",
+    "folding laundry",
+    "towels"
+   ],
+   "photo": "folded towel square"
+  },
+  {
+   "say": "이제 눕히지 말고 세워요! 하나 빼도 옆이 안 쓰러져요.",
+   "show": [
+    "눕히지 말고",
+    "세워서 꽂기"
+   ],
+   "videos": [
+    "towels in basket",
+    "rolled towels",
+    "towel storage"
+   ],
+   "photo": "towels standing in drawer"
+  },
+  {
+   "say": "잠깐! 덜 마른 채 접으면요? 냄새 나기 쉬워요. 완전히 말린 뒤에 접어요.",
+   "show": [
+    "덜 마르면 냄새",
+    "완전히 말린 뒤"
+   ],
+   "videos": [
+    "towels drying",
+    "laundry drying",
+    "clothesline towels"
+   ],
+   "photo": "towels drying on rack"
+  },
+  {
+   "say": "오늘 개는 수건부터 세워 보세요! 저장해 두고 따라 해요.",
+   "show": [
+    "오늘 수건부터",
+    "세워 보세요!"
+   ],
+   "videos": [
+    "folded towels",
+    "towels shelf",
+    "bathroom towels"
+   ],
+   "photo": "neatly folded towels"
+  }
+ ]
+}
