@@ -20,8 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ko_read import char_error, ko_say  # noqa: E402
 
 TRIES = 6        # 장면당 최대 몇 번 만들어 볼지
-GOOD = 0.05      # 이 정도로 똑같이 들리면 바로 채택
-WARN = 0.10      # 이보다 많이 틀리면 ⚠ (승인 전에 대사를 바꿔야 함)
+GOOD = 0.0       # 받아쓰기와 글자가 똑같아야 바로 채택
+WARN = 0.05      # 이보다 많이 틀리면 ⚠ (승인 전에 대사를 바꿔야 함)
 MAX_SPEED = 1.25
 
 spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -51,9 +51,13 @@ report = []
 for i, sc in enumerate(spec["scenes"]):
     text = ko_say(sc["say"])
     best = None
-    for k in range(TRIES if asr else 1):
+    # 그래도 틀리면 조금 천천히 다시 (12/8: 훅 '지금 당장'이 '지금장'으로 뭉개짐)
+    plan = [speed] * (TRIES if asr else 1) + ([speed - 0.1] * 4 if asr else [])
+    for k, sp in enumerate(plan):
+        if k == TRIES and best[0] <= GOOD:
+            break
         # pitch > 1 = 높은 목소리: 느리게 만든 뒤 그만큼 빨리 감아 말 속도는 유지 (2026-12-01 사용자가 고른 4번)
-        wav, dur = tts.synthesize(text, voice_style=style, lang="ko", total_steps=64, speed=max(0.7, speed / f))
+        wav, dur = tts.synthesize(text, voice_style=style, lang="ko", total_steps=64, speed=max(0.7, sp / f))
         wav = wav[:, : int(float(np.ravel(dur)[0]) * tts.sample_rate) + int(0.06 * tts.sample_rate)]  # 끝 글자 안 잘리게 여유
         if f != 1.0:
             x = wav[0]
