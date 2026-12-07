@@ -40,9 +40,11 @@ def items() -> list[dict]:
 
 def card(it: dict) -> str:
     e = html.escape
+    from link_numbers import number
+    n = number(it["link"])
     return f"""
       <li class="item">
-        <span class="tag">{e(it.get("tag", ""))}</span>
+        <span class="tag">{f"{n}번 · " if n else ""}{e(it.get("tag", ""))}</span>
         <p class="title">{e(it["title"])}</p>{'<p class="ad">[광고] 제가 직접 판매하는 상품이에요.</p>' if it.get("seller") == "own" else ""}
         <a class="btn" href="{e(it["link"])}" target="_blank" rel="sponsored noopener">
           {e(it.get("product") or "글에 나온 제품")} 보러 가기 <span aria-hidden="true">→</span>
@@ -52,6 +54,13 @@ def card(it: dict) -> str:
 
 def build() -> Path:
     its = items()
+    # 2026-12-07: '프로필 링크 ○번'으로 안내하므로 번호 큰 것(새 제품)부터, 같은 제품은 한 번만
+    from link_numbers import table
+    nums, seen, uniq = table(), set(), []
+    for i in sorted(its, key=lambda x: nums.get(x["link"], 0), reverse=True):
+        if i["link"] not in seen:
+            seen.add(i["link"]); uniq.append(i)
+    its = uniq
     body = "".join(card(i) for i in its) if its else """
       <li class="empty">곧 첫 추천 제품이 올라와요.<br>매일 저녁 살림 카드뉴스는 인스타에서 먼저 만나요 🧺</li>"""
     page = f"""<!doctype html>

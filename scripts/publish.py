@@ -134,14 +134,25 @@ def build_text(post: dict, for_threads: bool) -> str:
     if post.get("link"):
         # 공정위 지침: 수수료 문구는 '더보기' 전에 보이는 첫 줄에
         parts.append("[광고] " + disclosure(post))
-    parts.append(post["caption"].strip())
+    cap = post["caption"].strip()
+    if not for_threads and not cap.startswith("["):
+        # 2026-12-07: 잘 되는 살림 계정들은 캡션 첫 줄을 '[저장] …'으로 시작해 저장할 이유를 먼저 보여 줌
+        cap = "[저장] " + cap
+    parts.append(cap)
     if post.get("link"):
         # 스레드는 게시물 안 링크가 눌림 → 바로 넣기 / 인스타 캡션 링크는 안 눌림 → 스레드로 안내
         name = post.get("product") or "글에 나온 제품"
         if for_threads:
             parts.append(f"👉 {name} 보러 가기\n{post['link']}")
         else:
-            parts.append(f"👉 {name} 링크는 스레드(@busan_sallim) 같은 글 첫 댓글에 있어요")
+            # 2026-12-07: 프로필 링크(링크 모음 페이지)에 번호로 안내 — 잘 되는 살림 계정들의 '프로필 링크 ○번' 방식
+            try:
+                from link_numbers import number
+                n = number(post["link"])
+            except Exception:
+                n = None
+            where = f"프로필 링크 모음 {n}번" if n else "프로필 링크 모음"
+            parts.append(f"👉 {name} 링크는 {where}에 있어요 (스레드 @busan_sallim 첫 댓글에도)")
     # 인스타 공식: '보내기(공유)'가 팔로워 아닌 사람에게 닿는 가장 강한 신호 → 보내기 안내 한 줄 (문장 돌려쓰기)
     sends = ["📤 이 살림 팁이 필요한 가족·친구에게 보내 주세요", "📤 같이 사는 사람에게 슬쩍 보내 두세요",
              "📤 살림 같이 하는 친구한테 공유해 주세요", "📤 필요한 분께 보내 주면 저장보다 오래 남아요"]
