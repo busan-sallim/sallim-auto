@@ -576,5 +576,12 @@
     "slot": "night",
     "kind": "own",
     "at": 1796553005
+  },
+  "042_frozen_pipe": {
+    "id": "18151149658580631",
+    "date": "2026-12-07",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1796614637
   }
 }
