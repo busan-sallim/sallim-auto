@@ -1,0 +1,86 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "list",
+ "scenes": [
+  {
+   "say": "귤 한 박스, 일주일 만에 곰팡이 핀 적 있죠? 받자마자 이것부터!",
+   "show": [
+    "귤 곰팡이 막는 4가지",
+    "받자마자 이것부터"
+   ],
+   "videos": [
+    "tangerines",
+    "mandarin oranges",
+    "citrus"
+   ],
+   "photo": "tangerines box"
+  },
+  {
+   "say": "1번! 상자에서 바로 다 꺼내요. 상한 귤 하나가 옆으로 금방 번져요.",
+   "show": [
+    "1. 바로 다 꺼내기",
+    "상한 귤 골라내기"
+   ],
+   "videos": [
+    "tangerines",
+    "peeling tangerine",
+    "citrus fruit"
+   ],
+   "photo": "tangerines"
+  },
+  {
+   "say": "2번! 마른 행주로 물기를 닦아요. 물기가 있으면 곰팡이가 잘 펴요.",
+   "show": [
+    "2. 물기 닦기",
+    "마른 행주로"
+   ],
+   "videos": [
+    "wiping",
+    "cloth",
+    "cleaning fruit"
+   ],
+   "photo": "wiping fruit cloth"
+  },
+  {
+   "say": "3번! 신문지 깔고 한 겹으로 펼쳐요. 눌린 곳부터 물러요.",
+   "show": [
+    "3. 한 겹으로 펼치기",
+    "겹치지 않게"
+   ],
+   "videos": [
+    "tangerines table",
+    "oranges",
+    "fruit on table"
+   ],
+   "photo": "tangerines on table"
+  },
+  {
+   "say": "4번! 곰팡이 핀 귤은 아까워도 버려요. 속까지 퍼졌을 수 있어요.",
+   "show": [
+    "4. 곰팡이 귤은 버리기",
+    "닿은 귤도 살피기"
+   ],
+   "videos": [
+    "fruit",
+    "tangerine",
+    "orange fruit"
+   ],
+   "photo": "moldy fruit"
+  },
+  {
+   "say": "귤 좋아하는 친구한테 보내 주고, 저장해 두세요!",
+   "show": [
+    "귤 좋아하는 친구에게",
+    "보내 주기"
+   ],
+   "videos": [
+    "tangerines bowl",
+    "citrus",
+    "winter fruit"
+   ],
+   "photo": "tangerines bowl"
+  }
+ ]
+}

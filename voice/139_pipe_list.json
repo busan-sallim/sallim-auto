@@ -1,0 +1,86 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "list",
+ "scenes": [
+  {
+   "say": "한파 오기 전에 이 4가지 안 하면, 수도가 꽁꽁 얼 수 있어요!",
+   "show": [
+    "한파 전 4가지",
+    "안 하면 수도 꽁꽁"
+   ],
+   "videos": [
+    "snow winter",
+    "frozen",
+    "icicles"
+   ],
+   "photo": "frozen pipe winter"
+  },
+  {
+   "say": "1번! 계량기함 보온. 안을 헌 옷이나 보온재로 채우고 뚜껑을 꼭 닫아요.",
+   "show": [
+    "1. 계량기함 보온",
+    "헌 옷으로 채우기"
+   ],
+   "videos": [
+    "winter clothes",
+    "old sweater",
+    "insulation"
+   ],
+   "photo": "water meter box"
+  },
+  {
+   "say": "2번! 집 비울 땐 보일러 끄지 말고 외출 모드!",
+   "show": [
+    "2. 보일러 끄지 말고",
+    "외출 모드"
+   ],
+   "videos": [
+    "thermostat",
+    "boiler",
+    "heating"
+   ],
+   "photo": "boiler thermostat"
+  },
+  {
+   "say": "3번! 아주 추운 밤엔 수도꼭지를 아주 조금 틀어 두세요. 흐르는 물은 잘 안 얼어요.",
+   "show": [
+    "3. 추운 밤엔",
+    "물 아주 조금"
+   ],
+   "videos": [
+    "dripping faucet",
+    "faucet water",
+    "tap water"
+   ],
+   "photo": "dripping faucet"
+  },
+  {
+   "say": "4번! 얼었다면 뜨거운 물 말고 미지근한 물로 천천히. 불은 절대 대지 마세요.",
+   "show": [
+    "4. 얼었을 땐 미지근한 물",
+    "불은 절대 ❌"
+   ],
+   "videos": [
+    "warm water",
+    "towel",
+    "pouring water"
+   ],
+   "photo": "towel warm water"
+  },
+  {
+   "say": "혼자 사는 가족 있죠? 이 영상 보내 주고, 저장해 두세요!",
+   "show": [
+    "혼자 사는 가족에게 보내기",
+    "저장해 두고 체크"
+   ],
+   "videos": [
+    "snow house",
+    "winter home",
+    "snowy street"
+   ],
+   "photo": "snow house winter"
+  }
+ ]
+}

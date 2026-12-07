@@ -1,0 +1,86 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "list",
+ "scenes": [
+  {
+   "say": "전기장판, 이 4가지 중 몇 개 하고 있어요? 하나라도 하면 위험할 수 있어요!",
+   "show": [
+    "전기장판 실수 4가지",
+    "몇 개 해당돼요?"
+   ],
+   "videos": [
+    "electric blanket",
+    "bed blanket",
+    "cozy bed"
+   ],
+   "photo": "electric blanket bed"
+  },
+  {
+   "say": "1번! 접어서 쓰기. 열선이 꺾이면 그 자리가 뜨거워지거나 끊어질 수 있어요.",
+   "show": [
+    "1. 접어서 쓰기 ❌",
+    "꼭 평평하게"
+   ],
+   "videos": [
+    "folding blanket",
+    "making bed",
+    "blanket"
+   ],
+   "photo": "folded blanket"
+  },
+  {
+   "say": "2번! 위에 두꺼운 요나 무거운 물건 올리기. 열이 빠지지 못해 과열될 수 있어요.",
+   "show": [
+    "2. 위에 무거운 것 ❌",
+    "얇은 이불이면 충분"
+   ],
+   "videos": [
+    "heavy blanket",
+    "bed sheets",
+    "bedroom"
+   ],
+   "photo": "heavy blankets bed"
+  },
+  {
+   "say": "3번! 높은 온도로 오래 자기. 저온 화상을 입을 수 있어요. 낮은 단계나 타이머로!",
+   "show": [
+    "3. 높은 온도로 밤새 ❌",
+    "낮은 단계·타이머"
+   ],
+   "videos": [
+    "sleeping bed night",
+    "bedroom night",
+    "bed"
+   ],
+   "photo": "bed night warm"
+  },
+  {
+   "say": "4번! 외출할 때 버튼만 끄기. 플러그까지 뽑아 두세요.",
+   "show": [
+    "4. 버튼만 끄기 ❌",
+    "플러그까지 뽑기"
+   ],
+   "videos": [
+    "unplugging",
+    "power plug",
+    "socket"
+   ],
+   "photo": "power plug unplug"
+  },
+  {
+   "say": "부모님 댁 전기장판도 걱정되죠? 이 영상 보내 드리고, 저장해 두세요!",
+   "show": [
+    "부모님께도 보내 드리기",
+    "저장해 두고 체크"
+   ],
+   "videos": [
+    "cozy bedroom",
+    "warm home",
+    "winter home"
+   ],
+   "photo": "cozy bedroom"
+  }
+ ]
+}
