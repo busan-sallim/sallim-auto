@@ -120,8 +120,34 @@ def label_png(out: Path):
     im.save(out)
 
 
+AD_SECONDS = 3.6  # 쿠팡 링크 글: 처음 3.6초 광고 표시 (reel.py 카드 릴스와 같은 기준)
+
+
+def post_of(stem: str) -> dict:
+    for folder in ("reels_content", "content"):
+        f = ROOT / folder / f"{stem}.json"
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+    return {}
+
+
+def ad_png(post: dict, out: Path):
+    """화면 위쪽 가운데 광고 띠 — 링크 글이면 첫 3.6초 동안 보인다 (공정위 추천·보증 지침)"""
+    msg = ("광고 · 제가 직접 판매하는 상품이에요" if post.get("seller") == "own"
+           else "유료 광고 포함 · 쿠팡 파트너스 수수료를 받아요")
+    f = reel.card_font("Bold", 38)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    tw = int(d.textlength(msg, font=f))
+    x = (W - tw) // 2
+    d.rounded_rectangle((x - 28, 232, x + tw + 28, 302), 16, fill=(255, 255, 255, 235))
+    d.text((x, 242), msg, font=f, fill=(34, 34, 34))
+    im.save(out)
+
+
 def render(stem: str, picks: str, wavdir: Path, final: bool = False):
     spec = spec_of(stem)
+    post = post_of(stem)
     cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8"))
     raw = {int(a): b for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
     chosen = {i: int(b.rstrip("f")) for i, b in raw.items()}
@@ -129,8 +155,12 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
     work = ROOT / "out" / stem / "voice"
     work.mkdir(parents=True, exist_ok=True)
     label_png(work / "label.png")
+    has_ad = bool(post.get("link"))
+    if has_ad:
+        ad_png(post, work / "ad.png")
     ff = reel.FFMPEG
     parts, clips = [], {}
+    elapsed = 0.0  # 이 장면이 영상 전체에서 시작하는 시각
     for i, sc in enumerate(spec["scenes"]):
         item = cands[i][chosen[i]]
         vid, still = item["id"], bool(item.get("photo"))
@@ -156,7 +186,11 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
             cmd += ["-i", str(png)]
             spans.append(t)
             t += dur * 0.85 * len(line) / total
+        ad_left = AD_SECONDS - elapsed if has_ad else 0.0
+        if ad_left > 0:
+            cmd += ["-i", str(work / "ad.png")]
         cmd += ["-i", str(wav)]
+        audio_in = len(lines) + 2 + (1 if ad_left > 0 else 0)
         top = 1180 - 90 * len(lines)
         # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
         zoom = 0.16 if still else 0.07  # 사진은 더 크게 움직인다
@@ -172,7 +206,10 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
             slide = "0" if i == 0 else f"70*pow(max(0\\,1-(t-{s:.2f})/0.22)\\,3)"
             fc += f";[{last}][{k + 2}:v]overlay=0:'{top + k * 190}+{slide}':enable='gte(t\\,{s:.2f})'[c{k}]"
             last = f"c{k}"
-        fc += f";[{len(lines) + 2}:a]adelay={int(lead * 1000)}:all=1,apad,aresample=44100[a]"
+        if ad_left > 0:
+            fc += f";[{last}][{len(lines) + 2}:v]overlay=0:0:enable='lt(t\\,{ad_left:.2f})'[ad]"
+            last = "ad"
+        fc += f";[{audio_in}:a]adelay={int(lead * 1000)}:all=1,apad,aresample=44100[a]"
         part = work / f"part_{i}.mp4"
         cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", str(FPS),
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -180,6 +217,7 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
         print(f"장면 {i}: {dur:.2f}초 만드는 중", flush=True)
         subprocess.run(cmd, check=True, timeout=420)
         parts.append(part)
+        elapsed += dur
     lst = work / "list.txt"
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
     joined = work / "joined.mp4"

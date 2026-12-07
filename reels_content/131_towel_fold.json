@@ -28,8 +28,8 @@
     "욕실정리",
     "살림팁"
   ],
-  "link": "",
-  "product": "",
+  "link": "https://link.coupang.com/a/jinh9c1Foi",
+  "product": "수건 정리함 (쿠팡 검색 결과)",
   "photos": [
     "folded towels stack",
     "folding towel lengthwise",
@@ -38,19 +38,13 @@
     "drying towels on rack"
   ],
   "review": {
-    "date": "2026-12-04",
+    "date": "2026-12-08",
     "by": "claude",
     "real_method": "통과",
     "legal": "통과",
     "safe": "통과",
     "common_practice": "통과",
-    "note": "1차 검수: 널리 알려진 방법, 과장 없음, 칼날·전기·뜨거운 물 안전 문구 포함, 신원 정보 없음, 최근 주제와 중복 없음",
-    "hash": "000aaea9d05b34ff"
-  },
-  "final_check": {
-    "date": "2026-12-06",
-    "by": "claude",
-    "note": "12/6 밤 음성 릴스 장면표 확인: 훅 접힌 수건 더미+큰 문구 선명, 접기 손동작 영상·접힌 수건·세운 말린 수건·건조대 수건, 글과 사진 일치, 얼굴·로고 없음, 과장 없음",
-    "hash": "000aaea9d05b34ff"
+    "note": "12/8 쿠팡 파트너스 검색 링크 추가(영상 주제와 같은 상품군), 제품명은 일반 명칭+'쿠팡 검색 결과', 써 본 척·효능 문구 없음, 수수료 문구·#광고 자동, 해시태그 4개, 기존 검수 내용 그대로. 대본 마지막 장면에 '프로필 링크' 안내 추가(사실 범위 안)",
+    "hash": "c7e7bc5ea73e8940"
   }
 }

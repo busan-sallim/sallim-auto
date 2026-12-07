@@ -123,4 +123,6 @@ def build() -> Path:
 
 
 if __name__ == "__main__":
+    from link_numbers import table
+    table(save=True)  # 새 링크 번호를 고정 (이미 붙은 번호는 안 바뀜)
     print(build())
