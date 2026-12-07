@@ -120,8 +120,33 @@ def replace_comments(stem: str):
         sys.exit(1)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and (len(sys.argv) < 3 or sys.argv[2] != "replace_ig"):
     if len(sys.argv) > 2 and sys.argv[2] == "replace":
         replace_comments(sys.argv[1])
     else:
         main(sys.argv[1])
+
+
+def replace_ig(stem: str, new_key: str, old_id_key: str):
+    """인스타 풀이 댓글만 교체: 새 댓글(d[new_key]) 달고 예전 댓글(posted[old_id_key]) 삭제. 다시 실행해도 중복 없음"""
+    f = ROOT / "special" / f"{stem}.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    done, tok = d["posted"], os.environ["IG_TOKEN"]
+    if [w for w in IDENTITY_WORDS if w in d[new_key]]:
+        sys.exit("신원 단어가 있어 올리지 않아요")
+    id_key = f"ig_{new_key}"
+    if not done.get(id_key):
+        done[id_key] = P.call("POST", f"{P.IG_API}/{done['instagram']}/comments",
+                              data={"message": d[new_key], "access_token": tok})["id"]
+        print("인스타 새 풀이 댓글 완료")
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    del_key = f"{old_id_key}_deleted"
+    if done.get(old_id_key) and not done.get(del_key):
+        P.call("DELETE", f"{P.IG_API}/{done[old_id_key]}", params={"access_token": tok})
+        done[del_key] = True
+        print("인스타 예전 댓글 삭제 완료")
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "replace_ig":
+    replace_ig(sys.argv[1], sys.argv[3], sys.argv[4])
