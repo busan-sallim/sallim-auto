@@ -87,7 +87,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q "git+https://github.com/supertone-inc/supertonic-py@$SUPERTONIC_REF"
+      - run: pip install -q "git+https://github.com/supertone-inc/supertonic-py@$SUPERTONIC_REF" "faster-whisper==1.2.1"
       - run: python scripts/voice_tts.py "voice/${{ needs.plan.outputs.stem }}.json" /tmp/wav
       - uses: actions/upload-artifact@v4
         with: { name: wav, path: /tmp/wav }
@@ -114,6 +114,8 @@ jobs:
       - env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
         run: python scripts/reel_voice.py render "${{ needs.plan.outputs.stem }}" "${{ needs.plan.outputs.picks }}" /tmp/wav ${{ needs.plan.outputs.final }}
+      - name: 목소리 읽기 확인표 남기기 (대사 / 들린 말 / 틀린 비율)
+        run: mkdir -p review/voice && cp /tmp/wav/read.txt "review/voice/${{ needs.plan.outputs.stem }}_read.txt" || true
       - run: |
           git config user.name "sallim-bot"
           git config user.email "sallim-bot@users.noreply.github.com"
