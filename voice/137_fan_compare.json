@@ -1,0 +1,85 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "scenes": [
+  {
+   "say": "실링팬, 사기 전에 이거 안 재면 후회해요! 뭘까요?",
+   "show": [
+    "실링팬 사기 전",
+    "이거 안 재면 후회!"
+   ],
+   "videos": [
+    "ceiling fan",
+    "ceiling fan rotating",
+    "measuring tape"
+   ],
+   "photo": "ceiling fan living room"
+  },
+  {
+   "say": "바로 천장 높이! 날개와 바닥 사이는 설명서 기준에 맞춰요.",
+   "show": [
+    "정답은 천장 높이",
+    "설명서 기준 확인"
+   ],
+   "videos": [
+    "measuring tape",
+    "tape measure wall",
+    "measuring"
+   ],
+   "photo": "tape measure"
+  },
+  {
+   "say": "천장이 낮다면요? 봉 없이 바짝 붙는 납작형이 덜 답답해요.",
+   "show": [
+    "낮은 천장은",
+    "납작형"
+   ],
+   "videos": [
+    "ceiling fan white",
+    "modern ceiling fan",
+    "ceiling fan"
+   ],
+   "photo": "flush ceiling fan"
+  },
+  {
+   "say": "천장이 높다면? 봉 있는 형! 바람이 아래까지 잘 내려와요.",
+   "show": [
+    "높은 천장은",
+    "봉 있는 형"
+   ],
+   "videos": [
+    "ceiling fan rotating",
+    "fan blades",
+    "ceiling fan high ceiling"
+   ],
+   "photo": "ceiling fan high ceiling"
+  },
+  {
+   "say": "겨울에도 쓸 거면 역풍 모드 있는지 보세요. 약하게 돌리면 위의 따뜻한 공기를 내려 줘요.",
+   "show": [
+    "겨울에도 쓰려면",
+    "역풍 모드 확인"
+   ],
+   "videos": [
+    "ceiling fan slow",
+    "cozy living room",
+    "living room winter"
+   ],
+   "photo": "cozy living room winter"
+  },
+  {
+   "say": "설치는 꼭 차단기 내리고! 어려우면 전문 기사님께 맡기세요.",
+   "show": [
+    "설치는 차단기 끄고",
+    "어려우면 기사님께"
+   ],
+   "videos": [
+    "electrician",
+    "light switch",
+    "ceiling light"
+   ],
+   "photo": "electrician ceiling"
+  }
+ ]
+}
