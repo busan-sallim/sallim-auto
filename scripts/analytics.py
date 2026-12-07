@@ -97,8 +97,10 @@ def check():
         lines.append("인스타: 비밀 값 IG_TOKEN 이 비어 있어요"); ok_all = False
     else:
         try:
-            me = get(f"{IG_API}/me", fields="username,followers_count,media_count", access_token=ig)
+            me = get(f"{IG_API}/me", fields="username,name,biography,website,followers_count,media_count", access_token=ig)
             lines.append(f"인스타 기본 정보: 통과 (팔로워 {me.get('followers_count')}명, 게시물 {me.get('media_count')}개)")
+            # 2026-12-07: 프로필 이름·소개·링크 확인용 (검색 키워드·링크 모음 연결 여부 점검)
+            lines.append(f"인스타 프로필: 이름={me.get('name')!r} / 링크={me.get('website')!r} / 소개={me.get('biography')!r}")
         except Exception as e:
             lines.append(f"인스타 기본 정보: 실패 — {e}"); ok_all = False
         if last.get("instagram"):
