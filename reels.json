@@ -839,7 +839,7 @@
     },
     "141_sponge_now": {
       "date": "2026-12-08",
-      "sha": "e849b4eb2d0f00f1",
+      "sha": "961203f163642830",
       "voice": true,
       "music": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
       "photos": [],
@@ -1050,12 +1050,6 @@
       "sha": "5b5f6ff6ac66811e",
       "by": "claude",
       "memo": "12/8 쿠팡 링크(제주 감귤) 추가해 다시 만든 음성 릴스: 장면표 확인, 광고 띠·프로필 링크 안내 정상"
-    },
-    "141_sponge_now": {
-      "date": "2026-12-08",
-      "sha": "e849b4eb2d0f00f1",
-      "by": "claude",
-      "memo": "12/8 사용자 승인(둘 다 켜기). 장면표·길이 24.4초 확인, 댓글 키워드 자동 답장 켬"
     }
   }
 }
