@@ -34,8 +34,8 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
         run: |
           s="${{ inputs.stem }}"
-          [ -z "$s" ] && s=$(head -1 special_now.txt | tr -d '[:space:]')
-          python scripts/publish_special.py "$s"
+          [ -z "$s" ] && s=$(head -1 special_now.txt)
+          python scripts/publish_special.py $s
       - name: 기록 저장
         if: always()
         run: |

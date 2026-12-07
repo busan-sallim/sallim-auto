@@ -63,5 +63,65 @@ def main(stem: str):
         sys.exit(1)
 
 
+def replace_comments(stem: str):
+    """풀이 댓글 교체: 예전 댓글을 지우고 comment_v2 / threads_replies_v2 로 새로 단다 (다시 실행해도 중복 없음)"""
+    f = ROOT / "special" / f"{stem}.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    done = d["posted"]
+    bad = [w for w in IDENTITY_WORDS if w in d["comment_v2"] + "".join(d["threads_replies_v2"])]
+    if bad:
+        sys.exit(f"신원 단어가 있어 올리지 않아요 ({len(bad)}개)")
+    tok, th = os.environ["IG_TOKEN"], os.environ["THREADS_TOKEN"]
+    errors = []
+    # 인스타: 새 댓글 먼저 달고 예전 것 삭제
+    if not done.get("ig_comment_v2"):
+        try:
+            done["ig_comment_v2"] = P.call("POST", f"{P.IG_API}/{done['instagram']}/comments",
+                                           data={"message": d["comment_v2"], "access_token": tok})["id"]
+            print("인스타 새 풀이 댓글 완료")
+        except Exception as e:
+            errors.append(f"인스타 새 댓글 실패: {e}")
+    if done.get("ig_comment_v2") and done.get("ig_comment") and not done.get("ig_comment_deleted"):
+        try:
+            P.call("DELETE", f"{P.IG_API}/{done['ig_comment']}", params={"access_token": tok})
+            done["ig_comment_deleted"] = True
+            print("인스타 예전 댓글 삭제 완료")
+        except Exception as e:
+            errors.append(f"인스타 예전 댓글 삭제 실패: {e}")
+    # 스레드: 카드별 답글을 이어서 달기
+    reps = done.setdefault("threads_replies_v2", [])
+    parent = reps[-1] if reps else done["threads"]
+    for text in d["threads_replies_v2"][len(reps):]:
+        try:
+            time.sleep(3)
+            parent = post_reply(parent, text, th)
+            reps.append(parent)
+            print(f"스레드 새 답글 {len(reps)} 완료")
+        except Exception as e:
+            errors.append(f"스레드 새 답글 실패: {e}")
+            break
+    if len(reps) == len(d["threads_replies_v2"]) and done.get("threads_reply") and not done.get("threads_reply_removed"):
+        try:
+            P.call("DELETE", f"{P.TH_API}/{done['threads_reply']}", params={"access_token": th})
+            done["threads_reply_removed"] = "deleted"
+            print("스레드 예전 답글 삭제 완료")
+        except Exception as e:
+            print(f"스레드 삭제 권한 없음 → 숨기기로 대신: {e}")
+            try:
+                P.call("POST", f"{P.TH_API}/{done['threads_reply']}/manage_reply",
+                       data={"hide": "true", "access_token": th})
+                done["threads_reply_removed"] = "hidden"
+                print("스레드 예전 답글 숨김 완료")
+            except Exception as e2:
+                errors.append(f"스레드 예전 답글 정리 실패: {e2}")
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    if errors:
+        print("\n".join(errors))
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if len(sys.argv) > 2 and sys.argv[2] == "replace":
+        replace_comments(sys.argv[1])
+    else:
+        main(sys.argv[1])
