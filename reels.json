@@ -814,8 +814,8 @@
       "queries": []
     },
     "138_mat_list": {
-      "date": "2026-12-07",
-      "sha": "a22e8dacf287d824",
+      "date": "2026-12-08",
+      "sha": "c158f6c7179e965d",
       "voice": true,
       "music": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
       "photos": [],
@@ -1018,12 +1018,6 @@
       "sha": "1650562f104ce0a6",
       "by": "claude",
       "memo": "음성 릴스(4번 목소리). 확인표 열어 장면·글 일치 확인. 사용자 지시: 확인 없이 바로 발행(2026-12-01)"
-    },
-    "138_mat_list": {
-      "date": "2026-12-07",
-      "sha": "a22e8dacf287d824",
-      "by": "claude",
-      "memo": "리스트형(4가지) 음성 릴스 M5, 장면·자막·대사 일치 확인, 안전 문구(과열·저온화상·플러그) 포함"
     },
     "139_pipe_list": {
       "date": "2026-12-07",
