@@ -120,6 +120,21 @@ def label_png(out: Path):
     im.save(out)
 
 
+def arrow_png(out: Path):
+    """마지막 장면: 오른쪽 아래 인스타 댓글 버튼을 가리키는 머스타드 화살표 + '댓글' 말풍선 (2026-12-08 사용자 지시)"""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y = ARROW_Y
+    d.rounded_rectangle((500, y - 70, 845, y + 70), 36, fill=(232, 163, 61, 255), outline=(34, 34, 34, 255), width=6)
+    d.polygon([(840, y - 95), (955, y), (840, y + 95)], fill=(232, 163, 61, 255), outline=(34, 34, 34, 255))
+    f = reel.card_font("Black", 72)
+    d.text((540, y - 44), "댓글 여기", font=f, fill=(34, 34, 34, 255))
+    im.save(out)
+
+
+ARROW_Y = 1440  # 인스타 릴스 오른쪽 세로 버튼 중 댓글(말풍선) 높이쯤 (1080x1920 기준)
+
+
 AD_SECONDS = 3.6  # 쿠팡 링크 글: 처음 3.6초 광고 표시 (reel.py 카드 릴스와 같은 기준)
 
 
@@ -189,8 +204,12 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
         ad_left = AD_SECONDS - elapsed if has_ad else 0.0
         if ad_left > 0:
             cmd += ["-i", str(work / "ad.png")]
+        arrow = bool(sc.get("cta_arrow"))
+        if arrow:
+            arrow_png(work / "arrow.png")
+            cmd += ["-i", str(work / "arrow.png")]
         cmd += ["-i", str(wav)]
-        audio_in = len(lines) + 2 + (1 if ad_left > 0 else 0)
+        audio_in = len(lines) + 2 + (1 if ad_left > 0 else 0) + (1 if arrow else 0)
         top = 1180 - 90 * len(lines)
         # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
         zoom = 0.16 if still else 0.07  # 사진은 더 크게 움직인다
@@ -209,6 +228,9 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
         if ad_left > 0:
             fc += f";[{last}][{len(lines) + 2}:v]overlay=0:0:enable='lt(t\\,{ad_left:.2f})'[ad]"
             last = "ad"
+        if arrow:  # 화살표가 댓글 버튼 쪽으로 콕콕 움직인다
+            fc += f";[{last}][{audio_in - 1}:v]overlay=x='22*sin(2*PI*2.2*t)':y=0[ar]"
+            last = "ar"
         fc += f";[{audio_in}:a]adelay={int(lead * 1000)}:all=1,apad,aresample=44100[a]"
         part = work / f"part_{i}.mp4"
         cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", str(FPS),

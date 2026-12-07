@@ -54,6 +54,15 @@ PUBLIC_REPLIES = [
 ]
 
 
+# DM이 막혀도(메타 앱 개발 모드 등) 공개 답글로 링크 모음 번호를 알려 준다 — 같은 문장 반복 금지(검수 12)
+NUMBER_REPLIES = [
+    "프로필 링크 모음 {n}번에 넣어 뒀어요!",
+    "프로필에 있는 링크 모음 {n}번이에요 😊",
+    "링크는 프로필 링크 모음 {n}번에서 보실 수 있어요!",
+    "프로필 링크 → {n}번 눌러 보세요~",
+]
+
+
 class NoPermission(Exception):
     pass
 
@@ -90,7 +99,8 @@ def targets(test_stem: str | None) -> list[dict]:
         if (today - dt.date.fromisoformat(rec["date"])).days > WINDOW_DAYS * 2:
             continue
         out.append({"stem": stem, "media": rec["instagram"], "link": post["link"],
-                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": stem == test_stem})
+                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": stem == test_stem,
+                    "keyword": post.get("comment_keyword")})
     # 릴스로 올린 쿠팡 링크 글 (릴스 전용 원고 포함). 릴스는 게시물 번호가 따로라 따로 살펴본다
     rl = ROOT / "reels.json"
     reels = json.loads(rl.read_text(encoding="utf-8")).get("posts", {}) if rl.exists() else {}
@@ -105,7 +115,8 @@ def targets(test_stem: str | None) -> list[dict]:
         if not post.get("link") or (today - dt.date.fromisoformat(rec["date"])).days > WINDOW_DAYS * 2:
             continue
         out.append({"stem": stem + " (릴스)", "media": media, "link": post["link"],
-                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": False})
+                    "product": post.get("product") or "글에 나온 제품", "own": post.get("seller") == "own", "test": False,
+                    "keyword": post.get("comment_keyword")})
     return out
 
 
@@ -119,8 +130,16 @@ def dm_text(t: dict) -> str:
     return "\n\n".join(parts)
 
 
-def wants_link(text: str) -> bool:
-    return any(k in (text or "") for k in KEYWORDS)
+def wants_link(text: str, extra: str | None = None) -> bool:
+    """'링크' 또는 그 글의 댓글 키워드(예: 릴스 마지막 장면의 '수세미')가 들어간 댓글"""
+    keys = KEYWORDS + ([extra] if extra else [])
+    return any(k in (text or "") for k in keys)
+
+
+def number_reply(link: str) -> str | None:
+    import link_numbers
+    n = link_numbers.number(link)
+    return random.choice(NUMBER_REPLIES).format(n=n) if n else None
 
 
 def run(dry: bool, test_stem: str | None) -> int:
@@ -134,7 +153,7 @@ def run(dry: bool, test_stem: str | None) -> int:
         comments = call("GET", f"{IG_API}/{t['media']}/comments", params={
             "fields": "id,text,timestamp,username", "limit": 100, "access_token": tok}).get("data", [])
         for c in comments:
-            if c.get("username") == myname or not wants_link(c.get("text")):
+            if c.get("username") == myname or not wants_link(c.get("text"), t.get("keyword")):
                 continue
             when = dt.datetime.fromisoformat(c["timestamp"].replace("+0000", "+00:00"))
             if (now - when).days >= WINDOW_DAYS:
@@ -154,8 +173,14 @@ def run(dry: bool, test_stem: str | None) -> int:
             except RuntimeError as e:
                 # 이미 DM을 보낸 댓글이면 공개 답글만 달아 '처리됨'으로 표시
                 if "already" not in str(e).lower():
-                    print(f"::warning::{t['stem']} 댓글 DM 실패: {e}")
-                    failed += 1
+                    msg = None if t["test"] else number_reply(t["link"])
+                    if msg:  # DM이 안 되면 공개 답글로 링크 모음 번호만 알려 준다
+                        call("POST", f"{IG_API}/{c['id']}/replies", data={"message": msg, "access_token": tok})
+                        print(f"{t['stem']}: DM 실패 → 답글로 링크 번호 안내")
+                        sent += 1
+                    else:
+                        print(f"::warning::{t['stem']} 댓글 DM 실패: {e}")
+                        failed += 1
                     continue
             call("POST", f"{IG_API}/{c['id']}/replies",
                  data={"message": random.choice(PUBLIC_REPLIES), "access_token": tok})

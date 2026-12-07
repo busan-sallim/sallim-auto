@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 수세미, 지금 당장 버려야 돼요!",
+   "show": [
+    "그 수세미,",
+    "지금 당장 버려야 돼요"
+   ],
+   "videos": [
+    "kitchen sponge",
+    "dish sponge",
+    "washing dishes"
+   ],
+   "photo": "dirty kitchen sponge"
+  },
+  {
+   "say": "한 달째 쓰고 있죠? 냄새 나도 그냥요?",
+   "show": [
+    "한 달째 쓰는 중?",
+    "냄새 나도 그냥?"
+   ],
+   "videos": [
+    "washing dishes",
+    "kitchen sink",
+    "dish washing"
+   ],
+   "photo": "kitchen sponge sink"
+  },
+  {
+   "say": "그 안은 세균 아파트예요. 연구에선 362종이 나왔어요!",
+   "show": [
+    "속은 세균 아파트",
+    "연구에선 362종"
+   ],
+   "videos": [
+    "bacteria",
+    "microscope",
+    "laboratory"
+   ],
+   "photo": "bacteria microscope"
+  },
+  {
+   "say": "전자레인지 돌리면 새것? 계속 쓰면 다시 늘어요!",
+   "show": [
+    "전자레인지면 새것?",
+    "계속 쓰면 다시 늘어요"
+   ],
+   "videos": [
+    "microwave",
+    "microwave oven",
+    "kitchen microwave"
+   ],
+   "photo": "microwave"
+  },
+  {
+   "say": "마른 수세미, 철수세미는 절대 돌리지 마세요. 불날 수 있어요!",
+   "show": [
+    "마른·철 수세미",
+    "전자레인지 금지! 불날 수 있어요"
+   ],
+   "videos": [
+    "fire",
+    "flame",
+    "smoke"
+   ],
+   "photo": "microwave oven kitchen"
+  },
+  {
+   "say": "1번! 쓰고 나면 꽉 짜서 세워 말려요.",
+   "show": [
+    "1. 꽉 짜서",
+    "세워 말리기"
+   ],
+   "videos": [
+    "squeezing sponge",
+    "washing dishes",
+    "rinsing"
+   ],
+   "photo": "squeezing sponge"
+  },
+  {
+   "say": "2번! 소독은 흠뻑 적셔서 1분만!",
+   "show": [
+    "2. 흠뻑 적셔",
+    "1분 소독"
+   ],
+   "videos": [
+    "water bowl",
+    "pouring water",
+    "kitchen"
+   ],
+   "photo": "sponge in water"
+  },
+  {
+   "say": "3번! 한두 주마다 새것으로 바꿔요.",
+   "show": [
+    "3. 한두 주마다",
+    "새것으로 교체"
+   ],
+   "videos": [
+    "new sponges",
+    "kitchen sponge",
+    "cleaning kitchen"
+   ],
+   "photo": "new sponges"
+  },
+  {
+   "say": "댓글에 수세미 남겨 주세요! 링크 번호 알려 드릴게요.",
+   "show": [
+    "댓글에 '수세미'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "kitchen sponge",
+    "dish sponge",
+    "kitchen"
+   ],
+   "photo": "kitchen sponges",
+   "cta_arrow": true
+  }
+ ]
+}
