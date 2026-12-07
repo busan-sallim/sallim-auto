@@ -13,6 +13,7 @@ from publish_threads import post_reply
 from check import IDENTITY_WORDS
 
 ROOT = Path(__file__).resolve().parent.parent
+R.cover_ms = lambda: 1500  # 표지: 제목 + 카드 3장 뒷면이 다 보이는 순간 (numpy 없이)
 
 
 def main(stem: str):
