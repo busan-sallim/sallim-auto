@@ -470,7 +470,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:101_boil_over_lid": {
     "date": "2026-11-02",
@@ -595,7 +595,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "018_towel": {
     "date": "2026-11-10",
@@ -613,7 +613,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 7,
       "likes": 0,
@@ -646,7 +646,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "019_meat_freeze": {
     "date": "2026-11-11",
@@ -664,7 +664,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 126,
       "likes": 0,
@@ -688,7 +688,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:004_fridge_door": {
     "date": "2026-11-11",
@@ -704,7 +704,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:105_vegetable_chopper": {
     "date": "2026-11-11",
@@ -729,7 +729,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "020_draft_window": {
     "date": "2026-11-12",
@@ -755,7 +755,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:005_window_air": {
     "date": "2026-11-12",
@@ -771,7 +771,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:106_gap_brush": {
     "date": "2026-11-12",
@@ -796,7 +796,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "021_airfryer": {
     "date": "2026-11-13",
@@ -814,7 +814,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 70,
       "likes": 0,
@@ -838,7 +838,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:007_laundry_detergent": {
     "date": "2026-11-13",
@@ -854,7 +854,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:008_bleach_nomix": {
     "date": "2026-11-13",
@@ -870,7 +870,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:109_kimchi_container": {
     "date": "2026-11-13",
@@ -895,7 +895,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "022_burnt_pot": {
     "date": "2026-11-14",
@@ -913,7 +913,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 89,
       "likes": 0,
@@ -937,7 +937,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:010_knit_pill": {
     "date": "2026-11-14",
@@ -953,7 +953,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:110_washer_overload": {
     "date": "2026-11-14",
@@ -978,7 +978,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "023_bath_drain": {
     "date": "2026-11-15",
@@ -996,7 +996,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 9,
       "likes": 0,
@@ -1020,7 +1020,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:012_closet_dehumid": {
     "date": "2026-11-15",
@@ -1036,7 +1036,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:111_hot_pack": {
     "date": "2026-11-15",
@@ -1061,7 +1061,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "024_bedding_mite": {
     "date": "2026-11-16",
@@ -1087,7 +1087,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:013_shoe_night": {
     "date": "2026-11-16",
@@ -1103,7 +1103,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:014_bath_squeegee": {
     "date": "2026-11-16",
@@ -1119,7 +1119,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:112_rice_storage": {
     "date": "2026-11-16",
@@ -1137,14 +1137,14 @@
       "ig_reels_avg_watch_time": 3432
     },
     "threads": {
-      "views": 39,
+      "views": 40,
       "likes": 1,
       "replies": 0,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "025_drawer": {
     "date": "2026-11-17",
@@ -1170,7 +1170,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:015_padding_softener": {
     "date": "2026-11-17",
@@ -1179,14 +1179,14 @@
     "has_link": false,
     "slot": "lunch",
     "threads": {
-      "views": 88,
+      "views": 90,
       "likes": 1,
       "replies": 0,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:016_microwave_wipe": {
     "date": "2026-11-17",
@@ -1195,14 +1195,14 @@
     "has_link": false,
     "slot": "night",
     "threads": {
-      "views": 16,
+      "views": 17,
       "likes": 0,
       "replies": 0,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:113_fridge_fill": {
     "date": "2026-11-17",
@@ -1227,7 +1227,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "026_toilet": {
     "date": "2026-11-18",
@@ -1253,7 +1253,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:017_drain_baking": {
     "date": "2026-11-18",
@@ -1269,7 +1269,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:018_window_furniture": {
     "date": "2026-11-18",
@@ -1285,7 +1285,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:114_knife_sharpener": {
     "date": "2026-11-18",
@@ -1310,7 +1310,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "027_indoor_drying": {
     "date": "2026-11-19",
@@ -1336,7 +1336,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:019_board_stand": {
     "date": "2026-11-19",
@@ -1346,13 +1346,13 @@
     "slot": "lunch",
     "threads": {
       "views": 4,
-      "likes": 0,
+      "likes": 1,
       "replies": 1,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:020_laundry_tub": {
     "date": "2026-11-19",
@@ -1368,7 +1368,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "028_green_onion": {
     "date": "2026-11-20",
@@ -1386,7 +1386,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 73,
       "likes": 0,
@@ -1410,7 +1410,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:022_gas_trivet": {
     "date": "2026-11-20",
@@ -1426,7 +1426,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:115_lint_remover": {
     "date": "2026-11-20",
@@ -1451,7 +1451,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "029_curtain": {
     "date": "2026-11-21",
@@ -1469,7 +1469,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 10,
       "likes": 0,
@@ -1493,7 +1493,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:024_humidifier_cleaner": {
     "date": "2026-11-21",
@@ -1509,7 +1509,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:116_heater_dust": {
     "date": "2026-11-21",
@@ -1534,7 +1534,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "030_dishcloth": {
     "date": "2026-11-22",
@@ -1552,7 +1552,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 0,
       "likes": 0,
@@ -1576,7 +1576,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:026_shoe_soda": {
     "date": "2026-11-22",
@@ -1592,7 +1592,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:027_knit_flat": {
     "date": "2026-11-23",
@@ -1608,7 +1608,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:028_padding_dry": {
     "date": "2026-11-23",
@@ -1624,7 +1624,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:029_closet_wash": {
     "date": "2026-11-24",
@@ -1640,7 +1640,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:030_drain_cover": {
     "date": "2026-11-24",
@@ -1656,7 +1656,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:117_sweet_potato": {
     "date": "2026-11-23",
@@ -1681,7 +1681,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "031_rice_cooker": {
     "date": "2026-11-25",
@@ -1707,7 +1707,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:031_washer_door": {
     "date": "2026-11-24",
@@ -1723,7 +1723,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:032_tumbler_ring": {
     "date": "2026-11-25",
@@ -1739,7 +1739,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:033_towel_softener": {
     "date": "2026-11-26",
@@ -1755,7 +1755,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:118_dish_rack": {
     "date": "2026-11-25",
@@ -1780,7 +1780,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "032_mirror": {
     "date": "2026-11-26",
@@ -1806,7 +1806,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:034_meat_portion": {
     "date": "2026-11-26",
@@ -1822,7 +1822,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:035_draft_find": {
     "date": "2026-11-26",
@@ -1838,7 +1838,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:119_coated_pan": {
     "date": "2026-11-26",
@@ -1863,7 +1863,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "033_year_end_clean": {
     "date": "2026-11-27",
@@ -1889,7 +1889,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:036_airfryer_steel": {
     "date": "2026-11-27",
@@ -1898,14 +1898,14 @@
     "has_link": false,
     "slot": "lunch",
     "threads": {
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:037_pot_boil": {
     "date": "2026-11-27",
@@ -1921,7 +1921,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:120_wrap_microwave": {
     "date": "2026-11-27",
@@ -1946,7 +1946,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "034_rubber_gloves": {
     "date": "2026-11-28",
@@ -1954,8 +1954,8 @@
     "title": "고무장갑 안쪽 냄새, 끼는 법부터 바꿔요",
     "has_link": false,
     "instagram": {
-      "views": 13,
-      "reach": 7,
+      "views": 14,
+      "reach": 8,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -1964,7 +1964,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 3,
       "likes": 0,
@@ -1988,7 +1988,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:039_cover_2weeks": {
     "date": "2026-11-28",
@@ -2004,7 +2004,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:121_door_draft_stopper": {
     "date": "2026-11-28",
@@ -2012,14 +2012,14 @@
     "title": "문 아래로 찬 바람 새죠?",
     "has_link": false,
     "instagram": {
-      "views": 135,
-      "reach": 112,
+      "views": 136,
+      "reach": 113,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3556
+      "ig_reels_avg_watch_time": 3533
     },
     "threads": {
       "views": 6,
@@ -2029,7 +2029,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "035_bleach_mix": {
     "date": "2026-11-29",
@@ -2037,17 +2037,17 @@
     "title": "락스(염소계 표백제), 이것과 섞으면 위험해요",
     "has_link": false,
     "instagram": {
-      "views": 27,
-      "reach": 9,
-      "likes": 0,
+      "views": 31,
+      "reach": 11,
+      "likes": 1,
       "comments": 0,
       "saved": 0,
       "shares": 0,
-      "total_interactions": 0,
+      "total_interactions": 1,
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 4,
       "likes": 0,
@@ -2071,7 +2071,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:041_toilet_citric": {
     "date": "2026-11-29",
@@ -2087,7 +2087,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:122_closet_dehumidifier": {
     "date": "2026-11-29",
@@ -2096,7 +2096,7 @@
     "has_link": false,
     "instagram": {
       "views": 114,
-      "reach": 109,
+      "reach": 110,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -2112,7 +2112,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "036_egg_fridge": {
     "date": "2026-11-30",
@@ -2138,7 +2138,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:042_drying_layout": {
     "date": "2026-11-30",
@@ -2154,7 +2154,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:043_onion_dry": {
     "date": "2026-12-01",
@@ -2170,7 +2170,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:044_curtain_hook": {
     "date": "2026-12-01",
@@ -2186,7 +2186,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:123_heater_laundry": {
     "date": "2026-11-30",
@@ -2194,14 +2194,14 @@
     "title": "히터 위 빨래, 불나요",
     "has_link": false,
     "instagram": {
-      "views": 127,
-      "reach": 119,
+      "views": 128,
+      "reach": 120,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2475
+      "ig_reels_avg_watch_time": 2472
     },
     "threads": {
       "views": 8,
@@ -2211,7 +2211,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "037_diatom_mat": {
     "date": "2026-12-01",
@@ -2237,7 +2237,7 @@
       "shares": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "038_tangerine_box": {
     "date": "2026-12-02",
@@ -2245,7 +2245,7 @@
     "title": "귤 한 박스, 그대로 두면 금방 곰팡이 펴요",
     "has_link": false,
     "instagram": {
-      "views": 21,
+      "views": 22,
       "reach": 10,
       "likes": 1,
       "comments": 0,
@@ -2255,7 +2255,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 3,
       "likes": 0,
@@ -2279,7 +2279,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:060_tumbler_lid": {
     "date": "2026-12-02",
@@ -2295,7 +2295,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:061_towel_shake": {
     "date": "2026-12-02",
@@ -2311,7 +2311,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:129_potato_onion": {
     "date": "2026-12-01",
@@ -2336,7 +2336,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "039_dish_timing": {
     "date": "2026-12-03",
@@ -2344,17 +2344,17 @@
     "title": "설거지, 바로 하는 파 vs 모아서 하는 파",
     "has_link": false,
     "instagram": {
-      "views": 33,
-      "reach": 10,
-      "likes": 1,
+      "views": 36,
+      "reach": 11,
+      "likes": 3,
       "comments": 0,
       "saved": 0,
       "shares": 0,
-      "total_interactions": 1,
+      "total_interactions": 3,
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 15,
       "likes": 0,
@@ -2378,7 +2378,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:063_meat_flat": {
     "date": "2026-12-03",
@@ -2394,7 +2394,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "040_electric_mat": {
     "date": "2026-12-04",
@@ -2402,8 +2402,8 @@
     "title": "전기장판, 이렇게 쓰면 위험해요",
     "has_link": false,
     "instagram": {
-      "views": 23,
-      "reach": 7,
+      "views": 27,
+      "reach": 8,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -2412,9 +2412,9 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "replies": 0,
       "reposts": 0,
@@ -2436,7 +2436,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:065_gasket_wipe": {
     "date": "2026-12-04",
@@ -2452,7 +2452,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:124_rice_freeze": {
     "date": "2026-12-04",
@@ -2460,14 +2460,14 @@
     "title": "식은 밥 얼리면 퍽퍽해요",
     "has_link": false,
     "instagram": {
-      "views": 128,
-      "reach": 109,
+      "views": 129,
+      "reach": 110,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3814
+      "ig_reels_avg_watch_time": 3797
     },
     "threads": {
       "views": 0,
@@ -2477,7 +2477,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:125_shower_filter": {
     "date": "2026-12-04",
@@ -2485,14 +2485,14 @@
     "title": "샤워기 필터 색 보셨어요?",
     "has_link": false,
     "instagram": {
-      "views": 126,
-      "reach": 122,
+      "views": 127,
+      "reach": 123,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2161
+      "ig_reels_avg_watch_time": 2154
     },
     "threads": {
       "views": 6,
@@ -2502,7 +2502,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "041_wet_shoes": {
     "date": "2026-12-05",
@@ -2510,8 +2510,8 @@
     "title": "젖은 운동화, 드라이어로 말리면 망가져요",
     "has_link": false,
     "instagram": {
-      "views": 24,
-      "reach": 9,
+      "views": 28,
+      "reach": 10,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -2520,7 +2520,7 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07",
+    "updated": "2026-12-08",
     "threads": {
       "views": 26,
       "likes": 0,
@@ -2544,7 +2544,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:067_pot_alu": {
     "date": "2026-12-05",
@@ -2560,7 +2560,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:126_coat_hanger": {
     "date": "2026-12-05",
@@ -2585,7 +2585,7 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "042_frozen_pipe": {
     "date": "2026-12-06",
@@ -2593,8 +2593,8 @@
     "title": "한파 오기 전, 수도 동파 막는 법",
     "has_link": false,
     "instagram": {
-      "views": 11,
-      "reach": 5,
+      "views": 22,
+      "reach": 9,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -2603,7 +2603,15 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-07"
+    "updated": "2026-12-08",
+    "threads": {
+      "views": 24,
+      "likes": 1,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    }
   },
   "T:068_lint": {
     "date": "2026-12-06",
@@ -2612,14 +2620,14 @@
     "has_link": true,
     "slot": "lunch",
     "threads": {
-      "views": 4,
+      "views": 6,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "T:069_drain_comb": {
     "date": "2026-12-06",
@@ -2628,14 +2636,14 @@
     "has_link": false,
     "slot": "night",
     "threads": {
-      "views": 12,
+      "views": 15,
       "likes": 0,
       "replies": 0,
       "reposts": 0,
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
   },
   "R:127_doorlock_battery": {
     "date": "2026-12-06",
@@ -2643,14 +2651,14 @@
     "title": "도어락 삑삑 소리, 미루고 있죠?",
     "has_link": false,
     "instagram": {
-      "views": 98,
-      "reach": 91,
+      "views": 120,
+      "reach": 113,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1942
+      "ig_reels_avg_watch_time": 1866
     },
     "threads": {
       "views": 4,
@@ -2660,6 +2668,130 @@
       "quotes": 0,
       "shares": 0
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-08"
+  },
+  "043_sponge": {
+    "date": "2026-12-07",
+    "tag": "주방",
+    "title": "수세미, 한 달 넘게 쓰고 있다면 바꿀 때예요",
+    "has_link": false,
+    "instagram": {
+      "views": 13,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "follows": 0
+    },
+    "threads": {
+      "views": 24,
+      "likes": 1,
+      "replies": 2,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "comments_todo": 0,
+    "updated": "2026-12-08"
+  },
+  "T:070_bedding_morning": {
+    "date": "2026-12-07",
+    "tag": "스레드전용·침구관리",
+    "title": "아침에 일어나자마자 이불 개지 마세요.",
+    "has_link": false,
+    "slot": "lunch",
+    "threads": {
+      "views": 2,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "updated": "2026-12-08"
+  },
+  "T:071_bubble_wrap": {
+    "date": "2026-12-08",
+    "tag": "스레드전용·겨울살림",
+    "title": "창가만 가면 으슬으슬하다면 유리부터 보세요.",
+    "has_link": true,
+    "slot": "morning",
+    "threads": {
+      "views": 1,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "updated": "2026-12-08"
+  },
+  "T:072_drawer_box": {
+    "date": "2026-12-08",
+    "tag": "스레드전용·정리수납",
+    "title": "양말이랑 속옷이 서랍에서 자꾸 섞인다면 칸막이를 만들어 보세요.",
+    "has_link": false,
+    "slot": "lunch",
+    "threads": {
+      "views": 9,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "updated": "2026-12-08"
+  },
+  "R:128_kettle_scale": {
+    "date": "2026-12-07",
+    "tag": "릴스·주방 살림템",
+    "title": "포트 바닥 하얀 가루, 그냥 쓰죠?",
+    "has_link": false,
+    "instagram": {
+      "views": 105,
+      "reach": 102,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1892
+    },
+    "threads": {
+      "views": 4,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "updated": "2026-12-08"
+  },
+  "R:131_towel_fold": {
+    "date": "2026-12-08",
+    "tag": "릴스·정리수납",
+    "title": "수건장 매번 무너지죠?",
+    "has_link": true,
+    "instagram": {
+      "views": 10,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1098
+    },
+    "threads": {
+      "views": 1,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    "updated": "2026-12-08"
   }
 }
