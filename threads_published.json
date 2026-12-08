@@ -619,5 +619,12 @@
     "slot": "night",
     "kind": "own",
     "at": 1796715991
+  },
+  "044_food_waste_bin": {
+    "id": "18046921283844238",
+    "date": "2026-12-09",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1796769060
   }
 }
