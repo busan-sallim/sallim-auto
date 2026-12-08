@@ -831,7 +831,7 @@
     },
     "140_tangerine_list": {
       "date": "2026-12-08",
-      "sha": "5b5f6ff6ac66811e",
+      "sha": "d25ea49a7202f3ab",
       "voice": true,
       "music": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
       "photos": [],
@@ -1032,12 +1032,6 @@
       "sha": "d5a44f0588310b59",
       "by": "claude",
       "memo": "12/8 쿠팡 링크(수건 정리함) 추가해 다시 만든 음성 릴스: 장면표 확인, 광고 띠·프로필 링크 안내 정상"
-    },
-    "140_tangerine_list": {
-      "date": "2026-12-08",
-      "sha": "5b5f6ff6ac66811e",
-      "by": "claude",
-      "memo": "12/8 쿠팡 링크(제주 감귤) 추가해 다시 만든 음성 릴스: 장면표 확인, 광고 띠·프로필 링크 안내 정상"
     }
   }
 }
