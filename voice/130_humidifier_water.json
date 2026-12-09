@@ -1,0 +1,17 @@
+{
+  "voice": "M5",
+  "pitch": 1.0,
+  "speed": 1.25,
+  "format": "hook_cta",
+  "scenes": [
+    {"say": "가습기 물, 지금 당장 버려야 돼요!", "show": ["가습기 물,", "지금 당장 버리세요"], "videos": ["humidifier", "humidifier steam", "air humidifier"], "photo": "humidifier steam room"},
+    {"say": "남은 물에 새 물 이어 붓죠?", "show": ["남은 물에", "새 물 이어 붓죠?"], "videos": ["pouring water", "water jug pouring", "filling water"], "photo": "pouring water into tank"},
+    {"say": "소비자원은 하루 지난 물은 바꾸래요!", "show": ["한국소비자원 안내", "하루 지난 물은 교체"], "videos": ["water tank", "plastic water container", "glass of water"], "photo": "water container"},
+    {"say": "세정제 타면 깨끗하다고요? 넣지 마세요!", "show": ["세정제 타면 깨끗?", "깨끗한 물만 넣기"], "videos": ["clean water", "tap water glass", "water faucet"], "photo": "clean water glass"},
+    {"say": "닦기 전엔 꼭 플러그부터 뽑으세요!", "show": ["닦기 전엔", "플러그부터 뽑기"], "videos": ["unplug power cord", "electric plug", "power socket"], "photo": "unplugging power cord"},
+    {"say": "1번, 남은 물은 매일 비우기!", "show": ["1. 남은 물", "매일 비우고 새 물로"], "videos": ["pouring water sink", "emptying water", "water sink"], "photo": "pouring water out sink"},
+    {"say": "2번, 부드러운 솔로 물통 닦기!", "show": ["2. 물통 세척", "부드러운 솔로 살살"], "videos": ["washing bottle brush", "cleaning brush", "washing container"], "photo": "washing plastic container brush"},
+    {"say": "3번, 뚜껑 열고 바짝 말리기!", "show": ["3. 바짝 말리기", "뚜껑 열고 건조"], "videos": ["drying dishes", "dish rack", "drying container"], "photo": "container drying rack"},
+    {"say": "가습기 쓰는 가족에게 보내 주세요!", "show": ["가습기 쓰는 가족에게", "지금 보내 주세요"], "videos": ["humidifier", "cozy room winter", "living room"], "photo": "humidifier bedroom"}
+  ]
+}
