@@ -641,5 +641,12 @@
     "slot": "night",
     "kind": "card",
     "at": 1796817985
+  },
+  "075_onion_freeze": {
+    "id": "18124190164965265",
+    "date": "2026-12-10",
+    "slot": "morning",
+    "kind": "own",
+    "at": 1796855812
   }
 }
