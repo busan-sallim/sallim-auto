@@ -648,5 +648,12 @@
     "slot": "morning",
     "kind": "own",
     "at": 1796855812
+  },
+  "076_curtain_hang": {
+    "id": "17942658924124491",
+    "date": "2026-12-10",
+    "slot": "lunch",
+    "kind": "own",
+    "at": 1796866636
   }
 }
