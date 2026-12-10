@@ -1,0 +1,125 @@
+{
+  "voice": "M5",
+  "pitch": 1.0,
+  "speed": 1.25,
+  "format": "hook_cta",
+  "scenes": [
+    {
+      "say": "그 텀블러 패킹, 지금 당장 빼 보세요!",
+      "show": [
+        "그 텀블러 패킹,",
+        "지금 당장 빼 보세요"
+      ],
+      "videos": [
+        "tumbler cup",
+        "thermos coffee",
+        "travel mug"
+      ],
+      "photo": "stainless tumbler"
+    },
+    {
+      "say": "씻었는데 냄새가 남아 있죠?",
+      "show": [
+        "씻었는데도",
+        "냄새가 남죠?"
+      ],
+      "videos": [
+        "coffee cup",
+        "drinking coffee",
+        "coffee pouring"
+      ],
+      "photo": "coffee in tumbler"
+    },
+    {
+      "say": "냄새는 뚜껑 속 패킹에서 나요!",
+      "show": [
+        "냄새 원인은",
+        "뚜껑 속 고무 패킹"
+      ],
+      "videos": [
+        "bottle lid",
+        "cup lid",
+        "water bottle cap"
+      ],
+      "photo": "rubber gasket lid"
+    },
+    {
+      "say": "몸통만 씻으면 끝? 홈에 찌꺼기 껴요!",
+      "show": [
+        "몸통만 씻으면 끝?",
+        "뚜껑 홈에 찌꺼기"
+      ],
+      "videos": [
+        "washing bottle",
+        "bottle brush",
+        "washing cup sink"
+      ],
+      "photo": "tumbler lid parts"
+    },
+    {
+      "say": "패킹은 뾰족한 거 말고 손으로 빼요!",
+      "show": [
+        "뾰족한 도구 말고",
+        "손으로 살살 빼기"
+      ],
+      "videos": [
+        "hands washing dishes",
+        "rubber ring",
+        "kitchen sink"
+      ],
+      "photo": "rubber seal ring"
+    },
+    {
+      "say": "1번, 패킹 빼서 따로 씻기!",
+      "show": [
+        "1. 패킹 빼기",
+        "세제로 따로 씻기"
+      ],
+      "videos": [
+        "washing dishes",
+        "dish soap sponge",
+        "washing cup"
+      ],
+      "photo": "washing small parts sink"
+    },
+    {
+      "say": "2번, 작은 솔로 뚜껑 홈까지!",
+      "show": [
+        "2. 작은 솔로",
+        "뚜껑 홈까지 닦기"
+      ],
+      "videos": [
+        "bottle brush",
+        "scrubbing brush",
+        "cleaning brush"
+      ],
+      "photo": "small brush cleaning"
+    },
+    {
+      "say": "3번, 다 마른 뒤에 끼우기!",
+      "show": [
+        "3. 바짝 말리기",
+        "다 마른 뒤 끼우기"
+      ],
+      "videos": [
+        "dish drying rack",
+        "drying dishes",
+        "kitchen dish rack"
+      ],
+      "photo": "parts drying on rack"
+    },
+    {
+      "say": "텀블러 쓰는 친구에게 보내 주세요!",
+      "show": [
+        "텀블러 쓰는 친구에게",
+        "지금 보내 주세요"
+      ],
+      "videos": [
+        "coffee to go",
+        "tumbler cup",
+        "coffee cup"
+      ],
+      "photo": "tumbler coffee cup"
+    }
+  ]
+}

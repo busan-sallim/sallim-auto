@@ -1,0 +1,125 @@
+{
+  "voice": "M5",
+  "pitch": 1.0,
+  "speed": 1.25,
+  "format": "hook_cta",
+  "scenes": [
+    {
+      "say": "그 도마, 지금 당장 나눠 써야 돼요!",
+      "show": [
+        "그 도마,",
+        "지금 당장 나눠 쓰세요"
+      ],
+      "videos": [
+        "cutting board",
+        "chopping board kitchen",
+        "cutting vegetables"
+      ],
+      "photo": "wooden cutting board"
+    },
+    {
+      "say": "고기 썬 도마에 바로 채소 썰죠?",
+      "show": [
+        "고기 썬 도마에",
+        "바로 채소 썰죠?"
+      ],
+      "videos": [
+        "cutting raw meat",
+        "slicing meat",
+        "meat knife"
+      ],
+      "photo": "raw meat on cutting board"
+    },
+    {
+      "say": "식약처는 칼, 도마를 나눠 쓰래요!",
+      "show": [
+        "식약처 안내",
+        "칼·도마는 나눠 쓰기"
+      ],
+      "videos": [
+        "chopping vegetables",
+        "cutting vegetables knife",
+        "salad preparation"
+      ],
+      "photo": "colorful cutting boards"
+    },
+    {
+      "say": "물로만 헹구면 끝? 세제로 씻어요!",
+      "show": [
+        "물로만 헹구면 끝?",
+        "세제로 바로 씻기"
+      ],
+      "videos": [
+        "washing dishes",
+        "dish soap sponge",
+        "kitchen sink washing"
+      ],
+      "photo": "washing cutting board sink"
+    },
+    {
+      "say": "뜨거운 물로 헹굴 땐 손 조심하세요!",
+      "show": [
+        "뜨거운 물 헹굼",
+        "손 데지 않게 조심"
+      ],
+      "videos": [
+        "hot water tap",
+        "faucet water",
+        "kitchen faucet"
+      ],
+      "photo": "hot water faucet"
+    },
+    {
+      "say": "1번, 채소용 고기용 따로 쓰기!",
+      "show": [
+        "1. 용도별로",
+        "채소용·고기용 따로"
+      ],
+      "videos": [
+        "two cutting boards",
+        "slicing cucumber",
+        "cutting vegetables board"
+      ],
+      "photo": "two colored cutting boards"
+    },
+    {
+      "say": "2번, 하나뿐이면 채소 먼저 썰기!",
+      "show": [
+        "2. 하나뿐이라면",
+        "채소 먼저, 고기는 마지막"
+      ],
+      "videos": [
+        "chopping vegetables",
+        "slicing carrot",
+        "cutting onion"
+      ],
+      "photo": "chopping vegetables board"
+    },
+    {
+      "say": "3번, 세워서 바짝 말리기!",
+      "show": [
+        "3. 세워 말리기",
+        "바람 잘 드는 곳에"
+      ],
+      "videos": [
+        "dish drying rack",
+        "drying dishes",
+        "kitchen dish rack"
+      ],
+      "photo": "cutting boards standing drying"
+    },
+    {
+      "say": "요리하는 가족에게 보내 주세요!",
+      "show": [
+        "요리하는 가족에게",
+        "지금 보내 주세요"
+      ],
+      "videos": [
+        "family cooking",
+        "kitchen cooking",
+        "cooking vegetables"
+      ],
+      "photo": "kitchen cooking"
+    }
+  ]
+}
