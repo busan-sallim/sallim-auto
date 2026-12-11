@@ -685,5 +685,12 @@
     "slot": "night",
     "kind": "own",
     "at": 1796968721
+  },
+  "047_expiry_date": {
+    "id": "18124734541952597",
+    "date": "2026-12-12",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1797027035
   }
 }
