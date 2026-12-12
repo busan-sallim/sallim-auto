@@ -1,1 +1,3 @@
 137_fan_compare
+pick=0=0,1=8,2=2,3=7,4=7,5=9
+final
