@@ -1,4 +1,1 @@
-136_garlic_peel
-pick=0=1,1=6,2=9,3=2,4=8,5=9
-final
-retry=4 (마지막 장면 땐→때는)
+137_fan_compare
