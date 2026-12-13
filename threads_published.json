@@ -721,5 +721,12 @@
     "slot": "lunch",
     "kind": "own",
     "at": 1797124917
+  },
+  "083_tangerine_open": {
+    "id": "18116932163237126",
+    "date": "2026-12-13",
+    "slot": "night",
+    "kind": "own",
+    "at": 1797136791
   }
 }
