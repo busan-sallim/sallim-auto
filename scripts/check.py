@@ -124,6 +124,9 @@ def problems(post: dict, need_final: bool = True) -> list[str]:
     out += link_problems(post)
     if post.get("link") and not post.get("product"):
         out.append("링크 글인데 제품 이름(product)이 없음")
+    # 2026-12-13 사용자 고정 규칙: 인스타 카드뉴스·릴스는 쿠팡 링크(파트너스 또는 내 상품) 없이 발행하지 않는다
+    if not post.get("link"):
+        out.append("쿠팡 링크 없음 (인스타 글은 쿠팡 파트너스·내 상품 링크 필수)")
     return out
 
 

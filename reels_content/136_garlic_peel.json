@@ -28,8 +28,8 @@
     "살림팁",
     "요리팁"
   ],
-  "link": "",
-  "product": "",
+  "link": "https://link.coupang.com/a/iek8yLXw9A",
+  "product": "수동 야채 다지기 500ml (바겐슈타이거 슈넬 초퍼)",
   "photos": [
     "garlic bulbs",
     "separating garlic cloves",
@@ -38,19 +38,13 @@
     "garlic in jar shaking"
   ],
   "review": {
-    "date": "2026-12-04",
+    "date": "2026-12-13",
     "by": "claude",
     "real_method": "통과",
     "legal": "통과",
     "safe": "통과",
     "common_practice": "통과",
-    "note": "1차 검수: 널리 알려진 방법, 과장 없음, 칼날·전기·뜨거운 물 안전 문구 포함, 신원 정보 없음, 최근 주제와 중복 없음",
-    "hash": "be92d67f8d33dabc"
-  },
-  "final_check": {
-    "date": "2026-12-11",
-    "by": "claude",
-    "note": "최종: 장면표 6장면 모두 마늘(훅=손으로 마늘 까는 영상), 얼굴·로고 없음. 읽기 확인 6장면 모두 0%. 미지근한 물 불리기·통에 흔들기 널리 쓰는 방법, 칼 안전 문구 있음, 링크 없음",
-    "hash": "be92d67f8d33dabc"
+    "note": "2026-12-13 쿠팡 링크 추가(주제 관련 상품군), 4대 기준 내용 변경 없음",
+    "hash": "4350908b7186c954"
   }
 }

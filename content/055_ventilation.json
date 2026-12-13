@@ -28,7 +28,7 @@
     "겨울살림",
     "살림팁"
   ],
-  "link": "",
+  "link": "https://link.coupang.com/a/h5460LEDi8",
   "photo": "opening window winter",
   "photos": [
     "opening window winter",
@@ -40,13 +40,20 @@
   "cover_query": "opening window",
   "role": "전문",
   "review": {
-    "date": "2026-12-02",
+    "date": "2026-12-13",
     "by": "claude",
     "real_method": "통과",
     "legal": "통과",
     "safe": "통과",
     "common_practice": "통과",
-    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
-    "hash": "6366a2cdcb188c55"
+    "note": "2026-12-13 쿠팡 링크 추가(주제 관련 상품군), 4대 기준 내용 변경 없음",
+    "hash": "2864e9455e027825"
+  },
+  "product": "제습기",
+  "final_check": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "note": "2026-12-13 링크 추가 후 카드 6장 직접 확인: 표지·마지막 장 수수료 문구, 글자 넘침 없음",
+    "hash": "2864e9455e027825"
   }
 }
