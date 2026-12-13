@@ -4,7 +4,7 @@
 **Source:** `/tmp/target/supertonic`  
 **Input origin:** `/tmp/target/supertonic`  
 **Input type:** directory  
-**Scanned:** 2026-12-12 12:16:27 UTC  
+**Scanned:** 2026-12-13 12:19:59 UTC  
 
 ## Risk Assessment
 
