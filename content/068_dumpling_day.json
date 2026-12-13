@@ -1,0 +1,53 @@
+{
+  "tag": "주방",
+  "title": "만두 빚는 날, 식탁 밀가루 범벅 막는 법",
+  "cover_title": "만두 빚고 나면 식탁 난리죠?",
+  "subtitle": "큰 매트 깔고 시작하면 치우기 쉬워요",
+  "slides": [
+    {
+      "head": "넓은 매트 깔기",
+      "body": "식탁에 큰 매트나 쟁반을 깔고 그 위에서 빚어요. 끝나면 매트만 들어 털고 씻으면 돼요."
+    },
+    {
+      "head": "소는 물기 빼기",
+      "body": "두부·김치는 물기를 꼭 짜서 넣어요. 소가 질면 만두피가 찢어지고 식탁도 젖어요."
+    },
+    {
+      "head": "생고기 손은 따로",
+      "body": "생고기 소를 만진 손과 도구는 바로 씻어요. 빚은 만두는 서로 닿지 않게 놓아요."
+    },
+    {
+      "head": "얼릴 땐 따로따로",
+      "body": "쟁반에 떨어뜨려 놓고 먼저 얼린 뒤 지퍼백에 옮겨요. 서로 붙지 않아요."
+    }
+  ],
+  "caption": "연말·설에 만두 빚는 집 많죠.\n빚는 건 금방인데 치우는 게 일이에요.\n\n💬 만두소는 김치파세요, 고기파세요?\n저장해두고 만두 빚는 날 꺼내 보세요 🧺",
+  "hashtags": [
+    "만두빚기",
+    "겨울음식",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/iekWGwQoKa",
+  "photo": "making dumplings table",
+  "photos": [
+    "making dumplings table",
+    "large kitchen mat",
+    "squeezing tofu water",
+    "raw meat filling bowl",
+    "frozen dumplings tray"
+  ],
+  "cover_query": "making dumplings table",
+  "role": "관계",
+  "product": "다용도 원형 김장 매트",
+  "review": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/13 신규(기존 살아 있는 파트너스 링크 재사용): 4대 기준(실제 방법·법·안전·대중성) 확인, 12월 계절 맞음, 최근 30개 주제와 안 겹침, 전기·열·칼날·세제 섞기 안전 문구 포함, 과장 없음, 제품은 선택지로만 소개(써 본 것처럼 안 씀)",
+    "hash": "5ee11a06a17975dd"
+  }
+}

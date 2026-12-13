@@ -1,0 +1,117 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 주방가위, 지금 당장 풀어서 씻어야 돼요!",
+   "show": [
+    "그 주방가위,",
+    "지금 당장 풀어 씻어요"
+   ],
+   "videos": [
+    "kitchen scissors",
+    "scissors"
+   ],
+   "photo": "kitchen scissors"
+  },
+  {
+   "say": "고기 자르고, 물로만 헹구죠?",
+   "show": [
+    "고기 자르고",
+    "물로만 헹궈요?"
+   ],
+   "videos": [
+    "cutting meat scissors",
+    "kitchen scissors cutting"
+   ],
+   "photo": "scissors cutting meat"
+  },
+  {
+   "say": "날 겹치는 틈에, 양념이랑 기름이 껴요!",
+   "show": [
+    "날 겹치는 틈",
+    "양념·기름이 껴요"
+   ],
+   "videos": [
+    "scissors close up",
+    "scissors blade"
+   ],
+   "photo": "scissors blade close up"
+  },
+  {
+   "say": "겉만 반짝이면 끝? 틈은 그대로예요!",
+   "show": [
+    "겉만 반짝?",
+    "틈은 그대로"
+   ],
+   "videos": [
+    "rinsing scissors water",
+    "washing kitchen tools"
+   ],
+   "photo": "scissors under running water"
+  },
+  {
+   "say": "날은 손으로 문지르면 베여요! 솔로 씻어요.",
+   "show": [
+    "날은 손 말고",
+    "솔로 씻어요"
+   ],
+   "videos": [
+    "dish brush washing",
+    "scrubbing brush sink"
+   ],
+   "photo": "dish brush"
+  },
+  {
+   "say": "1번, 분리되는 가위면 두 쪽으로 풀기!",
+   "show": [
+    "1. 분리형이면",
+    "두 쪽으로 풀기"
+   ],
+   "videos": [
+    "scissors open",
+    "kitchen scissors"
+   ],
+   "photo": "open kitchen scissors"
+  },
+  {
+   "say": "2번, 안 풀리는 가위는 억지로 풀지 않기!",
+   "show": [
+    "2. 안 풀리면",
+    "억지로 풀지 않기"
+   ],
+   "videos": [
+    "scissors",
+    "holding scissors"
+   ],
+   "photo": "pair of scissors"
+  },
+  {
+   "say": "3번, 다 말린 뒤에 날 끝은 아래로!",
+   "show": [
+    "3. 다 말리고",
+    "날 끝은 아래로"
+   ],
+   "videos": [
+    "kitchen utensil holder",
+    "drying dishes rack"
+   ],
+   "photo": "kitchen utensil holder"
+  },
+  {
+   "say": "댓글에 가위! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '가위'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "kitchen scissors",
+    "scissors"
+   ],
+   "photo": "kitchen scissors",
+   "cta_arrow": true
+  }
+ ]
+}

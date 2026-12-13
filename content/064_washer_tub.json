@@ -1,0 +1,53 @@
+{
+  "tag": "빨래",
+  "title": "세탁조 청소, 겨울이라고 미루면 냄새 나요",
+  "cover_title": "빨래에서 쿰쿰한 냄새 나죠?",
+  "subtitle": "세탁조 청소 한 번으로 시작해요",
+  "slides": [
+    {
+      "head": "빈 세탁기로",
+      "body": "빨래를 다 꺼내고 빈 상태에서 해요. 세탁조 클리너 봉투에 적힌 양과 코스를 먼저 봐요."
+    },
+    {
+      "head": "통세척 코스로",
+      "body": "통세척(조 세척) 코스가 있으면 그걸로 돌려요. 없으면 설명서에 적힌 가장 긴 코스로 해요."
+    },
+    {
+      "head": "다른 세제와 섞지 않기",
+      "body": "락스나 다른 세정제와 함께 쓰지 마세요. 환기를 하고 고무장갑을 껴요."
+    },
+    {
+      "head": "끝나면 문 열어 두기",
+      "body": "청소 뒤엔 문과 세제함을 열어 안을 말려요. 고무패킹 물기도 닦아 주세요."
+    }
+  ],
+  "caption": "겨울엔 빨래가 잘 안 말라서 세탁기 안도 쉽게 눅눅해져요.\n냄새가 나기 시작했다면 세탁조부터 봐 주세요.\n\n💬 세탁조 청소, 언제 마지막으로 하셨어요?\n저장해두고 세탁기 청소하는 날 꺼내 보세요 🧺",
+  "hashtags": [
+    "세탁조청소",
+    "세탁기냄새",
+    "빨래",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/h54NewXGsm",
+  "photo": "washing machine drum",
+  "photos": [
+    "washing machine drum",
+    "washer cleaner packet",
+    "washing machine control panel",
+    "rubber gloves cleaning",
+    "open washing machine door"
+  ],
+  "cover_query": "washing machine drum",
+  "role": "관심",
+  "product": "세탁조 클리너",
+  "review": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/13 신규(기존 살아 있는 파트너스 링크 재사용): 4대 기준(실제 방법·법·안전·대중성) 확인, 12월 계절 맞음, 최근 30개 주제와 안 겹침, 전기·열·칼날·세제 섞기 안전 문구 포함, 과장 없음, 제품은 선택지로만 소개(써 본 것처럼 안 씀)",
+    "hash": "ed6ad9509414ff25"
+  }
+}

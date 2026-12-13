@@ -1,0 +1,59 @@
+{
+  "tag": "빨래",
+  "title": "흰 양말 누런 때, 세게 비비지 말고 불려요",
+  "cover_title": "흰 양말 발바닥, 안 지죠?",
+  "subtitle": "과탄산 불림 한 번이면 손이 덜 가요",
+  "slides": [
+    {
+      "head": "따뜻한 물에 풀기",
+      "body": "대야에 따뜻한 물을 받고 과탄산소다를 제품에 적힌 양만큼 풀어요. 너무 뜨거운 물은 피해요."
+    },
+    {
+      "head": "30분쯤 담그기",
+      "body": "흰 양말·흰 수건을 담가 30분쯤 둬요. 그다음 평소처럼 세탁기에 빨아요."
+    },
+    {
+      "head": "고무장갑 꼭",
+      "body": "과탄산소다는 피부를 거칠게 할 수 있어요. 고무장갑을 끼고 창문을 열어 둬요."
+    },
+    {
+      "head": "락스와 섞지 않기",
+      "body": "락스(염소계 표백제)와 섞지 마세요. 물 빠지는 색깔 옷·울·실크·금속 장식은 담그지 않아요."
+    }
+  ],
+  "caption": "흰 양말 발바닥, 아무리 비벼도 누렇게 남죠.\n힘 대신 불리는 시간을 써 보세요.\n\n💬 흰 양말 많이 신으세요?\n저장해두고 빨래하는 날 꺼내 보세요 🧺",
+  "hashtags": [
+    "흰양말세탁",
+    "과탄산소다",
+    "빨래",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/h55b9hu3DU",
+  "photo": "white socks laundry",
+  "photos": [
+    "white socks laundry",
+    "basin warm water",
+    "soaking white socks",
+    "rubber gloves washing",
+    "laundry detergent label"
+  ],
+  "cover_query": "white socks laundry",
+  "role": "전문",
+  "product": "과탄산소다",
+  "review": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/13 신규 재검수: 과탄산 주의 문구를 '물 빠지는 색깔 옷'으로 정확하게 고침. 4대 기준·락스 섞기 경고·고무장갑·환기 확인",
+    "hash": "c423137e7ccbe2d4"
+  },
+  "final_check": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "note": "12/13 밤 최종 확인: 6장 모두 열어 봄(5장은 고친 뒤 다시 봄), 넘침 없음, 수수료 문구 위치 맞음, 락스 섞기 경고·고무장갑·환기 포함",
+    "hash": "c423137e7ccbe2d4"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "tag": "주방",
+  "title": "무딘 칼이 더 위험해요, 힘이 들어가거든요",
+  "cover_title": "토마토 썰다 칼 미끄러지죠?",
+  "subtitle": "무뎌지기 전에 조금씩 갈아요",
+  "slides": [
+    {
+      "head": "무딘 칼이 위험한 이유",
+      "body": "잘 안 들면 힘을 더 주게 되고, 그때 칼이 미끄러져 손을 다치기 쉬워요."
+    },
+    {
+      "head": "토마토로 확인",
+      "body": "토마토 껍질이 바로 안 베이고 눌린다면 갈 때가 된 거예요."
+    },
+    {
+      "head": "칼갈이는 한 방향",
+      "body": "수동 칼갈이는 바닥에 꽉 고정하고 손잡이를 잡은 채 한 방향으로 몇 번 당겨요. 설명서에 적힌 횟수를 지켜요."
+    },
+    {
+      "head": "간 뒤엔 꼭 씻기",
+      "body": "갈고 나면 쇳가루가 남아 있어요. 칼을 씻고 물기를 닦아 칼집이나 꽂이에 넣어요."
+    }
+  ],
+  "caption": "칼이 무뎌지면 오히려 손 다치기 쉬워요.\n한 달에 한 번쯤 가볍게 갈아 두면 요리가 편해져요.\n\n💬 칼 마지막으로 간 게 언제예요?\n저장해두고 요리할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "칼갈이",
+    "주방안전",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/iBwLHmsOHs",
+  "photo": "kitchen knife cutting tomato",
+  "photos": [
+    "kitchen knife cutting tomato",
+    "tomato slicing",
+    "manual knife sharpener",
+    "washing kitchen knife",
+    "knife block"
+  ],
+  "cover_query": "kitchen knife cutting tomato",
+  "role": "전문",
+  "product": "마리슈타이거 4 in 1 멀티 칼 가위갈이 (수동 칼갈이)",
+  "review": {
+    "date": "2026-12-13",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "12/13 신규(기존 살아 있는 파트너스 링크 재사용): 4대 기준(실제 방법·법·안전·대중성) 확인, 12월 계절 맞음, 최근 30개 주제와 안 겹침, 전기·열·칼날·세제 섞기 안전 문구 포함, 과장 없음, 제품은 선택지로만 소개(써 본 것처럼 안 씀)",
+    "hash": "13a8559f96c27d08"
+  }
+}
