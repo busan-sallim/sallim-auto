@@ -263,7 +263,13 @@ def approve(stem: str, memo: str):
 def next_approved() -> str:
     d = load()
     ready = [(v["date"], k) for k, v in d["approved"].items() if not d["posts"].get(k, {}).get("instagram")]
-    return sorted(ready)[0][1] if ready else ""
+    # 2026-12-14: 검수에 걸리는 영상(예: 12/13 '링크 필수' 규칙 전에 승인된 링크 없는 릴스)이 맨 앞에 있으면
+    # 매시간 그 영상만 골라 실패하고 뒤의 멀쩡한 영상까지 막혔음 → 검수를 통과하는 것 중 가장 오래된 것
+    for _, k in sorted(ready):
+        f = post_file(k)
+        if f.exists() and not problems(json.loads(f.read_text(encoding="utf-8"))):
+            return k
+    return ""
 
 
 def video_url(stem: str) -> str:

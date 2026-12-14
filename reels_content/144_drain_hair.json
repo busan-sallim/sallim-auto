@@ -1,0 +1,50 @@
+{
+  "tag": "욕실 청소",
+  "hook": "샤워할 때 물 고여요?",
+  "title": "욕실 배수구, 머리카락부터 걷어내요",
+  "subtitle": "거름망을 쓰면 매일 버리기 쉬워요",
+  "slides": [
+    {
+      "head": "뚜껑 열어 보기",
+      "body": "물이 늦게 빠지면 배수구 뚜껑 아래 머리카락부터 확인해요. 고무장갑을 껴요."
+    },
+    {
+      "head": "집게로 걷어내기",
+      "body": "손이 안 닿는 곳은 일회용 집게나 빗살 도구로 살살 걷어내요."
+    },
+    {
+      "head": "거름망 깔기",
+      "body": "배수구에 머리카락 거름망을 깔아 두면 샤워 끝나고 바로 버릴 수 있어요."
+    },
+    {
+      "head": "세제 섞지 않기",
+      "body": "배수관 세정제를 다른 세제와 섞어 붓지 마세요. 냄새가 심하면 환기부터 해요."
+    }
+  ],
+  "caption": "[저장] 욕실 배수구 관리 순서\n물이 고이기 시작하면 대부분 머리카락이 먼저예요.\n거름망 하나 깔아 두면 매일 버리기 쉬워요.\n\n💬 배수구 청소는 얼마나 자주 하세요?\n욕실 청소 날 꺼내 보게 저장해 두세요 🧺",
+  "hashtags": [
+    "배수구청소",
+    "욕실청소",
+    "살림팁",
+    "머리카락"
+  ],
+  "link": "https://link.coupang.com/a/h54YhSArQa",
+  "product": "배수구 머리카락 거름망",
+  "photos": [
+    "shower drain water",
+    "bathroom drain cover rubber gloves",
+    "removing hair from drain",
+    "drain hair catcher",
+    "bathroom ventilation window"
+  ],
+  "review": {
+    "date": "2026-12-14",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "검수: 머리카락 제거·거름망 일반 방법, 고무장갑·세정제 혼합 금지·환기 문구, 과장 없음, 기존 링크(배수구 거름망)",
+    "hash": "2f9526394080fdb7"
+  }
+}

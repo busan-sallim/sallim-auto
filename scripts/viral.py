@@ -106,8 +106,9 @@ def analyze(acc: dict) -> list[dict]:
 def main():
     check = "--check" in sys.argv
     if not os.environ.get("FB_TOKEN") or not os.environ.get("IG_BIZ_ID"):
-        print("::error::FB_TOKEN 또는 IG_BIZ_ID 비밀 값이 비어 있어요 (페이스북 페이지 연결·열쇠 만들기 먼저)")
-        sys.exit(1)
+        # 2026-12-14: 페이스북 페이지 연결 전이라 매주 월요일 실패 메일만 쌓였음 → 예약 실행은 경고만 남기고 끝냄(버튼 '--check' 는 그대로 실패)
+        print(("::error::" if check else "::warning::") + "FB_TOKEN 또는 IG_BIZ_ID 비밀 값이 비어 있어요 (페이스북 페이지 연결·열쇠 만들기 먼저)")
+        sys.exit(1 if check else 0)
     me = call({"fields": "username,followers_count"})
     print(f"연결 확인: @{me.get('username')} (팔로워 {me.get('followers_count')})")
     names = accounts()
