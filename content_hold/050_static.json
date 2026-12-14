@@ -28,7 +28,7 @@
     "실내습도",
     "살림팁"
   ],
-  "link": "",
+  "link": "https://link.coupang.com/a/jsU6nhmZYO",
   "photo": "door handle hand winter",
   "photos": [
     "door handle hand winter",
@@ -40,19 +40,20 @@
   "cover_query": "door handle hand",
   "role": "관심",
   "review": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "by": "claude",
     "real_method": "통과",
     "legal": "통과",
     "safe": "통과",
     "common_practice": "통과",
-    "note": "1차 검수: 습도 40~60%(질병관리청 권장 범위)·유연제·보습·방전 요령 일반 생활정보. '나무' 짚기는 방전 효과가 약해 '벽 짚기/열쇠 끝 대기'로 고침. 과장·신원 없음",
-    "hash": "e369c48f73e2acab"
+    "note": "2026-12-14 파트너스 링크 추가(주제 관련 상품군 검색 결과), 4대 기준 내용 변경 없음",
+    "hash": "07cd433fcfd2e550"
   },
+  "product": "정전기 방지 키링 (쿠팡 검색 결과)",
   "final_check": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "by": "claude",
-    "note": "최종: 6장 열어 봄. 넘침 없음, 습도 40~60%·유연제·보습·벽 짚기/열쇠 끝 대기 일반 생활정보, 겨울 계절 맞음, 링크 없음",
-    "hash": "e369c48f73e2acab"
+    "note": "2026-12-14 링크 추가 후 카드 6장 직접 확인: 표지·마지막 장 수수료 문구, 글자 넘침 없음",
+    "hash": "07cd433fcfd2e550"
   }
 }

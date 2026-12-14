@@ -28,7 +28,7 @@
     "겨울빨래",
     "살림팁"
   ],
-  "link": "",
+  "link": "https://link.coupang.com/a/jsU5KOiNMW",
   "photo": "clothes dryer lint filter",
   "photos": [
     "clothes dryer lint filter",
@@ -40,19 +40,20 @@
   "cover_query": "clothes dryer",
   "role": "전문",
   "review": {
-    "date": "2026-12-02",
+    "date": "2026-12-14",
     "by": "claude",
     "real_method": "통과",
     "legal": "통과",
     "safe": "통과",
     "common_practice": "통과",
-    "note": "12/2 신규: 4대 기준(실제 방법·법·안전·대중성) 확인, 계절(12월) 맞음, 최근 30개와 주제 안 겹침, 열·전기·알코올 안전 문구 포함, 과장 표현 없음",
-    "hash": "1db08c31b146a08a"
+    "note": "2026-12-14 파트너스 링크 추가(주제 관련 상품군 검색 결과), 4대 기준 내용 변경 없음",
+    "hash": "a93c7d32c722f1f7"
   },
+  "product": "건조기 필터 청소 브러시 (쿠팡 검색 결과)",
   "final_check": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "by": "claude",
-    "note": "최종: 6장 열어 봄. 넘침·잘림 없음, 필터 매번 비우기·완전 건조·필터 없이 금지(설명서 일반 안내) 사실 맞음, 12월 계절 OK, 링크 없음",
-    "hash": "1db08c31b146a08a"
+    "note": "2026-12-14 링크 추가 후 카드 6장 직접 확인: 표지·마지막 장 수수료 문구, 글자 넘침 없음",
+    "hash": "a93c7d32c722f1f7"
   }
 }
