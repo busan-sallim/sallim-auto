@@ -1,3 +1,1 @@
-135_kitchen_scissors
-pick=0=6,1=2,2=6,3=3,4=11,5=6,6=8,7=11,8=7
-final
+133_mandoline_guard

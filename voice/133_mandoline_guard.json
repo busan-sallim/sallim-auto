@@ -1,0 +1,117 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 채칼, 지금 당장 보호대 끼워야 돼요!",
+   "show": [
+    "그 채칼,",
+    "지금 당장 보호대 끼워요"
+   ],
+   "videos": [
+    "mandoline slicer",
+    "vegetable slicer"
+   ],
+   "photo": "mandoline slicer vegetables"
+  },
+  {
+   "say": "맨손으로 무 잡고, 그냥 밀죠?",
+   "show": [
+    "맨손으로 잡고",
+    "그냥 밀어요?"
+   ],
+   "videos": [
+    "slicing vegetables",
+    "grating vegetables"
+   ],
+   "photo": "slicing radish"
+  },
+  {
+   "say": "다치는 건, 거의 마지막 한 조각이에요!",
+   "show": [
+    "다치는 건",
+    "마지막 한 조각"
+   ],
+   "videos": [
+    "cutting vegetables close up",
+    "vegetable slices"
+   ],
+   "photo": "small piece of vegetable"
+  },
+  {
+   "say": "조심하면 괜찮다고요? 날이 정말 잘 들어요!",
+   "show": [
+    "조심하면 괜찮다?",
+    "날이 정말 잘 들어요"
+   ],
+   "videos": [
+    "sharp blade",
+    "slicer blade"
+   ],
+   "photo": "mandoline blade close up"
+  },
+  {
+   "say": "손끝이 날에 닿으면, 바로 베일 수 있어요!",
+   "show": [
+    "손끝이 날에 닿으면",
+    "바로 베일 수 있어요"
+   ],
+   "videos": [
+    "chopping vegetables",
+    "cutting cucumber"
+   ],
+   "photo": "cucumber slices"
+  },
+  {
+   "say": "1번, 재료는 보호대에 꽂아서 밀기!",
+   "show": [
+    "1. 재료는",
+    "보호대에 꽂아 밀기"
+   ],
+   "videos": [
+    "mandoline slicer",
+    "slicing potato"
+   ],
+   "photo": "mandoline hand guard holder"
+  },
+  {
+   "say": "2번, 작아지면 멈추고, 칼로 따로 썰기!",
+   "show": [
+    "2. 작아지면 멈추고",
+    "칼로 따로 썰기"
+   ],
+   "videos": [
+    "knife cutting vegetables",
+    "chopping board knife"
+   ],
+   "photo": "knife cutting vegetable"
+  },
+  {
+   "say": "3번, 씻을 땐 손 말고 솔로 닦기!",
+   "show": [
+    "3. 씻을 땐",
+    "손 말고 솔로"
+   ],
+   "videos": [
+    "dish brush washing",
+    "scrubbing brush sink"
+   ],
+   "photo": "dish brush"
+  },
+  {
+   "say": "댓글에 채칼! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '채칼'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "mandoline slicer",
+    "vegetable slicer"
+   ],
+   "photo": "mandoline slicer",
+   "cta_arrow": true
+  }
+ ]
+}
