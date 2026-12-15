@@ -1,0 +1,52 @@
+{
+  "tag": "주방 안전",
+  "hook": "떨어지는 칼, 잡으면 안 돼요",
+  "title": "칼 쓸 때 위험한 실수 4가지",
+  "subtitle": "손 베이기 전에 봐요",
+  "slides": [
+    {
+      "head": "떨어지는 칼 잡기",
+      "body": "칼이 떨어지면 잡지 말고 한 발 물러서요. 발도 같이 빼요."
+    },
+    {
+      "head": "무딘 칼 그냥 쓰기",
+      "body": "안 드는 칼은 힘을 주게 돼서 미끄러지기 쉬워요. 칼갈이로 갈고, 손은 칼날 길에서 멀리 둬요."
+    },
+    {
+      "head": "설거지통에 담그기",
+      "body": "거품 속에 칼이 있으면 안 보여서 베일 수 있어요. 쓰고 바로 따로 씻어요."
+    },
+    {
+      "head": "칼끝으로 따기",
+      "body": "캔이나 포장을 칼끝으로 따면 미끄러질 수 있어요. 따개나 가위를 써요."
+    }
+  ],
+  "caption": "집에서 칼 쓸 때 자주 하는 실수 4가지예요.\n떨어지는 칼 잡기, 무딘 칼 그냥 쓰기, 설거지통에 담그기, 칼끝으로 따기.\n\n💬 댓글에 '칼갈이' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "주방안전",
+    "칼관리",
+    "주방살림",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "kitchen knife",
+    "knife on cutting board",
+    "cutting vegetables knife",
+    "dishes in sink foam",
+    "can opener"
+  ],
+  "source": "070_dull_knife",
+  "link": "https://link.coupang.com/a/iBwLHmsOHs",
+  "product": "마리슈타이거 4 in 1 멀티 칼 가위갈이 (수동 칼갈이)",
+  "comment_keyword": "칼갈이",
+  "review": {
+    "date": "2026-12-15",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "떨어지는 칼 잡지 않기·물속 칼 금지·무딘 칼 위험 일반 주방 안전 수칙, 070 카드 기반",
+    "hash": "fe43136f16d34775"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tag": "빨래",
+  "hook": "과탄산소다, 여기엔 쓰지 마세요",
+  "title": "과탄산소다 쓰면 안 되는 4가지",
+  "subtitle": "하얗게 하려다 망쳐요",
+  "slides": [
+    {
+      "head": "울·실크 옷",
+      "body": "과탄산소다는 알칼리성이라 울, 실크 같은 동물성 섬유가 상할 수 있어요. 전용 세제를 써요."
+    },
+    {
+      "head": "알루미늄 냄비",
+      "body": "알루미늄은 알칼리에 닿으면 검게 변할 수 있어요. 냄비 재질을 먼저 확인해요."
+    },
+    {
+      "head": "뚜껑 닫는 통",
+      "body": "물에 녹이면 산소 기체가 계속 나와요. 분무기나 뚜껑 닫은 병에 담아 두면 터질 수 있어요. 쓸 만큼만 녹여요."
+    },
+    {
+      "head": "락스랑 같이",
+      "body": "락스(염소계 표백제)와 섞지 마세요. 쓸 땐 고무장갑을 끼고 창문을 열어요."
+    }
+  ],
+  "caption": "과탄산소다, 아무 데나 쓰면 안 돼요.\n울·실크, 알루미늄, 뚜껑 닫는 통, 락스와 같이 쓰기. 이 4가지만 피하세요.\n고무장갑과 환기는 꼭이요.\n\n💬 댓글에 '과탄산' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "과탄산소다",
+    "빨래",
+    "세탁팁",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "white powder spoon",
+    "wool sweater",
+    "aluminum pot",
+    "spray bottle",
+    "rubber gloves cleaning"
+  ],
+  "source": "063_yellow_socks",
+  "link": "https://link.coupang.com/a/h55b9hu3DU",
+  "product": "과탄산소다",
+  "comment_keyword": "과탄산",
+  "review": {
+    "date": "2026-12-15",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "울·실크·알루미늄·밀폐·락스 금지 웹 확인(braindetox 과탄산 안내 등 일반 주의사항), 장갑·환기",
+    "hash": "0ce97ead07e5d6f9"
+  }
+}

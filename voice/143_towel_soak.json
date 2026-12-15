@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 냄새 나는 수건, 지금 당장 담그세요!",
+   "show": [
+    "냄새 나는 수건,",
+    "지금 당장 담그세요"
+   ],
+   "videos": [
+    "towels",
+    "bath towel",
+    "laundry towels"
+   ],
+   "photo": "stack of white towels"
+  },
+  {
+   "say": "빨아도 냄새가 그대로죠?",
+   "show": [
+    "빨아도",
+    "냄새 그대로죠?"
+   ],
+   "videos": [
+    "washing machine",
+    "laundry",
+    "laundry basket"
+   ],
+   "photo": "laundry basket towels"
+  },
+  {
+   "say": "세제를 더 넣어도, 남으면 뻣뻣해져요!",
+   "show": [
+    "세제 더 넣기?",
+    "남으면 뻣뻣해져요"
+   ],
+   "videos": [
+    "detergent",
+    "pouring detergent",
+    "laundry detergent"
+   ],
+   "photo": "laundry detergent"
+  },
+  {
+   "say": "락스랑은 절대 섞지 마세요!",
+   "show": [
+    "락스랑 섞기",
+    "절대 금지!"
+   ],
+   "videos": [
+    "cleaning bottle",
+    "cleaning products",
+    "warning"
+   ],
+   "photo": "cleaning products bottles"
+  },
+  {
+   "say": "1번, 따뜻한 물 받기!",
+   "show": [
+    "1. 따뜻한 물 받기",
+    "40~60도, 화상 조심"
+   ],
+   "videos": [
+    "hot water steam",
+    "filling basin water",
+    "pouring water"
+   ],
+   "photo": "basin hot water"
+  },
+  {
+   "say": "2번, 장갑 끼고 과탄산소다 녹이기!",
+   "show": [
+    "2. 과탄산소다 녹이기",
+    "장갑 끼고 창문 열고"
+   ],
+   "videos": [
+    "rubber gloves",
+    "cleaning gloves",
+    "white powder"
+   ],
+   "photo": "rubber gloves cleaning"
+  },
+  {
+   "say": "3번, 30분 담갔다가 세탁기로!",
+   "show": [
+    "3. 30분 담갔다가",
+    "세탁기로 빨기"
+   ],
+   "videos": [
+    "soaking laundry",
+    "hand washing clothes",
+    "washing machine drum"
+   ],
+   "photo": "hand washing clothes basin"
+  },
+  {
+   "say": "다 마른 다음에 접으세요!",
+   "show": [
+    "덜 마르면 또 냄새",
+    "다 마른 다음 접기"
+   ],
+   "videos": [
+    "hanging laundry",
+    "towels drying",
+    "clothesline"
+   ],
+   "photo": "towels drying line"
+  },
+  {
+   "say": "댓글에 수건! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '수건'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "folded towels",
+    "towels bathroom",
+    "towels"
+   ],
+   "photo": "folded towels",
+   "cta_arrow": true
+  }
+ ]
+}

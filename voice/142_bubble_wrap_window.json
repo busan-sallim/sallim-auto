@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "뽁뽁이 테이프, 지금 당장 내려놓으세요!",
+   "show": [
+    "뽁뽁이 테이프,",
+    "지금 당장 내려놓으세요"
+   ],
+   "videos": [
+    "bubble wrap",
+    "winter window",
+    "frost window"
+   ],
+   "photo": "bubble wrap"
+  },
+  {
+   "say": "겨울만 되면 창가가 썰렁하죠?",
+   "show": [
+    "겨울만 되면",
+    "창가가 썰렁하죠?"
+   ],
+   "videos": [
+    "snow window",
+    "winter window",
+    "rain window"
+   ],
+   "photo": "winter window home"
+  },
+  {
+   "say": "테이프는 떼고 나면 자국이 남을 수 있어요!",
+   "show": [
+    "테이프로 붙이면?",
+    "자국이 남을 수 있어요"
+   ],
+   "videos": [
+    "adhesive tape",
+    "packing tape",
+    "window"
+   ],
+   "photo": "adhesive tape roll"
+  },
+  {
+   "say": "1번, 유리 먼지부터 닦기!",
+   "show": [
+    "1. 유리 먼지부터",
+    "마른 걸레로 닦기"
+   ],
+   "videos": [
+    "cleaning window",
+    "window cleaning",
+    "wiping glass"
+   ],
+   "photo": "cleaning window glass cloth"
+  },
+  {
+   "say": "2번, 유리보다 조금 작게 자르기!",
+   "show": [
+    "2. 유리보다",
+    "조금 작게 자르기"
+   ],
+   "videos": [
+    "scissors cutting",
+    "cutting scissors",
+    "scissors"
+   ],
+   "photo": "scissors cutting plastic"
+  },
+  {
+   "say": "3번, 유리에 물을 고루 뿌리기!",
+   "show": [
+    "3. 물 뿌리고",
+    "평평한 면을 유리 쪽에"
+   ],
+   "videos": [
+    "spray bottle",
+    "spraying window",
+    "water spray glass"
+   ],
+   "photo": "spray bottle window"
+  },
+  {
+   "say": "4번, 가운데서 밖으로 밀기!",
+   "show": [
+    "4. 가운데서 밖으로",
+    "공기 빼며 밀기"
+   ],
+   "videos": [
+    "hand window glass",
+    "hand on window",
+    "window cleaning"
+   ],
+   "photo": "hand on window glass"
+  },
+  {
+   "say": "높은 창은 튼튼한 받침대를 쓰세요!",
+   "show": [
+    "높은 창은 조심",
+    "튼튼한 받침대 쓰기"
+   ],
+   "videos": [
+    "step ladder",
+    "ladder home",
+    "stool"
+   ],
+   "photo": "step ladder home"
+  },
+  {
+   "say": "댓글에 뽁뽁이! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '뽁뽁이'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "bubble wrap",
+    "winter window home",
+    "cozy window"
+   ],
+   "photo": "bubble wrap",
+   "cta_arrow": true
+  }
+ ]
+}

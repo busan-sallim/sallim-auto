@@ -1,0 +1,52 @@
+{
+  "tag": "겨울 살림",
+  "hook": "아침마다 창문에 물 줄줄?",
+  "title": "창문 물방울 줄이는 4가지",
+  "subtitle": "닦기만 해선 또 생겨요",
+  "slides": [
+    {
+      "head": "하루 두 번 환기",
+      "body": "아침저녁 10분쯤 창문 두 곳을 마주 열어 맞바람을 쳐요. 밤새 쌓인 습기가 빠져나가요."
+    },
+    {
+      "head": "물방울 바로 닦기",
+      "body": "창틀에 고인 물을 마른 걸레로 닦아요. 그냥 두면 실리콘에 곰팡이가 생길 수 있어요."
+    },
+    {
+      "head": "가구는 띄우기",
+      "body": "옷장과 침대를 바깥벽에서 5~10cm 띄워요. 뒤쪽으로 공기가 돌아야 습기가 덜 차요."
+    },
+    {
+      "head": "빨래 말릴 땐 제습",
+      "body": "실내에서 빨래를 말리면 습도가 올라가요. 환풍기나 제습기를 같이 켜고, 제습기 물통은 자주 비워요."
+    }
+  ],
+  "caption": "아침마다 창문에 물이 맺히면 닦는 것보다 습기를 빼는 게 먼저예요.\n하루 두 번 환기, 물방울 닦기, 가구 띄우기, 빨래 말릴 땐 제습.\n\n💬 댓글에 '결로' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "결로",
+    "겨울살림",
+    "환기",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "water drops on window",
+    "opening window",
+    "wiping window cloth",
+    "bedroom wardrobe",
+    "laundry drying rack indoor"
+  ],
+  "source": "004_window_condensation",
+  "link": "https://link.coupang.com/a/h5460LEDi8",
+  "product": "제습기",
+  "comment_keyword": "결로",
+  "review": {
+    "date": "2026-12-15",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "004·055 카드 검수 내용 묶음(맞바람 환기, 5~10cm 띄우기), '~수 있어요' 유지, 과장 없음",
+    "hash": "45ec9f3e66ccbacf"
+  }
+}

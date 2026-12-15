@@ -1,0 +1,52 @@
+{
+  "tag": "연말 대청소",
+  "hook": "창틀에 물부터 부었죠?",
+  "title": "창틀 청소, 순서 4가지",
+  "subtitle": "물은 맨 나중이에요",
+  "slides": [
+    {
+      "head": "마른 먼지 먼저",
+      "body": "물부터 부으면 먼지가 진흙처럼 뭉쳐요. 청소기나 마른 솔로 먼저 빼요."
+    },
+    {
+      "head": "틈은 가는 솔로",
+      "body": "레일 모서리는 틈새 브러시로 긁어내요. 뾰족한 도구는 고무를 찢을 수 있어요."
+    },
+    {
+      "head": "젖은 천으로 닦기",
+      "body": "남은 때를 젖은 천으로 닦고 마른 천으로 물기를 없애요."
+    },
+    {
+      "head": "물구멍 확인",
+      "body": "창틀 아래 작은 물구멍이 막히면 빗물이 넘칠 수 있어요. 가는 솔로 뚫고, 창밖으로 몸을 내밀지 않아요."
+    }
+  ],
+  "caption": "연말 대청소 때 창틀은 순서만 지키면 쉬워요.\n마른 먼지 먼저, 틈은 가는 솔, 젖은 천, 물구멍 확인.\n창밖으로 몸을 내밀지 마세요.\n\n💬 댓글에 '창틀' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "창틀청소",
+    "대청소",
+    "청소팁",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "window frame",
+    "dusty window sill",
+    "vacuum cleaner window",
+    "cleaning brush",
+    "wiping window frame cloth"
+  ],
+  "source": "073_window_rail",
+  "link": "https://link.coupang.com/a/ielmHvqSeO",
+  "product": "창틀 틈새 청소 브러시 (본체 5개+리필 패드 25개)",
+  "comment_keyword": "창틀",
+  "review": {
+    "date": "2026-12-15",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "073 카드 검수 내용 묶음, 추락 주의 문구, 계절(연말 대청소) 맞음",
+    "hash": "61dee477e6c36480"
+  }
+}

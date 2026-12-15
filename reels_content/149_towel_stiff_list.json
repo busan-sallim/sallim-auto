@@ -1,0 +1,52 @@
+{
+  "tag": "빨래",
+  "hook": "수건에 유연제 넣죠?",
+  "title": "수건 뻣뻣할 때 바꿀 4가지",
+  "subtitle": "유연제부터 빼 보세요",
+  "slides": [
+    {
+      "head": "유연제는 빼기",
+      "body": "섬유유연제가 수건 올을 덮으면 물을 덜 먹을 수 있어요. 수건 빨래엔 넣지 않아요."
+    },
+    {
+      "head": "세제는 정량만",
+      "body": "세제가 남으면 뻣뻣해져요. 적힌 양만 넣고 헹굼을 한 번 더 해요."
+    },
+    {
+      "head": "널기 전 털기",
+      "body": "젖은 수건을 양손으로 잡고 10번쯤 털면 눌린 올이 일어나요."
+    },
+    {
+      "head": "다 마른 뒤 세워 두기",
+      "body": "덜 마른 채 접으면 냄새가 나기 쉬워요. 바짝 말린 뒤 접어 세워서 정리해요."
+    }
+  ],
+  "caption": "수건이 뻣뻣하면 유연제부터 빼 보세요.\n세제는 정량만, 널기 전 10번 털기, 다 마른 뒤 접어 세워 두기.\n\n💬 댓글에 '수건' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "수건빨래",
+    "섬유유연제",
+    "빨래",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "stack of towels",
+    "fabric softener",
+    "washing machine towels",
+    "hanging towels",
+    "folded towels shelf"
+  ],
+  "source": "018_towel",
+  "link": "https://link.coupang.com/a/jinh9c1Foi",
+  "product": "수건 정리함 (쿠팡 검색 결과)",
+  "comment_keyword": "수건",
+  "review": {
+    "date": "2026-12-15",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "018 카드 + 유연제 흡수력 웹 확인(레이디경향 2026-02-12), 과장 없음",
+    "hash": "93135f587cdb0dbe"
+  }
+}
