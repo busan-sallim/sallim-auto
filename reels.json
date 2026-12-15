@@ -939,10 +939,10 @@
       "queries": []
     },
     "134_tumbler_gasket": {
-      "date": "2026-12-10",
-      "sha": "aa2eedf50019205f",
+      "date": "2026-12-15",
+      "sha": "dcab7d586f6e4539",
       "voice": true,
-      "music": "atlasaudio-happy-ukulele-617574.mp3",
+      "music": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
       "photos": [],
       "queries": []
     },
@@ -1193,12 +1193,6 @@
       "sha": "cd2049cb1c696a62",
       "by": "claude",
       "memo": "음성 릴스 승인: 장면·자막 일치, 읽기 확인 통과, 24.9초"
-    },
-    "134_tumbler_gasket": {
-      "date": "2026-12-10",
-      "sha": "aa2eedf50019205f",
-      "by": "claude",
-      "memo": "음성 릴스 승인: 장면·자막 일치, 읽기 확인 통과, 24.95초"
     },
     "137_fan_compare": {
       "date": "2026-12-12",
