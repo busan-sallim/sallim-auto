@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "빨래 끝난 세탁기, 지금 당장 문 여세요!",
+   "show": [
+    "빨래 끝난 세탁기,",
+    "지금 당장 문 여세요"
+   ],
+   "videos": [
+    "washing machine",
+    "front load washing machine",
+    "laundry machine"
+   ],
+   "photo": "washing machine open door"
+  },
+  {
+   "say": "끝나자마자, 문부터 닫죠?",
+   "show": [
+    "끝나자마자",
+    "문부터 닫죠?"
+   ],
+   "videos": [
+    "laundry room",
+    "closing washing machine",
+    "laundry"
+   ],
+   "photo": "laundry room washing machine"
+  },
+  {
+   "say": "그럼 안에, 습기가 갇혀요!",
+   "show": [
+    "바로 닫으면",
+    "안에 습기가 갇혀요"
+   ],
+   "videos": [
+    "washing machine drum",
+    "water drops",
+    "washing machine spinning"
+   ],
+   "photo": "washing machine drum"
+  },
+  {
+   "say": "1번, 반나절 문 열어 두기!",
+   "show": [
+    "1. 반나절 열어 두기",
+    "아이·반려동물 조심"
+   ],
+   "videos": [
+    "washing machine door",
+    "open washing machine",
+    "laundromat"
+   ],
+   "photo": "open washing machine"
+  },
+  {
+   "say": "2번, 고무 패킹 닦기!",
+   "show": [
+    "2. 고무패킹 닦기",
+    "마른 수건으로 한 바퀴"
+   ],
+   "videos": [
+    "wiping cloth",
+    "cleaning washing machine",
+    "wiping"
+   ],
+   "photo": "washing machine rubber seal"
+  },
+  {
+   "say": "3번, 세제통 빼서 헹구기!",
+   "show": [
+    "3. 세제통 헹구기",
+    "따뜻한 물로, 말리기"
+   ],
+   "videos": [
+    "pouring detergent",
+    "detergent",
+    "rinsing water tap"
+   ],
+   "photo": "detergent drawer washing machine"
+  },
+  {
+   "say": "4번, 빈 채로 통세척 돌리기!",
+   "show": [
+    "4. 빈 채로 통세척",
+    "클리너는 적힌 양만"
+   ],
+   "videos": [
+    "washing machine drum",
+    "washing machine spinning",
+    "washing machine button"
+   ],
+   "photo": "empty washing machine drum"
+  },
+  {
+   "say": "락스랑은 절대 섞지 마세요!",
+   "show": [
+    "클리너 + 락스",
+    "절대 섞지 않기"
+   ],
+   "videos": [
+    "cleaning products",
+    "cleaning bottle",
+    "bleach"
+   ],
+   "photo": "cleaning products bottles"
+  },
+  {
+   "say": "댓글에 세탁기! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '세탁기'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "clean laundry",
+    "folded laundry",
+    "laundry basket"
+   ],
+   "photo": "clean folded laundry",
+   "cta_arrow": true
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 배수구 뚜껑, 지금 당장 열어 보세요!",
+   "show": [
+    "그 배수구 뚜껑,",
+    "지금 당장 열어 보세요"
+   ],
+   "videos": [
+    "shower drain",
+    "drain water",
+    "sink drain"
+   ],
+   "photo": "shower drain"
+  },
+  {
+   "say": "샤워할 때, 물 고이죠?",
+   "show": [
+    "샤워할 때",
+    "물 고이죠?"
+   ],
+   "videos": [
+    "shower water",
+    "shower",
+    "shower head"
+   ],
+   "photo": "shower water floor"
+  },
+  {
+   "say": "물이 늦게 빠지면, 머리카락부터 보세요!",
+   "show": [
+    "물이 늦게 빠지면",
+    "머리카락부터 확인"
+   ],
+   "videos": [
+    "water drain",
+    "drain",
+    "bathtub drain"
+   ],
+   "photo": "drain water swirl"
+  },
+  {
+   "say": "세제를 섞어 붓기? 절대 안 돼요!",
+   "show": [
+    "세제 섞어 붓기?",
+    "절대 금지!"
+   ],
+   "videos": [
+    "cleaning products",
+    "cleaning bottle",
+    "detergent"
+   ],
+   "photo": "cleaning products bottles"
+  },
+  {
+   "say": "1번, 고무장갑부터 끼기!",
+   "show": [
+    "1. 고무장갑 끼고",
+    "뚜껑 열기"
+   ],
+   "videos": [
+    "rubber gloves",
+    "cleaning gloves",
+    "gloves cleaning bathroom"
+   ],
+   "photo": "rubber gloves cleaning"
+  },
+  {
+   "say": "2번, 집게로 걷어내기!",
+   "show": [
+    "2. 일회용 집게로",
+    "머리카락 걷어내기"
+   ],
+   "videos": [
+    "cleaning drain",
+    "cleaning bathroom",
+    "plumber"
+   ],
+   "photo": "bathroom drain cleaning"
+  },
+  {
+   "say": "3번, 거름망 깔아 두기!",
+   "show": [
+    "3. 거름망 깔기",
+    "샤워 뒤 바로 버려요"
+   ],
+   "videos": [
+    "drain strainer",
+    "sink strainer",
+    "shower floor"
+   ],
+   "photo": "drain strainer"
+  },
+  {
+   "say": "냄새가 심하면, 환기부터 하세요!",
+   "show": [
+    "냄새가 심하면",
+    "환기부터!"
+   ],
+   "videos": [
+    "open window",
+    "opening window",
+    "bathroom window"
+   ],
+   "photo": "open window"
+  },
+  {
+   "say": "댓글에 배수구! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '배수구'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "clean bathroom",
+    "bathroom",
+    "shower"
+   ],
+   "photo": "clean bathroom shower",
+   "cta_arrow": true
+  }
+ ]
+}
