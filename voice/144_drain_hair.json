@@ -83,17 +83,17 @@
    "photo": "bathroom drain cleaning"
   },
   {
-   "say": "3번, 거름망 깔아 두기!",
+   "say": "3번, 머리카락 망 깔아 두기!",
    "show": [
-    "3. 거름망 깔기",
+    "3. 머리카락 망 깔기",
     "샤워 뒤 바로 버려요"
    ],
    "videos": [
-    "drain strainer",
-    "sink strainer",
-    "shower floor"
+    "sink drain",
+    "bathtub drain",
+    "shower drain"
    ],
-   "photo": "drain strainer"
+   "photo": "sink drain"
   },
   {
    "say": "냄새가 심하면, 환기부터 하세요!",

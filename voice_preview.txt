@@ -1,3 +1,1 @@
-145_washer_smell_list
-pick=0=4,1=7,2=7,3=9,4=7,5=7,6=6,7=6,8=6
-final
+144_drain_hair
