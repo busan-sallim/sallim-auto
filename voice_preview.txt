@@ -1,1 +1,3 @@
-147_percarbonate_dont_list
+146_window_dew_list
+pick=0=0,1=2,2=9,3=11,4=0,5=10,6=6f,7=9
+final
