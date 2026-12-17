@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "창문에 맺힌 물, 지금 당장 닦으세요!",
+   "show": [
+    "창문에 맺힌 물,",
+    "지금 당장 닦으세요"
+   ],
+   "videos": [
+    "condensation window",
+    "water drops window",
+    "wet window"
+   ],
+   "photo": "condensation window drops"
+  },
+  {
+   "say": "닦아도, 아침마다 또 생기죠?",
+   "show": [
+    "닦아도",
+    "아침마다 또 생기죠?"
+   ],
+   "videos": [
+    "foggy window",
+    "window winter morning",
+    "window drops"
+   ],
+   "photo": "foggy window winter"
+  },
+  {
+   "say": "그냥 두면, 곰팡이가 생길 수 있어요!",
+   "show": [
+    "그냥 두면",
+    "곰팡이 생길 수 있어요"
+   ],
+   "videos": [
+    "mold wall",
+    "mold",
+    "water drops glass"
+   ],
+   "photo": "mold window wall"
+  },
+  {
+   "say": "1번, 아침저녁 10분 환기!",
+   "show": [
+    "1. 하루 두 번 환기",
+    "10분쯤 맞바람으로"
+   ],
+   "videos": [
+    "opening window",
+    "open window curtain",
+    "curtain wind"
+   ],
+   "photo": "open window curtain"
+  },
+  {
+   "say": "2번, 창틀에 고인 물 닦기!",
+   "show": [
+    "2. 창틀 물 닦기",
+    "마른 걸레로 바로"
+   ],
+   "videos": [
+    "wiping window",
+    "cleaning window cloth",
+    "wiping cloth"
+   ],
+   "photo": "wiping window sill cloth"
+  },
+  {
+   "say": "3번, 옷장은 벽에서 띄우기!",
+   "show": [
+    "3. 가구 띄우기",
+    "바깥벽에서 5~10cm"
+   ],
+   "videos": [
+    "wardrobe",
+    "bedroom furniture",
+    "bedroom"
+   ],
+   "photo": "wardrobe bedroom"
+  },
+  {
+   "say": "4번, 빨래 말릴 땐 제습기!",
+   "show": [
+    "4. 빨래 말릴 땐 제습",
+    "환풍기도 좋아요"
+   ],
+   "videos": [
+    "drying laundry indoor",
+    "clothes drying rack",
+    "laundry hanging"
+   ],
+   "photo": "laundry drying rack indoor"
+  },
+  {
+   "say": "물통도, 자주 비워 주세요!",
+   "show": [
+    "제습기 물통",
+    "자주 비우기"
+   ],
+   "videos": [
+    "dehumidifier",
+    "pouring water sink",
+    "humidifier"
+   ],
+   "photo": "dehumidifier"
+  },
+  {
+   "say": "댓글에 결로! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '결로'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "sunny window",
+    "bright living room",
+    "window sunlight"
+   ],
+   "photo": "sunny window living room",
+   "cta_arrow": true
+  }
+ ]
+}

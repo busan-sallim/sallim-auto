@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "과탄산소다 푼 물, 지금 당장 버리세요!",
+   "show": [
+    "과탄산소다 푼 물,",
+    "지금 당장 버리세요"
+   ],
+   "videos": [
+    "pouring water",
+    "white powder water",
+    "dissolving powder"
+   ],
+   "photo": "white powder spoon"
+  },
+  {
+   "say": "남은 물, 병에 담아 두셨죠?",
+   "show": [
+    "남은 물",
+    "병에 담아 두셨죠?"
+   ],
+   "videos": [
+    "spray bottle",
+    "plastic bottle",
+    "cleaning spray"
+   ],
+   "photo": "spray bottle"
+  },
+  {
+   "say": "1번, 뚜껑 닫으면 터질 수 있어요!",
+   "show": [
+    "1. 뚜껑 닫아 두기",
+    "가스 차서 터질 수 있어요"
+   ],
+   "videos": [
+    "bubbles water",
+    "fizzing water",
+    "gas bubbles"
+   ],
+   "photo": "closed bottle bubbles"
+  },
+  {
+   "say": "2번, 울이랑 실크는 안 돼요!",
+   "show": [
+    "2. 울·실크 옷",
+    "섬유가 상할 수 있어요"
+   ],
+   "videos": [
+    "wool sweater",
+    "knitted sweater",
+    "silk fabric"
+   ],
+   "photo": "wool sweater"
+  },
+  {
+   "say": "3번, 알루미늄 냄비도 안 돼요!",
+   "show": [
+    "3. 알루미늄 냄비",
+    "검게 변할 수 있어요"
+   ],
+   "videos": [
+    "aluminum pot",
+    "cooking pot",
+    "metal pot"
+   ],
+   "photo": "aluminum pot"
+  },
+  {
+   "say": "4번, 락스랑은 절대 섞지 마세요!",
+   "show": [
+    "4. 락스랑 같이",
+    "절대 섞지 않기"
+   ],
+   "videos": [
+    "cleaning products",
+    "bleach",
+    "cleaning bottles"
+   ],
+   "photo": "cleaning products bottles"
+  },
+  {
+   "say": "쓸 만큼만, 그때그때 녹이세요!",
+   "show": [
+    "쓸 만큼만",
+    "그때그때 녹이기"
+   ],
+   "videos": [
+    "stirring water",
+    "powder spoon",
+    "hand washing clothes"
+   ],
+   "photo": "powder measuring spoon"
+  },
+  {
+   "say": "장갑 끼고, 창문도 열어 두세요!",
+   "show": [
+    "고무장갑 끼고",
+    "창문 열기"
+   ],
+   "videos": [
+    "rubber gloves",
+    "cleaning gloves",
+    "putting on gloves"
+   ],
+   "photo": "rubber gloves cleaning"
+  },
+  {
+   "say": "댓글에 과탄산! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '과탄산'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "white towels",
+    "clean laundry",
+    "folded laundry"
+   ],
+   "photo": "white clean laundry",
+   "cta_arrow": true
+  }
+ ]
+}
