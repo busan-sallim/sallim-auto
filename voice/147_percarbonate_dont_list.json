@@ -5,28 +5,28 @@
  "format": "hook_cta",
  "scenes": [
   {
-   "say": "과탄산소다 푼 물, 지금 당장 버리세요!",
+   "say": "분무기 속 과탄산 물, 지금 당장 버리세요!",
    "show": [
-    "과탄산소다 푼 물,",
+    "분무기 속 과탄산 물,",
     "지금 당장 버리세요"
    ],
    "videos": [
-    "pouring water",
-    "white powder water",
-    "dissolving powder"
+    "spray bottle",
+    "cleaning spray",
+    "spraying water"
    ],
-   "photo": "white powder spoon"
+   "photo": "spray bottle cleaning"
   },
   {
-   "say": "남은 물, 병에 담아 두셨죠?",
+   "say": "쓰고 남아서, 담아 두셨죠?",
    "show": [
-    "남은 물",
-    "병에 담아 두셨죠?"
+    "쓰고 남아서",
+    "담아 두셨죠?"
    ],
    "videos": [
-    "spray bottle",
+    "glass bottle",
     "plastic bottle",
-    "cleaning spray"
+    "water bottle"
    ],
    "photo": "spray bottle"
   },
