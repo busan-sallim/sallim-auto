@@ -86,27 +86,14 @@
    "say": "4번, 빨래 말릴 땐 제습기!",
    "show": [
     "4. 빨래 말릴 땐 제습",
-    "환풍기도 좋아요"
+    "물통은 자주 비우기"
    ],
    "videos": [
-    "drying laundry indoor",
-    "clothes drying rack",
+    "clothes hanging indoor",
+    "clothes rack room",
     "laundry hanging"
    ],
-   "photo": "laundry drying rack indoor"
-  },
-  {
-   "say": "물통도, 자주 비워 주세요!",
-   "show": [
-    "제습기 물통",
-    "자주 비우기"
-   ],
-   "videos": [
-    "dehumidifier",
-    "pouring water sink",
-    "humidifier"
-   ],
-   "photo": "dehumidifier"
+   "photo": "clothes drying rack"
   },
   {
    "say": "댓글에 결로! 링크 번호 알려 드려요.",
