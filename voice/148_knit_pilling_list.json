@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "그 니트 보풀, 손으로 뜯지 마세요!",
+   "show": [
+    "그 니트 보풀,",
+    "손으로 뜯지 마세요"
+   ],
+   "videos": [
+    "wool sweater",
+    "knit sweater",
+    "sweater close up"
+   ],
+   "photo": "knit sweater close up"
+  },
+  {
+   "say": "보이면 바로 뜯게 되죠?",
+   "show": [
+    "보이면",
+    "바로 뜯게 되죠?"
+   ],
+   "videos": [
+    "knitting yarn",
+    "sweater hands",
+    "wool fabric"
+   ],
+   "photo": "wool sweater texture"
+  },
+  {
+   "say": "1번, 옆 실까지 끌려 나와요!",
+   "show": [
+    "1. 손으로 뜯지 않기",
+    "보풀이 더 생길 수 있어요"
+   ],
+   "videos": [
+    "yarn pulling",
+    "wool yarn",
+    "knitting"
+   ],
+   "photo": "wool yarn close up"
+  },
+  {
+   "say": "2번, 펴 놓고 살살 밀기!",
+   "show": [
+    "2. 펴 놓고 살살",
+    "누르지 말고 가볍게"
+   ],
+   "videos": [
+    "folding sweater",
+    "sweater on table",
+    "folding clothes"
+   ],
+   "photo": "sweater flat on table"
+  },
+  {
+   "say": "한 곳만 오래 밀면 구멍 날 수 있어요!",
+   "show": [
+    "한 곳만 오래 밀면",
+    "구멍 날 수 있어요"
+   ],
+   "videos": [
+    "knitted fabric",
+    "wool texture",
+    "sweater detail"
+   ],
+   "photo": "knitted fabric detail"
+  },
+  {
+   "say": "3번, 뒤집어서 세탁망에!",
+   "show": [
+    "3. 뒤집어 세탁망에",
+    "찬물 울 코스로"
+   ],
+   "videos": [
+    "washing machine",
+    "laundry",
+    "putting clothes in washing machine"
+   ],
+   "photo": "laundry bag"
+  },
+  {
+   "say": "4번, 걸지 말고 눕혀 말리기!",
+   "show": [
+    "4. 눕혀서 말리기",
+    "어깨 늘어남 막기"
+   ],
+   "videos": [
+    "drying rack",
+    "clothes drying",
+    "laundry drying"
+   ],
+   "photo": "clothes drying rack"
+  },
+  {
+   "say": "날 닦을 땐 전원 끄기!",
+   "show": [
+    "제거기 날 닦을 땐",
+    "전원 끄고 하기"
+   ],
+   "videos": [
+    "cleaning brush",
+    "small brush",
+    "brush cleaning"
+   ],
+   "photo": "small cleaning brush"
+  },
+  {
+   "say": "댓글에 니트! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '니트'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "folded sweaters",
+    "sweaters shelf",
+    "knitwear"
+   ],
+   "photo": "folded sweaters",
+   "cta_arrow": true
+  }
+ ]
+}

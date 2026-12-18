@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "수건 뻣뻣하면, 유연제부터 빼세요!",
+   "show": [
+    "수건 뻣뻣하면",
+    "유연제부터 빼세요"
+   ],
+   "videos": [
+    "towels",
+    "bath towels",
+    "stack of towels"
+   ],
+   "photo": "stack of towels"
+  },
+  {
+   "say": "넣을수록 부드러울 것 같죠?",
+   "show": [
+    "넣을수록",
+    "부드러울 것 같죠?"
+   ],
+   "videos": [
+    "pouring liquid",
+    "laundry detergent",
+    "fabric softener"
+   ],
+   "photo": "fabric softener bottle"
+  },
+  {
+   "say": "1번, 유연제가 올을 덮어요!",
+   "show": [
+    "1. 유연제 빼기",
+    "물을 덜 먹을 수 있어요"
+   ],
+   "videos": [
+    "towel texture",
+    "towel close up",
+    "cotton towel"
+   ],
+   "photo": "towel texture close up"
+  },
+  {
+   "say": "2번, 세제는 적힌 양만!",
+   "show": [
+    "2. 세제는 정량만",
+    "남으면 뻣뻣해져요"
+   ],
+   "videos": [
+    "laundry detergent",
+    "measuring cup detergent",
+    "washing powder"
+   ],
+   "photo": "laundry detergent cup"
+  },
+  {
+   "say": "헹굼은 한 번 더!",
+   "show": [
+    "헹굼은",
+    "한 번 더 하기"
+   ],
+   "videos": [
+    "washing machine",
+    "washing machine drum",
+    "laundry spinning"
+   ],
+   "photo": "washing machine towels"
+  },
+  {
+   "say": "3번, 널기 전에 10번 털기!",
+   "show": [
+    "3. 널기 전 털기",
+    "눌린 올이 일어나요"
+   ],
+   "videos": [
+    "shaking towel",
+    "hanging laundry",
+    "laundry outside"
+   ],
+   "photo": "hanging towels"
+  },
+  {
+   "say": "4번, 바짝 말린 뒤 접기!",
+   "show": [
+    "4. 다 마른 뒤 접기",
+    "덜 마르면 냄새나요"
+   ],
+   "videos": [
+    "folding towels",
+    "folding laundry",
+    "towels"
+   ],
+   "photo": "folding towels"
+  },
+  {
+   "say": "접어서 세워 두면 끝!",
+   "show": [
+    "접어서",
+    "세워 두면 정리 끝"
+   ],
+   "videos": [
+    "towels shelf",
+    "bathroom towels",
+    "towel storage"
+   ],
+   "photo": "folded towels shelf"
+  },
+  {
+   "say": "댓글에 수건! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '수건'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "white towels",
+    "clean towels",
+    "fresh towels"
+   ],
+   "photo": "white clean towels",
+   "cta_arrow": true
+  }
+ ]
+}
