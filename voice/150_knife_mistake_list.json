@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "떨어지는 칼, 절대 잡지 마세요!",
+   "show": [
+    "떨어지는 칼",
+    "절대 잡지 마세요"
+   ],
+   "videos": [
+    "kitchen knife",
+    "knife",
+    "chef knife"
+   ],
+   "photo": "kitchen knife"
+  },
+  {
+   "say": "반사적으로 손 나가죠?",
+   "show": [
+    "반사적으로",
+    "손 나가죠?"
+   ],
+   "videos": [
+    "cooking kitchen",
+    "chopping",
+    "kitchen counter"
+   ],
+   "photo": "knife on cutting board"
+  },
+  {
+   "say": "1번, 한 발 물러서기!",
+   "show": [
+    "1. 한 발 물러서기",
+    "발도 같이 빼요"
+   ],
+   "videos": [
+    "kitchen floor",
+    "kitchen",
+    "cooking"
+   ],
+   "photo": "kitchen floor"
+  },
+  {
+   "say": "2번, 무딘 칼이 더 위험해요!",
+   "show": [
+    "2. 무딘 칼 그냥 쓰기",
+    "힘 주다 미끄러져요"
+   ],
+   "videos": [
+    "cutting vegetables",
+    "chopping vegetables",
+    "slicing tomato"
+   ],
+   "photo": "cutting vegetables knife"
+  },
+  {
+   "say": "칼은 미리 갈아 두세요!",
+   "show": [
+    "칼은 미리 갈고",
+    "손은 칼날 길 밖에"
+   ],
+   "videos": [
+    "knife sharpening",
+    "sharpening knife",
+    "knife sharpener"
+   ],
+   "photo": "knife sharpener"
+  },
+  {
+   "say": "3번, 거품물에 칼 담그기!",
+   "show": [
+    "3. 설거지통에 담그기",
+    "안 보여서 베여요"
+   ],
+   "videos": [
+    "washing dishes",
+    "dishes sink",
+    "sink foam"
+   ],
+   "photo": "dishes in sink foam"
+  },
+  {
+   "say": "칼은 쓰고 바로 따로 씻기!",
+   "show": [
+    "쓰고 바로",
+    "따로 씻어요"
+   ],
+   "videos": [
+    "washing knife",
+    "rinsing knife",
+    "washing dishes"
+   ],
+   "photo": "washing knife"
+  },
+  {
+   "say": "4번, 칼끝으로 따지 마세요!",
+   "show": [
+    "4. 칼끝으로 따기",
+    "따개나 가위 쓰기"
+   ],
+   "videos": [
+    "opening can",
+    "can opener",
+    "scissors"
+   ],
+   "photo": "can opener"
+  },
+  {
+   "say": "댓글에 칼갈이! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '칼갈이'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "knives",
+    "kitchen knives",
+    "cutting board"
+   ],
+   "photo": "kitchen knives",
+   "cta_arrow": true
+  }
+ ]
+}

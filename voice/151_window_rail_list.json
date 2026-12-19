@@ -1,0 +1,126 @@
+{
+ "voice": "M5",
+ "pitch": 1.0,
+ "speed": 1.22,
+ "format": "hook_cta",
+ "scenes": [
+  {
+   "say": "창틀 청소, 물부터 붓지 마세요!",
+   "show": [
+    "창틀 청소",
+    "물부터 붓지 마세요"
+   ],
+   "videos": [
+    "window cleaning",
+    "cleaning window",
+    "window frame"
+   ],
+   "photo": "window frame"
+  },
+  {
+   "say": "먼지가 진흙처럼 뭉쳐요!",
+   "show": [
+    "물 부으면",
+    "먼지가 진흙처럼"
+   ],
+   "videos": [
+    "dirty window",
+    "dust",
+    "mud"
+   ],
+   "photo": "dirty window sill"
+  },
+  {
+   "say": "1번, 마른 먼지 먼저!",
+   "show": [
+    "1. 마른 먼지 먼저",
+    "청소기나 마른 솔로"
+   ],
+   "videos": [
+    "vacuum cleaner",
+    "vacuuming",
+    "handheld vacuum"
+   ],
+   "photo": "handheld vacuum"
+  },
+  {
+   "say": "2번, 틈은 가는 솔로!",
+   "show": [
+    "2. 틈은 가는 솔로",
+    "모서리까지 긁어내요"
+   ],
+   "videos": [
+    "cleaning brush",
+    "scrubbing brush",
+    "brush cleaning"
+   ],
+   "photo": "small cleaning brush"
+  },
+  {
+   "say": "뾰족한 건 고무를 찢어요!",
+   "show": [
+    "뾰족한 도구는",
+    "고무를 찢을 수 있어요"
+   ],
+   "videos": [
+    "window seal",
+    "window frame",
+    "sliding window"
+   ],
+   "photo": "window rubber seal"
+  },
+  {
+   "say": "3번, 젖은 천 다음 마른 천!",
+   "show": [
+    "3. 젖은 천, 마른 천",
+    "물기까지 닦아요"
+   ],
+   "videos": [
+    "wiping",
+    "cleaning cloth",
+    "wiping surface"
+   ],
+   "photo": "cleaning cloth"
+  },
+  {
+   "say": "4번, 물구멍도 뚫어 주세요!",
+   "show": [
+    "4. 물구멍 확인",
+    "막히면 넘칠 수 있어요"
+   ],
+   "videos": [
+    "rain window",
+    "raindrops window",
+    "rain"
+   ],
+   "photo": "rain on window"
+  },
+  {
+   "say": "창밖으로 몸은 내밀지 마세요!",
+   "show": [
+    "창밖으로",
+    "몸 내밀지 않기"
+   ],
+   "videos": [
+    "window",
+    "open window",
+    "window view"
+   ],
+   "photo": "closed window"
+  },
+  {
+   "say": "댓글에 창틀! 링크 번호 알려 드려요.",
+   "show": [
+    "댓글에 '창틀'",
+    "링크 번호 알려 드려요"
+   ],
+   "videos": [
+    "clean window",
+    "window light",
+    "bright window"
+   ],
+   "photo": "clean window",
+   "cta_arrow": true
+  }
+ ]
+}
