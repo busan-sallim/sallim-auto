@@ -833,5 +833,13 @@
     "slot": "night",
     "kind": "own",
     "at": 1797582324
+  },
+  "062_ceiling_fan_winter": {
+    "id": "18136236760834315",
+    "date": "2026-12-19",
+    "slot": "morning",
+    "kind": "card",
+    "at": 1797643563,
+    "reply": "18121650989088977"
   }
 }
