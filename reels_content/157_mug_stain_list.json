@@ -1,0 +1,52 @@
+{
+  "tag": "주방",
+  "hook": "머그컵 얼룩, 박박 닦죠?",
+  "title": "컵 얼룩 지우는 4가지",
+  "subtitle": "문지를수록 더 껴요",
+  "slides": [
+    {
+      "head": "베이킹소다 반죽",
+      "body": "베이킹소다에 물을 조금 섞어 걸쭉하게 만들어 얼룩에 발라 둬요."
+    },
+    {
+      "head": "부드러운 스펀지로",
+      "body": "원을 그리며 살살 닦아요. 철수세미는 흠집을 내 얼룩이 더 껴요."
+    },
+    {
+      "head": "입구와 바닥 모서리",
+      "body": "컵 입구와 바닥 안쪽 모서리에 얼룩이 잘 남아요. 작은 솔로 닦아요."
+    },
+    {
+      "head": "마시고 바로 헹구기",
+      "body": "마신 뒤 바로 물로 헹궈 두기만 해도 얼룩이 덜 생겨요."
+    }
+  ],
+  "caption": "머그컵 커피 얼룩, 세게 문지르면 흠집이 나 더 잘 낄 수 있어요.\n베이킹소다 반죽, 부드러운 스펀지, 입구 모서리, 바로 헹구기.\n\n💬 댓글에 '컵' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "머그컵얼룩",
+    "설거지꿀팁",
+    "주방살림",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "coffee mug",
+    "baking soda paste",
+    "sponge washing mug",
+    "mug rim",
+    "rinsing cup"
+  ],
+  "source": "054_mug_stain",
+  "link": "https://link.coupang.com/a/jipeYk0wM0",
+  "product": "주방 수세미 (쿠팡 검색 결과)",
+  "comment_keyword": "컵",
+  "review": {
+    "date": "2026-12-19",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "8283cbf0cb7de8d7"
+  }
+}

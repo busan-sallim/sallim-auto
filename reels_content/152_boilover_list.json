@@ -1,0 +1,52 @@
+{
+  "tag": "주방",
+  "hook": "라면 넘칠 때 뚜껑 닫죠?",
+  "title": "냄비 넘침 막는 4가지",
+  "subtitle": "닫을수록 더 넘쳐요",
+  "slides": [
+    {
+      "head": "냄비는 넉넉하게",
+      "body": "물은 냄비의 3분의 2를 넘기지 않아요. 꽉 채우면 거품이 바로 넘쳐요."
+    },
+    {
+      "head": "뚜껑은 살짝 열기",
+      "body": "꽉 닫으면 김이 못 빠져 거품이 올라와요. 틈을 조금 두세요."
+    },
+    {
+      "head": "끓으면 중불로",
+      "body": "한 번 끓어오르면 불을 줄여요. 넘침 방지 덮개를 올려 두는 방법도 있어요."
+    },
+    {
+      "head": "넘쳤다면 가스부터",
+      "body": "불이 꺼졌으면 바로 가스 밸브를 잠그고 창문을 열어요. 다 식은 뒤 닦아요."
+    }
+  ],
+  "caption": "라면·국 끓일 때 넘치는 거, 뚜껑 꽉 닫으면 더 심해질 수 있어요.\n냄비는 넉넉하게, 뚜껑은 살짝, 끓으면 중불.\n넘쳐서 불이 꺼지면 가스 밸브부터 잠그고 창문을 열어요.\n\n💬 댓글에 '냄비' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "냄비넘침",
+    "주방꿀팁",
+    "라면끓이기",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "pot boiling over",
+    "large pot water",
+    "pot lid steam",
+    "stove low flame",
+    "gas stove knob"
+  ],
+  "source": "066_pot_boilover",
+  "link": "https://link.coupang.com/a/iejHDaJiGy",
+  "product": "실리콘 냄비 넘침 방지 덮개 (아노리빙)",
+  "comment_keyword": "냄비",
+  "review": {
+    "date": "2026-12-19",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "fcaa0040989adfc6"
+  }
+}
