@@ -33,7 +33,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 IG_METRICS = ["views", "reach", "likes", "comments", "saved", "shares", "total_interactions", "follows"]
 # 릴스: 위 숫자 + 평균 시청 시간(밀리초). 지원 안 되는 숫자는 media_insights 가 하나씩 빼고 다시 부름
 REEL_METRICS = ["views", "reach", "likes", "comments", "saved", "shares", "total_interactions",
-                "ig_reels_avg_watch_time"]
+                "ig_reels_avg_watch_time", "reels_skip_rate", "reposts"]
 TH_METRICS = ["views", "likes", "replies", "reposts", "quotes", "shares"]
 RECENT_DAYS = 30  # 이보다 오래된 글은 숫자가 거의 안 바뀌어서 다시 안 부른다
 
@@ -129,6 +129,31 @@ def check():
 
 
 # ---------- 수집 ----------
+def account_week(tok: str) -> dict:
+    """계정 전체 7일 숫자 (공식 '계정 인사이트'). 안 되는 숫자는 이유를 적고 넘어간다
+    follow_type = 팔로워/팔로워 아닌 사람에게 닿은 수 → 추천 노출이 되고 있는지 보는 숫자"""
+    now = dt.datetime.now(KST)
+    base = {"period": "day", "metric_type": "total_value", "access_token": tok,
+            "since": int((now - dt.timedelta(days=7)).timestamp()), "until": int(now.timestamp())}
+    out = {}
+    for name, extra in (("reach", {"breakdown": "follow_type"}), ("reach", {"breakdown": "media_product_type"}),
+                        ("views", {"breakdown": "follower_type"}), ("follows_and_unfollows", {"breakdown": "follow_type"}),
+                        ("profile_views", {}), ("website_clicks", {}), ("profile_links_taps", {}),
+                        ("accounts_engaged", {}), ("total_interactions", {})):
+        key = name + ("/" + extra["breakdown"] if extra else "")
+        try:
+            v = get(f"{IG_API}/me/insights", metric=name, **base, **extra).get("data", [])
+            tv = v[0].get("total_value", {}) if v else {}
+            row = {"합계": tv.get("value")} if "value" in tv else {}
+            for b in tv.get("breakdowns", []):
+                for r in b.get("results", []):
+                    row["/".join(r.get("dimension_values", []))] = r.get("value")
+            out[key] = row or "자료 없음"
+        except Exception as e:
+            out[key] = f"안 됨: {str(e)[:90]}"
+    return out
+
+
 def collect():
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
     STATS.mkdir(exist_ok=True)
@@ -237,6 +262,11 @@ def collect():
                 clicks += item.get("link_total_values", [])
         except Exception as e:
             problems.append(f"스레드 팔로워·클릭: {e}")
+
+    account = account_week(ig) if ig else {}
+    if account:
+        (STATS / "account.json").write_text(json.dumps({"date": today.isoformat(), "days": 7, **account},
+                                                       ensure_ascii=False, indent=1), encoding="utf-8")
 
     posts_file.write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding="utf-8")
     fcsv = STATS / "followers.csv"
