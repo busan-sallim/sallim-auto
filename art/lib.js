@@ -57,3 +57,22 @@ function arrow(x,y,r,s=1,c=MUS){ return G(`<path d="M-90 -26 H20 V-70 L100 0 L20
 function txt(s,x,y,size,fill=INK,anchor='middle',weight=900){ return `<text x="${x}" y="${y}" font-family="Pretendard" font-weight="${weight}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${s}</text>`; }
 function burst(x,y,p){ if(p<=0||p>=1)return ''; let o=''; for(let i=0;i<10;i++){const a=i*Math.PI/5; const r1=90+240*p,r2=r1+70*(1-p); o+=`<path d="M${x+Math.cos(a)*r1} ${y+Math.sin(a)*r1*.6} L${x+Math.cos(a)*r2} ${y+Math.sin(a)*r2*.6}" ${S}/>`;} return o; }
 function shake(inner,t,a){ return G(inner,a*Math.sin(t*47),a*.6*Math.sin(t*61)); }
+// ── 욕실 (2026-12-21, 155 줄눈) : 가운데 타일 x 328~752, y 438~862 / 줄눈 폭 56 / 위 줄눈 y 410, 아래 줄눈 y 890
+function bath({dirt=0,mood,t=0,wet=0,tile='#BFE3DE',grout='#F2EBDD'}={}){
+  let o=`<rect width="1080" height="1920" fill="${grout}"/>`, d='';
+  for(let r=-1;r<4;r++)for(let c=-1;c<3;c++){const x=328+(c-0)*480,y=438+r*480;
+    o+=`<rect x="${x}" y="${y}" width="424" height="424" rx="22" fill="${tile}" ${S}/><path d="M${x+40} ${y+130} V${y+64} Q${x+40} ${y+40} ${x+64} ${y+40} H${x+130}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="16" stroke-linecap="round"/>`;}
+  if(dirt>0){for(let i=0;i<22;i++){const x=-10+i*52; for(const y of [410,890])d+=`<ellipse cx="${x}" cy="${y+(i*7)%13-6}" rx="${30+(i*11)%14}" ry="${15+(i*5)%8}"/>`;}
+    for(const x of [300,780])for(let i=0;i<9;i++)d+=`<ellipse cx="${x+(i*7)%13-6}" cy="${440+i*52}" rx="${15+(i*5)%8}" ry="30"/>`;
+    o+=`<g fill="#7A5B3A" opacity="${dirt}">${d}</g>`;}
+  if(wet>0)for(let i=0;i<12;i++){const x=60+(i*173)%960,y=430+((i*211)%560)+30*((t*.8+i*.2)%1);o+=`<path d="M${x} ${y-24} Q${x+20} ${y+4} ${x} ${y+16} Q${x-20} ${y+4} ${x} ${y-24} Z" fill="#6FB6DC" opacity="${wet*.9}" stroke="${INK}" stroke-width="5"/>`;}
+  return o+(mood?G(face(540,640,mood,t),0,0,0,1.15,540,650):'');
+}
+function wireBrush(x,y,r=0){ let b=''; for(let i=0;i<19;i++)b+=`<path d="M${-200+i*22} -80 L${-206+i*22.6} 0" stroke="${i%2?'#7C868D':'#4A4F55'}" stroke-width="10" stroke-linecap="round"/>`;
+  return G(b+`<path d="M-226 -80 V-140 Q-226 -170 -196 -170 H196 Q226 -170 226 -140 V-80 Z" fill="#A5673F" ${S}/><path d="M-170 -128 H60" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linecap="round"/>`,x,y,r); }
+function toothbrush(x,y,r=0){ let b=''; for(let i=0;i<7;i++)b+=`<rect x="${-66+i*20}" y="-56" width="17" height="56" rx="7" fill="${i%2?WHITE:'#9ED3EC'}" stroke="${INK}" stroke-width="5"/>`;
+  return G(b+`<path d="M-80 -92 H70 Q120 -92 170 -104 L520 -150 Q560 -154 562 -124 Q562 -98 526 -94 L180 -54 H-80 Q-100 -56 -100 -74 Q-100 -92 -80 -92 Z" fill="${MUS}" ${S}/>`,x,y,r); }
+function sparkle(x,y,s,c=WHITE){ return G(`<path d="M0 -60 Q8 -8 60 0 Q8 8 0 60 Q-8 8 -60 0 Q-8 -8 0 -60 Z" fill="${c}" stroke="${INK}" stroke-width="7"/>`,x,y,0,Math.max(.001,s)); }
+function bubbles(x0,x1,y,a,t){ if(a<=0)return ''; let c=''; const n=Math.round((x1-x0)/44); for(let i=0;i<=n;i++)c+=`<circle cx="${x0+i*(x1-x0)/n}" cy="${y+10*Math.sin(i*2.1+t*3)}" r="${(34+(i*13)%16)*a}"/>`;
+  return `<g fill="${INK}" stroke="${INK}" stroke-width="20">${c}</g><g fill="${WHITE}">${c}</g>`; }
+function bottle(label,color,x,y,r=0,s=1){ return G(`<rect x="-40" y="-250" width="80" height="60" rx="12" fill="${INK}"/><path d="M-50 -190 H50 Q110 -160 110 -90 V170 Q110 200 80 200 H-80 Q-110 200 -110 170 V-90 Q-110 -160 -50 -190 Z" fill="${color}" ${S}/><rect x="-92" y="-60" width="184" height="150" rx="14" fill="${WHITE}" stroke="${INK}" stroke-width="7"/>`+label.map((l,i)=>txt(l,0,(label.length>1?2:34)+i*64,label.length>1?54:66)).join(''),x,y,r,s); }
