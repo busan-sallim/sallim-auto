@@ -140,6 +140,10 @@ def link_problems(post: dict) -> list[str]:
         if re.match(r"^https://(link\.coupang\.com/|(www\.)?coupang\.com/vp/products/)", link):
             return []
         return ["내 상품 링크가 쿠팡 상품 주소가 아님"]
+    # 2026-12-21: 우리 비교 안내 페이지(docs/guide/ — 쿠팡 링크와 수수료 문구가 들어 있음)도 허용
+    g = re.match(r"^https://busan-sallim\.github\.io/sallim-auto/guide/([a-z0-9-]+\.html)$", link)
+    if g:
+        return [] if (ROOT / "docs" / "guide" / g.group(1)).exists() else ["비교 안내 페이지 파일이 없음"]
     if not re.match(r"^https://(link\.)?coupang\.com/", link):
         return ["링크가 쿠팡 파트너스 주소가 아님"]
     return []

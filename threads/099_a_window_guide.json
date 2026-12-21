@@ -1,0 +1,24 @@
+{
+  "text": "겨울 창문 물방울, 제습기부터 사지 마세요.\n\n돈 안 드는 것부터 순서가 있어요.\n1. 맞바람 10분\n2. 고인 물 바로 닦기\n3. 그래도 춥고 맺히면 뽁뽁이\n4. 집 전체가 눅눅하면 그때 제습기\n\n우리 집은 어디까지 해야 하는지 표로 정리해 뒀어요.\n\n지금 창문에 물방울 맺혀 있어요?",
+  "image": "out/004_window_condensation/3.jpg",
+  "topic": "겨울살림",
+  "source": "004_window_condensation",
+  "link": "https://busan-sallim.github.io/sallim-auto/guide/winter-window.html",
+  "product": "겨울 창문 물방울 해결 순서표",
+  "review": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "이미 검수·발행된 카드 범위만 줄여 씀, 락스 혼합·화상·전기 안전 문구 확인, 과장·써 본 척 없음, 질문은 개인정보 안 물음, 겨울 계절 맞음",
+    "hash": "d611702aebbc402a"
+  },
+  "final_check": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "note": "카드 사진 20장 모아 직접 열어 글과 일치 확인, 상표·얼굴 없음, 500자 이내",
+    "hash": "d611702aebbc402a"
+  }
+}

@@ -1,0 +1,59 @@
+// 그림 릴스 공용 그림 도구 (모두 직접 그린 그림 — 남의 영상·사진 없음)
+// 화면 1080x1920. 움직임은 위쪽 y 320~980 에서 보이게 하고, 자막은 y 1000~1380 에 얹힌다.
+const INK='#222222', CREAM='#F6F1E7', MUS='#E8A33D', RED='#D9482B', BLUE='#7DB7D6', WHITE='#FFFFFF', STEEL='#B9C2C8';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,s,d)=>clamp((t-s)/d);                       // s초부터 d초 동안 0→1
+const out=x=>1-Math.pow(1-x,3);                        // 빠르게 시작해 부드럽게 멈춤
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // 살짝 튕김
+const lerp=(a,b,p)=>a+(b-a)*p;
+const S=`stroke="${INK}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"`;
+const G=(inner,x=0,y=0,r=0,s=1,cx=0,cy=0)=>`<g transform="translate(${x} ${y}) rotate(${r} ${cx} ${cy}) translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${inner}</g>`;
+
+function kitchen(wall='#F3DDB0', top='#8C5A3C'){
+  let tiles='';
+  for(let y=0;y<1030;y+=160)for(let x=(y/160%2?-90:0);x<1080;x+=180)tiles+=`<rect x="${x}" y="${y}" width="180" height="160" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6"/>`;
+  return `<rect width="1080" height="1920" fill="${wall}"/>${tiles}<rect y="1030" width="1080" height="890" fill="${top}"/><rect y="1030" width="1080" height="60" fill="#B07A55" ${S}/><path d="M540 1130 V1920" ${S} stroke-opacity=".5"/><rect x="60" y="1150" width="430" height="800" rx="20" fill="none" ${S} stroke-opacity=".35"/><rect x="590" y="1150" width="430" height="800" rx="20" fill="none" ${S} stroke-opacity=".35"/>`;
+}
+function stove(){ return `<rect x="180" y="972" width="720" height="66" rx="18" fill="#4A4F55" ${S}/><rect x="300" y="944" width="480" height="30" rx="10" fill="#2f3338" ${S}/>`; }
+function flame(size,t,color='#3E8FD0'){            // size 0~1
+  if(size<=0.02)return ''; let o='';
+  for(let i=0;i<7;i++){const x=330+i*70,h=(96+22*Math.sin(t*19+i*1.7))*size; o+=`<path d="M${x-28} 952 Q${x-26} ${952-h*.5} ${x} ${952-h} Q${x+26} ${952-h*.5} ${x+28} 952 Z" fill="${i%2?color:MUS}" stroke="${INK}" stroke-width="6"/>`;}
+  return o;
+}
+function face(cx,cy,mood,t){                       // mood: ok | worry | shock
+  const blink=(t%2.3)>2.15?0.15:1, e=mood==='shock'?30:20;
+  const eye=x=>`<ellipse cx="${x}" cy="${cy}" rx="${e*.8}" ry="${e*blink}" fill="${INK}"/><circle cx="${x+6}" cy="${cy-8}" r="${blink<1?0:6}" fill="#fff"/>`;
+  const m=mood==='ok'?`<path d="M${cx-34} ${cy+42} Q${cx} ${cy+82} ${cx+34} ${cy+42}" fill="none" ${S}/>`
+    :mood==='worry'?`<path d="M${cx-34} ${cy+66} Q${cx} ${cy+36} ${cx+34} ${cy+66}" fill="none" ${S}/>`
+    :`<ellipse cx="${cx}" cy="${cy+64}" rx="26" ry="34" fill="${INK}"/>`;
+  const brow=mood==='ok'?'':`<path d="M${cx-98} ${cy-34} L${cx-52} ${cy-52} M${cx+98} ${cy-34} L${cx+52} ${cy-52}" ${S}/>`;
+  return eye(cx-72)+eye(cx+72)+m+brow+`<circle cx="${cx-122}" cy="${cy+36}" r="20" fill="#F2A08B" opacity=".8"/><circle cx="${cx+122}" cy="${cy+36}" r="20" fill="#F2A08B" opacity=".8"/>`;
+}
+// 냄비: x 280~800, y 610~866. mood 를 주면 얼굴, level(0~1)을 주면 속이 보이는 냄비
+function pot({mood,level,t=0,color=RED}={}){
+  let o=`<rect x="196" y="672" width="100" height="44" rx="20" fill="${INK}"/><rect x="784" y="672" width="100" height="44" rx="20" fill="${INK}"/>`;
+  const body='M280 610 H800 V800 Q800 866 734 866 H346 Q280 866 280 800 Z';
+  if(level!==undefined){
+    const y=866-256*level, w=i=>10*Math.sin(t*6+i);
+    o+=`<path d="${body}" fill="#FFF9EC"/><clipPath id="pc"><path d="${body}"/></clipPath><g clip-path="url(#pc)"><path d="M270 ${y+w(0)} Q400 ${y+w(1)-14} 540 ${y+w(2)} T810 ${y+w(3)} V880 H270 Z" fill="#F0A24A"/>`;
+    for(let i=0;i<14;i++){const k=(t*.9+i*.37)%1; o+=`<circle cx="${310+((i*97)%460)}" cy="${860-k*(256*level-10)}" r="${8+i%3*5}" fill="#FFE2B0" stroke="${INK}" stroke-width="4"/>`;}
+    o+=`</g><path d="${body}" fill="none" ${S}/>`;
+  } else o+=`<path d="${body}" fill="${color}" ${S}/><path d="M318 650 V780" stroke="#fff" stroke-opacity=".45" stroke-width="18" stroke-linecap="round"/>`;
+  if(mood)o+=face(540,718,mood,t);
+  return o+`<rect x="262" y="594" width="556" height="34" rx="16" fill="${STEEL}" ${S}/>`;
+}
+function lid(x=0,y=0,r=0){ return G(`<path d="M276 594 Q540 440 804 594 Z" fill="#DDE6EA" ${S}/><path d="M360 560 Q440 512 520 502" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="540" cy="494" r="30" fill="${INK}"/>`,x,y,r,1,804,594); }
+function foam(a,t){                                  // a 0~1: 넘치는 정도
+  if(a<=0)return ''; let c='';
+  const n=17; for(let i=0;i<n;i++){const u=i/(n-1),x=285+u*510,r=(34+(i*13)%30)*a+4*Math.sin(t*9+i); c+=`<circle cx="${x}" cy="${600-26*a+6*Math.sin(t*7+i*2)}" r="${Math.max(2,r)}"/>`;}
+  for(const [x,l] of [[290,230],[352,120],[470,170],[610,110],[720,190],[792,250]]){const L=l*clamp(a*1.3-.3); if(L>4)c+=`<rect x="${x-26}" y="600" width="52" height="${L}" rx="26"/>`;}
+  return `<g fill="${INK}" stroke="${INK}" stroke-width="22">${c}</g><g fill="#FFF3D6">${c}</g>`;
+}
+function steam(n,t,x=540,y=560,spread=160,h=300){ let o='';
+  for(let i=0;i<n;i++){const k=(t*.8+i/n)%1,xx=x+spread*(i/(n-1||1)-.5)+18*Math.sin(t*4+i*2),yy=y-k*h;
+    o+=`<path d="M${xx} ${yy} q-34 -40 0 -80 t0 -80" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity="${Math.sin(k*Math.PI)*.95}"/>`;}
+  return o; }
+function arrow(x,y,r,s=1,c=MUS){ return G(`<path d="M-90 -26 H20 V-70 L100 0 L20 70 V26 H-90 Z" fill="${c}" ${S}/>`,x,y,r,s); }
+function txt(s,x,y,size,fill=INK,anchor='middle',weight=900){ return `<text x="${x}" y="${y}" font-family="Pretendard" font-weight="${weight}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${s}</text>`; }
+function burst(x,y,p){ if(p<=0||p>=1)return ''; let o=''; for(let i=0;i<10;i++){const a=i*Math.PI/5; const r1=90+240*p,r2=r1+70*(1-p); o+=`<path d="M${x+Math.cos(a)*r1} ${y+Math.sin(a)*r1*.6} L${x+Math.cos(a)*r2} ${y+Math.sin(a)*r2*.6}" ${S}/>`;} return o; }
+function shake(inner,t,a){ return G(inner,a*Math.sin(t*47),a*.6*Math.sin(t*61)); }

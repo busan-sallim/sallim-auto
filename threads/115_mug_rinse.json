@@ -1,0 +1,24 @@
+{
+  "text": "머그컵 갈색 얼룩, 철수세미로 문지르면 더 잘 껴요.\n\n베이킹소다에 물을 조금 섞어 바르고 몇 분 뒀다가 부드러운 스펀지로 닦아요. 마시고 바로 헹구기만 해도 덜 생겨요.\n\n커피파예요, 차파예요?",
+  "image": "out/054_mug_stain/3.jpg",
+  "topic": "주방청소",
+  "source": "054_mug_stain",
+  "link": "https://link.coupang.com/a/jipeYk0wM0",
+  "product": "주방 수세미 (쿠팡 검색 결과)",
+  "review": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "이미 검수·발행된 카드 범위만 줄여 씀, 락스 혼합·화상·전기 안전 문구 확인, 과장·써 본 척 없음, 질문은 개인정보 안 물음, 겨울 계절 맞음",
+    "hash": "a26004dbd6269f4f"
+  },
+  "final_check": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "note": "카드 사진 20장 모아 직접 열어 글과 일치 확인, 상표·얼굴 없음, 500자 이내",
+    "hash": "a26004dbd6269f4f"
+  }
+}

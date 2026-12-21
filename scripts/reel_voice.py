@@ -35,6 +35,16 @@ def api(**params) -> list:
     return r.json().get("hits", [])
 
 
+def thumb_image(url: str, w: int, h: int) -> Image.Image:
+    """후보 확인표용 작은 사진. 두 번 받아 보고 안 되면 회색 칸 (12/19: 사진 1장이 깨져 작업 전체가 실패했음)"""
+    for _ in range(2):
+        try:
+            return reel.cover(Image.open(io.BytesIO(requests.get(url, headers=media.UA, timeout=60).content)), w, h)
+        except Exception as e:
+            print(f"::warning::후보 사진을 못 받음: {e}")
+    return Image.new("RGB", (w, h), (150, 150, 150))
+
+
 def candidates(stem: str):
     spec = spec_of(stem)
     scenes = spec["scenes"]
@@ -65,8 +75,8 @@ def candidates(stem: str):
             thumb = (v.get("small") or v.get("tiny")).get("thumbnail")
             x = lw + k * tw
             if thumb:
-                im = Image.open(io.BytesIO(requests.get(thumb, headers=media.UA, timeout=60).content))
-                canvas.paste(reel.cover(im, tw - 6, th - 6), (x + 3, y + 3))
+                im = thumb_image(thumb, tw - 6, th - 6)
+                canvas.paste(im, (x + 3, y + 3))
             d.rectangle((x + 3, y + 3, x + 48, y + 46), fill=(232, 163, 61))
             d.text((x + 14, y + 2), str(k), font=fn, fill=(20, 20, 20))
         row = [{"id": h["id"], "tags": h.get("tags", ""), "sec": h.get("duration")} for h in picks]
@@ -74,8 +84,7 @@ def candidates(stem: str):
         # 둘째 줄: 사진 후보 (맞는 영상이 없는 장면은 사진에 움직임을 준다). 번호 6~11
         for k, c in enumerate(media.pixabay_candidates(sc["photo"], PER_SCENE, hook=(i == 0))):
             x, py = lw + k * tw, y + th + 10
-            im = Image.open(io.BytesIO(requests.get(c["thumb"], headers=media.UA, timeout=60).content))
-            canvas.paste(reel.cover(im, tw - 6, th - 6), (x + 3, py + 3))
+            canvas.paste(thumb_image(c["thumb"], tw - 6, th - 6), (x + 3, py + 3))
             d.rectangle((x + 3, py + 3, x + 66, py + 46), fill=(90, 190, 255))
             d.text((x + 12, py + 2), str(k + PER_SCENE), font=fn, fill=(20, 20, 20))
             row.append({"id": c["id"], "tags": c["tags"], "photo": True})
@@ -163,9 +172,15 @@ def ad_png(post: dict, out: Path):
 def render(stem: str, picks: str, wavdir: Path, final: bool = False):
     spec = spec_of(stem)
     post = post_of(stem)
-    cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8"))
     raw = {int(a): b for a, b in (p.split("=") for p in picks.replace(" ", "").split(",") if p)}
-    chosen = {i: int(b.rstrip("f")) for i, b in raw.items()}
+    # 번호 자리에 a = 직접 그린 그림(art/<원고>/<장면>.mp4, scripts/art_reel.py). 남의 영상·사진을 쓰지 않는다 (2026-12-21)
+    drawn = {i for i, b in raw.items() if b == "a"}
+    missing = [i for i in range(len(spec["scenes"])) if i not in raw
+               or (i in drawn and not (ROOT / "art" / stem / f"{i}.mp4").exists())]
+    if missing:
+        raise SystemExit(f"::error::장면 {missing} 의 영상이 정해지지 않았어요 (pick 에 번호나 a 를 적어요. '-' 는 안 돼요)")
+    chosen = {i: int(b.rstrip("f")) for i, b in raw.items() if i not in drawn}
+    cands = json.loads((ROOT / "review" / "voice" / f"{stem}_cands.json").read_text(encoding="utf-8")) if chosen else []
     fitted = {i for i, b in raw.items() if b.endswith("f")}  # 번호 뒤 f = 자르지 않고 전체를 보여 줌(흐린 배경)
     work = ROOT / "out" / stem / "voice"
     work.mkdir(parents=True, exist_ok=True)
@@ -177,7 +192,9 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
     parts, clips = [], {}
     elapsed = 0.0  # 이 장면이 영상 전체에서 시작하는 시각
     for i, sc in enumerate(spec["scenes"]):
-        item = cands[i][chosen[i]]
+        if i in drawn:
+            clips[f"art{i}"] = ROOT / "art" / stem / f"{i}.mp4"
+        item = {"id": f"art{i}"} if i in drawn else cands[i][chosen[i]]
         vid, still = item["id"], bool(item.get("photo"))
         if vid not in clips and still:
             clips[vid] = work / f"photo_{vid}.jpg"
@@ -212,12 +229,13 @@ def render(stem: str, picks: str, wavdir: Path, final: bool = False):
         audio_in = len(lines) + 2 + (1 if ad_left > 0 else 0) + (1 if arrow else 0)
         top = 1180 - 90 * len(lines)
         # 영상: 화면 꽉 채우고 천천히 다가가기 + 살짝 어둡게
-        zoom = 0.16 if still else 0.07  # 사진은 더 크게 움직인다
+        zoom = 0.16 if still else 0.03 if i in drawn else 0.07  # 사진은 더 크게 움직인다
+        tone = "" if i in drawn else "eq=brightness=-0.03:saturation=1.08,"  # 그림은 색을 그대로
         base = f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
         if i in fitted:
             base = (f"[0:v]fps={FPS},split[b0][f0];[b0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                     f"boxblur=28:4[b1];[f0]scale={W}:-2[f1];[b1][f1]overlay=0:180,")
-        fc = (base + f"scale=w='{W}*(1+{zoom}*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},eq=brightness=-0.03:saturation=1.08,setsar=1[v0];"
+        fc = (base + f"scale=w='{W}*(1+{zoom}*t/{dur:.2f})':h=-2:eval=frame,crop={W}:{H},{tone}setsar=1[v0];"
               f"[v0][1:v]overlay=0:0[v1]")
         last = "v1"
         for k in range(len(lines)):

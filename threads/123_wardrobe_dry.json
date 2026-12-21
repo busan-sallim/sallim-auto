@@ -1,0 +1,24 @@
+{
+  "text": "겨울옷을 덜 마른 채 넣으면 옷장 전체에서 냄새가 나요.\n\n하루 더 말린 뒤 넣고, 옷 사이는 조금 띄워 주세요. 습기가 많은 옷장엔 제습제를 바닥에 두면 도움이 돼요.\n\n옷장 문, 하루에 몇 번 열어요?",
+  "image": "out/013_closet_season/3.jpg",
+  "topic": "옷장정리",
+  "source": "013_closet_season",
+  "link": "https://link.coupang.com/a/h54ISR5DBA",
+  "product": "옷장 제습제",
+  "review": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "이미 검수·발행된 카드 범위만 줄여 씀, 락스 혼합·화상·전기 안전 문구 확인, 과장·써 본 척 없음, 질문은 개인정보 안 물음, 겨울 계절 맞음",
+    "hash": "24d56e1a8ad5724a"
+  },
+  "final_check": {
+    "date": "2026-12-21",
+    "by": "claude",
+    "note": "카드 사진 20장 모아 직접 열어 글과 일치 확인, 상표·얼굴 없음, 500자 이내",
+    "hash": "24d56e1a8ad5724a"
+  }
+}
