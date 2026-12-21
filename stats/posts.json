@@ -1524,7 +1524,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1963
+      "ig_reels_avg_watch_time": 1963,
+      "reels_skip_rate": 87.9
     },
     "threads": {
       "views": 36,
@@ -1671,7 +1672,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2935
+      "ig_reels_avg_watch_time": 2935,
+      "reels_skip_rate": 82.6
     },
     "threads": {
       "views": 28,
@@ -1770,7 +1772,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3062
+      "ig_reels_avg_watch_time": 3062,
+      "reels_skip_rate": 79.6
     },
     "threads": {
       "views": 7,
@@ -1853,7 +1856,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 4287
+      "ig_reels_avg_watch_time": 4287,
+      "reels_skip_rate": 78
     },
     "threads": {
       "views": 15,
@@ -1936,7 +1940,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2615
+      "ig_reels_avg_watch_time": 2615,
+      "reels_skip_rate": 92.6
     },
     "threads": {
       "views": 13,
@@ -2019,7 +2024,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3533
+      "ig_reels_avg_watch_time": 3533,
+      "reels_skip_rate": 85.3
     },
     "threads": {
       "views": 6,
@@ -2102,7 +2108,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1346
+      "ig_reels_avg_watch_time": 1346,
+      "reels_skip_rate": 95.4
     },
     "threads": {
       "views": 6,
@@ -2201,7 +2208,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2472
+      "ig_reels_avg_watch_time": 2472,
+      "reels_skip_rate": 78.5
     },
     "threads": {
       "views": 8,
@@ -2326,7 +2334,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 3266
+      "ig_reels_avg_watch_time": 3266,
+      "reels_skip_rate": 78.8
     },
     "threads": {
       "views": 20,
@@ -2467,7 +2476,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3783
+      "ig_reels_avg_watch_time": 3783,
+      "reels_skip_rate": 81.8
     },
     "threads": {
       "views": 0,
@@ -2492,7 +2502,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2146
+      "ig_reels_avg_watch_time": 2146,
+      "reels_skip_rate": 91.8
     },
     "threads": {
       "views": 6,
@@ -2575,7 +2586,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2072
+      "ig_reels_avg_watch_time": 2072,
+      "reels_skip_rate": 91
     },
     "threads": {
       "views": 23,
@@ -2658,7 +2670,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1861
+      "ig_reels_avg_watch_time": 1861,
+      "reels_skip_rate": 93.1
     },
     "threads": {
       "views": 4,
@@ -2757,7 +2770,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2313
+      "ig_reels_avg_watch_time": 2313,
+      "reels_skip_rate": 90.7
     },
     "threads": {
       "views": 4,
@@ -2782,7 +2796,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2964
+      "ig_reels_avg_watch_time": 2964,
+      "reels_skip_rate": 90.5
     },
     "threads": {
       "views": 15,
@@ -2849,7 +2864,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6869
+      "ig_reels_avg_watch_time": 6869,
+      "reels_skip_rate": 76.5
     },
     "threads": {
       "views": 29,
@@ -2964,7 +2980,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3564
+      "ig_reels_avg_watch_time": 3564,
+      "reels_skip_rate": 81.3
     },
     "threads": {
       "views": 24,
@@ -2989,7 +3006,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2307
+      "ig_reels_avg_watch_time": 2307,
+      "reels_skip_rate": 89.2
     },
     "threads": {
       "views": 4,
@@ -3072,7 +3090,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3806
+      "ig_reels_avg_watch_time": 3806,
+      "reels_skip_rate": 77.9
     },
     "threads": {
       "views": 10,
@@ -3155,7 +3174,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1871
+      "ig_reels_avg_watch_time": 1871,
+      "reels_skip_rate": 94.7
     },
     "threads": {
       "views": 21,
@@ -3238,7 +3258,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 3942
+      "ig_reels_avg_watch_time": 3942,
+      "reels_skip_rate": 85.8
     },
     "threads": {
       "views": 49,
@@ -3305,7 +3326,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2425
+      "ig_reels_avg_watch_time": 2425,
+      "reels_skip_rate": 89.9
     },
     "threads": {
       "views": 36,
@@ -3404,7 +3426,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3171
+      "ig_reels_avg_watch_time": 3171,
+      "reels_skip_rate": 75.5
     },
     "threads": {
       "views": 43,
@@ -3429,7 +3452,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 4293
+      "ig_reels_avg_watch_time": 4293,
+      "reels_skip_rate": 65.2
     },
     "threads": {
       "views": 18,
@@ -3454,7 +3478,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3317
+      "ig_reels_avg_watch_time": 3317,
+      "reels_skip_rate": 68.4
     },
     "threads": {
       "views": 11,
@@ -3511,7 +3536,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1942
+      "ig_reels_avg_watch_time": 1942,
+      "reels_skip_rate": 90.4
     },
     "threads": {
       "views": 11,
@@ -3536,7 +3562,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2774
+      "ig_reels_avg_watch_time": 2774,
+      "reels_skip_rate": 79.6
     },
     "threads": {
       "views": 8,
@@ -3635,7 +3662,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2034
+      "ig_reels_avg_watch_time": 2034,
+      "reels_skip_rate": 96.9
     },
     "threads": {
       "views": 17,
@@ -3660,7 +3688,8 @@
       "saved": 1,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2568
+      "ig_reels_avg_watch_time": 2568,
+      "reels_skip_rate": 83.7
     },
     "threads": {
       "views": 10,
@@ -3743,7 +3772,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2408
+      "ig_reels_avg_watch_time": 2408,
+      "reels_skip_rate": 91.7
     },
     "threads": {
       "views": 13,
@@ -3768,7 +3798,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2908
+      "ig_reels_avg_watch_time": 2908,
+      "reels_skip_rate": 82.1
     },
     "threads": {
       "views": 14,
@@ -3851,7 +3882,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3611
+      "ig_reels_avg_watch_time": 3611,
+      "reels_skip_rate": 69
     },
     "threads": {
       "views": 3,
@@ -3876,7 +3908,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2247
+      "ig_reels_avg_watch_time": 2247,
+      "reels_skip_rate": 87.6
     },
     "threads": {
       "views": 4,
@@ -3894,8 +3927,8 @@
     "title": "세탁조 청소, 겨울이라고 미루면 냄새 나요",
     "has_link": true,
     "instagram": {
-      "views": 18,
-      "reach": 4,
+      "views": 22,
+      "reach": 5,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -3904,7 +3937,15 @@
       "follows": 0
     },
     "comments_todo": 0,
-    "updated": "2026-12-21"
+    "updated": "2026-12-21",
+    "threads": {
+      "views": 1,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    }
   },
   "T:097_egg_wash": {
     "date": "2026-12-20",
@@ -3951,7 +3992,8 @@
       "saved": 0,
       "shares": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1435
+      "ig_reels_avg_watch_time": 1435,
+      "reels_skip_rate": 95.6
     },
     "threads": {
       "views": 0,
@@ -3969,14 +4011,15 @@
     "title": "떨어지는 칼, 잡으면 안 돼요",
     "has_link": true,
     "instagram": {
-      "views": 131,
-      "reach": 117,
+      "views": 135,
+      "reach": 120,
       "likes": 0,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 7142
+      "ig_reels_avg_watch_time": 7016,
+      "reels_skip_rate": 68.3
     },
     "threads": {
       "views": 0,
