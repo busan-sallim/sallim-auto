@@ -305,6 +305,17 @@ def report(posts: dict, followers: list, clicks: list, problems: list) -> str:
                 return "-"
         out += ["## 팔로워", f"- 인스타 {last[1]}명 (최근 7일 {diff(1)})", f"- 스레드 {last[2]}명 (최근 7일 {diff(2)})", ""]
 
+    acc_file = STATS / "account.json"
+    if acc_file.exists():  # 막힌 곳 찾기: 도달 → 3초 → 프로필 방문 → 링크 클릭 → 팔로우
+        acc = json.loads(acc_file.read_text(encoding="utf-8"))
+        n = lambda k, sub="합계": (acc.get(k) or {}).get(sub, "-") if isinstance(acc.get(k), dict) else "자료 없음"
+        cut = (dt.datetime.now(KST).date() - dt.timedelta(days=7)).isoformat()
+        skip = [r["instagram"]["reels_skip_rate"] for k, r in posts.items() if k.startswith("R:") and (r.get("date") or "") >= cut
+                and (r.get("instagram") or {}).get("reels_skip_rate") is not None]
+        out += ["## 인스타 7일 흐름 (메타 공식 통계)", f"- 도달 {n('reach/follow_type')}명 (팔로워 아닌 사람 {n('reach/follow_type', 'NON_FOLLOWER')}명)",
+                f"- 릴스 3초 안에 넘긴 비율 평균 {sum(skip)/len(skip):.0f}% ({len(skip)}개)" if skip else "- 릴스 3초 이탈률 자료 없음",
+                f"- 프로필 방문 {n('profile_views')} · 프로필 링크 클릭 {n('website_clicks')} · 반응한 사람 {n('accounts_engaged')}", ""]
+
     ranked = sorted(posts.items(), key=lambda kv: score(kv[1]), reverse=True)
     out += ["## 반응 좋은 글 (저장+공유 ÷ 도달)", "", "| 순위 | 원고 | 주제 | 인스타 도달 | 저장 | 공유 | 스레드 조회 | 점수 |",
             "|---|---|---|---|---|---|---|---|"]
