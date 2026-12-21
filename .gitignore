@@ -3,3 +3,4 @@ __pycache__/
 skipped.txt
 warnings.txt
 .cache/
+out/*/art_sheet.jpg
