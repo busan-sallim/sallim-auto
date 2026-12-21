@@ -4,7 +4,7 @@ const chips=(t,s)=>{let o='';for(let i=0;i<12;i++){const k=((t-s)*1.4+i*.29)%1;i
 const tag=(s,x,y,w)=>`<rect x="${x-w/2}" y="${y-66}" width="${w}" height="92" rx="26" fill="${WHITE}" ${S}/>`+txt(s,x,y+6,66);
 const SCENES=[
  t=>{const a=out(P(t,.1,.35)), x=540+130*Math.sin(t*17);
-   return shake(bath({dirt:.75,mood:t<.12?'worry':'shock',t,tile:'#F3C3B4'})+crack(a),t,12*a)+chips(t,.05)+wireBrush(x,408,3*Math.sin(t*17))+burst(540,410,P(t,.12,.45));},
+   return G(shake(bath({dirt:.75,mood:t<.12?'worry':'shock',t,tile:'#F3C3B4'})+crack(a),t,12*a)+chips(t,.05)+wireBrush(x,408,3*Math.sin(t*17))+burst(540,410,P(t,.12,.45)),0,100);},
  t=>{const n=[[470,.05,46],[610,.2,40],[540,.4,54],[450,.65,44],[630,.8,48],[545,1.0,50]];let o='';
    n.forEach(([x,s,r],i)=>{const k=out(P(t,s,.4));if(k<=0)return;const y=lerp(330,[850,858,770,735,745,660][i],k);
      o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#7A5B3A" ${S}/><circle cx="${x-14}" cy="${y-6}" r="7" fill="#fff"/><circle cx="${x+14}" cy="${y-6}" r="7" fill="#fff"/><path d="M${x-14} ${y+16} Q${x} ${y+28} ${x+14} ${y+16}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;});

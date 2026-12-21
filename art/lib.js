@@ -59,8 +59,8 @@ function burst(x,y,p){ if(p<=0||p>=1)return ''; let o=''; for(let i=0;i<10;i++){
 function shake(inner,t,a){ return G(inner,a*Math.sin(t*47),a*.6*Math.sin(t*61)); }
 // ── 욕실 (2026-12-21, 155 줄눈) : 가운데 타일 x 328~752, y 438~862 / 줄눈 폭 56 / 위 줄눈 y 410, 아래 줄눈 y 890
 function bath({dirt=0,mood,t=0,wet=0,tile='#BFE3DE',grout='#F2EBDD'}={}){
-  let o=`<rect width="1080" height="1920" fill="${grout}"/>`, d='';
-  for(let r=-1;r<4;r++)for(let c=-1;c<3;c++){const x=328+(c-0)*480,y=438+r*480;
+  let o=`<rect y="-300" width="1080" height="2400" fill="${grout}"/>`, d='';
+  for(let r=-2;r<4;r++)for(let c=-1;c<3;c++){const x=328+(c-0)*480,y=438+r*480;
     o+=`<rect x="${x}" y="${y}" width="424" height="424" rx="22" fill="${tile}" ${S}/><path d="M${x+40} ${y+130} V${y+64} Q${x+40} ${y+40} ${x+64} ${y+40} H${x+130}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="16" stroke-linecap="round"/>`;}
   if(dirt>0){for(let i=0;i<22;i++){const x=-10+i*52; for(const y of [410,890])d+=`<ellipse cx="${x}" cy="${y+(i*7)%13-6}" rx="${30+(i*11)%14}" ry="${15+(i*5)%8}"/>`;}
     for(const x of [300,780])for(let i=0;i<9;i++)d+=`<ellipse cx="${x+(i*7)%13-6}" cy="${440+i*52}" rx="${15+(i*5)%8}" ry="30"/>`;
