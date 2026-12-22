@@ -76,3 +76,33 @@ function sparkle(x,y,s,c=WHITE){ return G(`<path d="M0 -60 Q8 -8 60 0 Q8 8 0 60 
 function bubbles(x0,x1,y,a,t){ if(a<=0)return ''; let c=''; const n=Math.round((x1-x0)/44); for(let i=0;i<=n;i++)c+=`<circle cx="${x0+i*(x1-x0)/n}" cy="${y+10*Math.sin(i*2.1+t*3)}" r="${(34+(i*13)%16)*a}"/>`;
   return `<g fill="${INK}" stroke="${INK}" stroke-width="20">${c}</g><g fill="${WHITE}">${c}</g>`; }
 function bottle(label,color,x,y,r=0,s=1){ return G(`<rect x="-40" y="-250" width="80" height="60" rx="12" fill="${INK}"/><path d="M-50 -190 H50 Q110 -160 110 -90 V170 Q110 200 80 200 H-80 Q-110 200 -110 170 V-90 Q-110 -160 -50 -190 Z" fill="${color}" ${S}/><rect x="-92" y="-60" width="184" height="150" rx="14" fill="${WHITE}" stroke="${INK}" stroke-width="7"/>`+label.map((l,i)=>txt(l,0,(label.length>1?2:34)+i*64,label.length>1?54:66)).join(''),x,y,r,s); }
+// ── 빨래 (2026-12-22, 158 흰 양말) : 양말·대야·고무장갑·세탁기·시계·빨래솔
+// 양말: 가운데 (0,0) 기준 발목 x -90~90 y -260~60, 발끝 x 290 / dirt 0~1 누런 때 / hole 0~1 구멍
+function sock({x=540,y=620,r=0,s=1,mood,t=0,dirt=0,hole=0,color=WHITE}={}){
+  const body='M-90 -260 H90 V40 Q90 70 120 80 H220 Q290 90 290 160 Q290 230 220 230 H-20 Q-90 230 -90 160 Z';
+  let o=`<path d="${body}" fill="${color}" ${S}/><path d="M-90 -200 H90" ${S}/>`;
+  for(let i=0;i<5;i++)o+=`<path d="M${-60+i*30} -250 V-210" stroke="${INK}" stroke-width="6" stroke-opacity=".35" stroke-linecap="round"/>`;
+  o+=`<path d="M200 82 Q232 160 200 230" fill="none" stroke="${INK}" stroke-width="7" stroke-opacity=".3"/><path d="M-90 150 Q-40 150 -30 230" fill="none" stroke="${INK}" stroke-width="7" stroke-opacity=".3"/>`;
+  if(dirt>0)o+=`<g fill="#D9B44A" opacity="${dirt*.85}"><ellipse cx="150" cy="200" rx="110" ry="26"/><ellipse cx="-40" cy="196" rx="44" ry="28"/><ellipse cx="240" cy="170" rx="34" ry="40"/></g>`;
+  if(hole>0){let h='';for(let i=0;i<12;i++){const a=i*Math.PI/6,rr=(i%2?34:46)*hole;h+=`${i?'L':'M'}${-30+Math.cos(a)*rr} ${190+Math.sin(a)*rr*.7}`;}
+    o+=`<path d="${h}Z" fill="${INK}"/>`;for(let i=0;i<6;i++){const a=i*1.05;o+=`<path d="M${-30+Math.cos(a)*44*hole} ${190+Math.sin(a)*31*hole} q${Math.cos(a)*26} ${10+Math.sin(a)*20} ${Math.cos(a)*44} ${Math.sin(a)*44}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;}}
+  if(mood)o+=G(face(0,-90,mood,t),0,0,0,.62,0,-90);
+  return G(o,x,y,r,s);
+}
+// 대야: 테두리 가운데 (540, top), 너비 720 / water 0~1 물 높이
+function basin({top=760,water=0,t=0,color='#7DB7D6',inner=''}={}){
+  const wy=top+150-130*water, w=i=>6*Math.sin(t*5+i);
+  let o=`<path d="M190 ${top} L270 ${top+200} Q276 ${top+214} 296 ${top+214} H784 Q804 ${top+214} 810 ${top+200} L890 ${top} Z" fill="${color}" ${S}/>`;
+  o+=`<ellipse cx="540" cy="${top}" rx="350" ry="66" fill="#5D9CC0" ${S}/>`;
+  if(water>0)o+=`<path d="M${200+40*(1-water)} ${top+4} Q370 ${top+56+w(1)} 540 ${top+62} T${880-40*(1-water)} ${top+4} Q710 ${top-50+w(2)} 540 ${top-54} T${200+40*(1-water)} ${top+4} Z" fill="#BFE6F7" stroke="${INK}" stroke-width="6" opacity="${.35+.65*water}"/>`;
+  return o+inner+`<path d="M190 ${top} Q540 ${top+150} 890 ${top}" fill="none" ${S}/>`;
+}
+function glove(x,y,r=0,s=1,c='#F4C430'){ let f='';
+  [[-66,-210,120],[-22,-236,140],[22,-232,136],[66,-200,112]].forEach(([fx,fy,h])=>f+=`<rect x="${fx-22}" y="${fy}" width="44" height="${h+40}" rx="22" fill="${c}" ${S}/>`);
+  return G(f+`<path d="M-92 -90 Q-150 -170 -186 -140 Q-200 -110 -150 -40 L-96 20 Z" fill="${c}" ${S}/><path d="M-96 -110 H96 V60 Q96 110 46 110 H-46 Q-96 110 -96 60 Z" fill="${c}" ${S}/><rect x="-84" y="110" width="168" height="180" rx="16" fill="${c}" ${S}/><path d="M-84 160 H84" ${S} stroke-opacity=".4"/>`,x,y,r,s); }
+function washer(x=540,y=650,t=0,inner=''){
+  return G(`<rect x="-270" y="-300" width="540" height="600" rx="40" fill="#F4F6F7" ${S}/><path d="M-270 -190 H270" ${S}/><circle cx="-180" cy="-245" r="24" fill="${MUS}" ${S}/><rect x="40" y="-266" width="170" height="42" rx="14" fill="#9ED3EC" ${S}/><circle cy="60" r="200" fill="#DDE6EA" ${S}/><clipPath id="wd"><circle cy="60" r="160"/></clipPath><circle cy="60" r="160" fill="#8CCBEA"/><g clip-path="url(#wd)">${inner}</g><circle cy="60" r="160" fill="none" ${S}/><path d="M-90 -40 Q-40 -80 20 -86" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".8"/>`,x,y);
+}
+function clock(x,y,p,s=1,label=''){ return G(`<circle r="170" fill="${WHITE}" ${S}/><path d="M0 0 L0 0 A150 150 0 ${p>.5?1:0} 1 ${150*Math.sin(p*2*Math.PI)} ${-150*Math.cos(p*2*Math.PI)} Z" fill="${MUS}" opacity=".75" transform="translate(0 0)"/><path d="M0 0 V-130" ${S} transform="rotate(${360*p})"/><path d="M0 0 H70" ${S}/><circle r="14" fill="${INK}"/>`+(label?txt(label,0,250,96):''),x,y,0,s); }
+function scrubBrush(x,y,r=0){ let b=''; for(let i=0;i<17;i++)b+=`<path d="M${-176+i*22} -70 L${-180+i*22.5} 0" stroke="${i%2?'#FFFFFF':'#E8E1D3'}" stroke-width="12" stroke-linecap="round"/>`;
+  return G(`<g stroke="${INK}" stroke-width="22" stroke-linecap="round">`+b.replace(/stroke="#[^"]+" stroke-width="12"/g,'')+`</g>`+b+`<path d="M-200 -70 V-130 Q-200 -160 -170 -160 H170 Q200 -160 200 -130 V-70 Z" fill="#C98A55" ${S}/><path d="M-150 -120 H40" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linecap="round"/>`,x,y,r); }
