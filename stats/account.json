@@ -1,15 +1,15 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "days": 7,
  "reach/follow_type": {
-  "합계": 782,
-  "FOLLOWER": 10,
-  "NON_FOLLOWER": 769
+  "합계": 864,
+  "FOLLOWER": 11,
+  "NON_FOLLOWER": 849
  },
  "reach/media_product_type": {
-  "합계": 782,
-  "CAROUSEL_CONTAINER": 11,
-  "REEL": 781
+  "합계": 864,
+  "CAROUSEL_CONTAINER": 10,
+  "REEL": 864
  },
  "views/follower_type": "안 됨: 400 100 breakdown[0] must be one of the following values: country, city, age, gender, foll",
  "follows_and_unfollows/follow_type": "자료 없음",
@@ -26,6 +26,6 @@
   "합계": 4
  },
  "total_interactions": {
-  "합계": 9
+  "합계": 11
  }
 }
