@@ -106,3 +106,41 @@ function washer(x=540,y=650,t=0,inner=''){
 function clock(x,y,p,s=1,label=''){ return G(`<circle r="170" fill="${WHITE}" ${S}/><path d="M0 0 L0 0 A150 150 0 ${p>.5?1:0} 1 ${150*Math.sin(p*2*Math.PI)} ${-150*Math.cos(p*2*Math.PI)} Z" fill="${MUS}" opacity=".75" transform="translate(0 0)"/><path d="M0 0 V-130" ${S} transform="rotate(${360*p})"/><path d="M0 0 H70" ${S}/><circle r="14" fill="${INK}"/>`+(label?txt(label,0,250,96):''),x,y,0,s); }
 function scrubBrush(x,y,r=0){ let b=''; for(let i=0;i<17;i++)b+=`<path d="M${-176+i*22} -70 L${-180+i*22.5} 0" stroke="${i%2?'#FFFFFF':'#E8E1D3'}" stroke-width="12" stroke-linecap="round"/>`;
   return G(`<g stroke="${INK}" stroke-width="22" stroke-linecap="round">`+b.replace(/stroke="#[^"]+" stroke-width="12"/g,'')+`</g>`+b+`<path d="M-200 -70 V-130 Q-200 -160 -170 -160 H170 Q200 -160 200 -130 V-70 Z" fill="#C98A55" ${S}/><path d="M-150 -120 H40" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linecap="round"/>`,x,y,r); }
+// ── 간식 보관 (2026-12-23, 153 과자 보관) : 과자 봉지·과자·집게·밀폐 용기·실링기·김·방습제·지퍼백·냉동실·눈송이·습기 방울
+// 과자 봉지: 가운데 (0,0), x -215~215 y -260~260 / fold 0~1 입구 접힘 / sealed 0~1 실링 줄
+function snackBag({x=540,y=620,r=0,s=1,mood,t=0,fold=0,sealed=0,color='#E8A33D',label='과자'}={}){
+  const top=-260+150*fold;
+  let o=`<path d="M-200 ${top} H200 L215 230 Q215 260 185 260 H-185 Q-215 260 -215 230 Z" fill="${color}" ${S}/>`;
+  if(fold<0.05){let z='';for(let i=0;i<=20;i++)z+=`${i?'L':'M'}${-200+i*20} ${top+(i%2?14:0)}`;o+=`<path d="${z}" fill="none" stroke="${INK}" stroke-width="6"/>`;}
+  else for(let i=0;i<3;i++)if(fold>i/3+.02)o+=`<rect x="-206" y="${top+i*34}" width="412" height="34" rx="8" fill="#C9822A" stroke="${INK}" stroke-width="7"/>`;
+  if(sealed>0)o+=`<rect x="-200" y="${top+18}" width="${400*sealed}" height="22" fill="#fff" fill-opacity=".7" stroke="${INK}" stroke-width="5"/>`;
+  o+=`<path d="M-160 ${top+70} V200" stroke="#fff" stroke-opacity=".4" stroke-width="22" stroke-linecap="round"/>`;
+  o+=`<rect x="-120" y="120" width="240" height="90" rx="40" fill="${WHITE}" stroke="${INK}" stroke-width="7"/>`+txt(label,0,182,58);
+  if(mood)o+=G(face(0,-10,mood,t),0,0,0,.75,0,-10);
+  return G(o,x,y,r,s);
+}
+function chip(x,y,r=0,s=1,soggy=0){ const d=70*soggy, c=soggy>.5?'#CDAE5C':'#F7D774';
+  return G(`<path d="M-60 ${d} Q-30 -40 0 -20 Q30 -40 60 ${d} Q30 40 0 20 Q-30 40 -60 ${d} Z" fill="${c}" stroke="${INK}" stroke-width="7"/><circle cx="-14" cy="0" r="5" fill="#C9822A"/><circle cx="18" cy="4" r="4" fill="#C9822A"/>`,x,y,r,s); }
+function clip(x,y,r=0,s=1,c='#3E8FD0'){ return G(`<rect x="-160" y="-36" width="320" height="72" rx="22" fill="${c}" ${S}/><path d="M-140 0 H140" stroke="${INK}" stroke-width="6"/><rect x="140" y="-54" width="56" height="108" rx="18" fill="${c}" ${S}/>`,x,y,r,s); }
+// 밀폐 용기: 가운데 (0,0) x -260~260 y -150~150 / lid 0 닫힘 ~ 1 열림 / inner 는 용기 안 그림
+function box(x,y,lid=0,inner='',s=1){
+  return G(inner+`<rect x="-260" y="-150" width="520" height="300" rx="34" fill="#DFF1F8" fill-opacity=".5" ${S}/><path d="M-220 -110 V100" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".8"/>`
+    +G(`<rect x="-285" y="-206" width="570" height="62" rx="24" fill="${BLUE}" ${S}/><rect x="-300" y="-170" width="60" height="40" rx="12" fill="${BLUE}" ${S}/><rect x="240" y="-170" width="60" height="40" rx="12" fill="${BLUE}" ${S}/>`,-60*lid,-230*lid,-14*lid),x,y,0,s);
+}
+// 미니 실링기: 경첩은 오른쪽 끝 / open 0~1 위 손잡이 열림 / hot 0~1 열선 빨갛게
+function sealer(x,y,r=0,s=1,open=0,hot=0){
+  let heat='';if(hot>0)for(let i=0;i<4;i++)heat+=`<path d="M${-120+i*70} -24 q-16 -30 0 -60 t0 -60" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" opacity="${hot*(open>.3?1:0)}"/>`;
+  return G(`<rect x="-240" y="0" width="480" height="76" rx="32" fill="#F4F6F7" ${S}/><rect x="-170" y="-10" width="280" height="22" rx="10" fill="${hot>0?RED:'#9AA3A8'}" stroke="${INK}" stroke-width="6"/>`+heat
+    +G(`<rect x="-240" y="-80" width="480" height="76" rx="32" fill="${MUS}" ${S}/><rect x="-150" y="-62" width="160" height="16" rx="8" fill="#fff" opacity=".6"/>`,0,0,24*open,1,230,-4),x,y,r,s);
+}
+function gim(x,y,r=0,s=1){ let o='';for(let i=2;i>=0;i--)o+=`<rect x="${-170+i*14}" y="${-120-i*14}" width="340" height="240" rx="10" fill="${i?'#2E4D3B':'#1F3B2C'}" ${S}/>`;
+  return G(o+`<path d="M-130 -80 L-40 -100 M-120 -40 L-60 -52" stroke="#6E8F7A" stroke-width="10" stroke-linecap="round"/>`,x,y,r,s); }
+function packet(x,y,r=0,s=1){ return G(`<rect x="-80" y="-56" width="160" height="112" rx="12" fill="${WHITE}" ${S}/><rect x="-62" y="-40" width="124" height="80" rx="8" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"/>`+txt('방습제',0,14,36),x,y,r,s); }
+function zipbag(x,y,r=0,s=1,inner=''){ return G(inner+`<rect x="-240" y="-200" width="480" height="400" rx="20" fill="#EAF6FB" fill-opacity=".5" ${S}/><path d="M-230 -160 H230" stroke="#3E8FD0" stroke-width="18"/><rect x="150" y="-182" width="56" height="44" rx="10" fill="#3E8FD0" ${S}/>`,x,y,r,s); }
+function snow(x,y,s=1){ return G(`<path d="M0 -40 V40 M-35 -20 L35 20 M-35 20 L35 -20" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M0 -40 V40 M-35 -20 L35 20 M-35 20 L35 -20" stroke="#5D9CC0" stroke-width="4" stroke-linecap="round"/>`,x,y,0,s); }
+// 냉동실: 가운데 (x,y), 폭 600 높이 640 / open 0~1 문 열림(왼쪽 경첩)
+function freezer(x,y,open=0,inner=''){ const w=600*(1-.82*open);
+  return G(`<rect x="-300" y="-320" width="600" height="640" rx="30" fill="#EEF3F5" ${S}/><rect x="-260" y="-280" width="520" height="560" rx="18" fill="#BFE3F2" ${S}/><path d="M-260 60 H260" ${S} stroke-opacity=".5"/>`+inner
+    +`<rect x="-300" y="-320" width="${w}" height="640" rx="30" fill="#F7FAFB" ${S}/><rect x="${-300+w-60}" y="-140" width="22" height="200" rx="11" fill="${STEEL}" ${S} opacity="${w>120?1:0}"/>`,x,y); }
+function drops(t,x0,y0,x1,y1,n=8,c='#4FA3D1'){ let o='';for(let i=0;i<n;i++){const k=(t*.9+i/n)%1;const x=lerp(x0,x1,k)+30*Math.sin(i*2.1+t*3),y=lerp(y0,y1,k)+40*Math.sin(i*1.3);
+  o+=G(`<path d="M0 -34 Q26 0 0 22 Q-26 0 0 -34 Z" fill="${c}" stroke="${INK}" stroke-width="5"/>`,x,y,0,.8+.4*(i%3)/2);}return o; }
