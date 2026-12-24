@@ -144,3 +144,20 @@ function freezer(x,y,open=0,inner=''){ const w=600*(1-.82*open);
     +`<rect x="-300" y="-320" width="${w}" height="640" rx="30" fill="#F7FAFB" ${S}/><rect x="${-300+w-60}" y="-140" width="22" height="200" rx="11" fill="${STEEL}" ${S} opacity="${w>120?1:0}"/>`,x,y); }
 function drops(t,x0,y0,x1,y1,n=8,c='#4FA3D1'){ let o='';for(let i=0;i<n;i++){const k=(t*.9+i/n)%1;const x=lerp(x0,x1,k)+30*Math.sin(i*2.1+t*3),y=lerp(y0,y1,k)+40*Math.sin(i*1.3);
   o+=G(`<path d="M0 -34 Q26 0 0 22 Q-26 0 0 -34 Z" fill="${c}" stroke="${INK}" stroke-width="5"/>`,x,y,0,.8+.4*(i%3)/2);}return o; }
+// 만두 (2026-12-24): 반달 모양, (x,y) 가운데, mood 얼굴, tear 0~1 찢어짐(소가 삐져나옴)
+function dumpling({x=540,y=620,r=0,s=1,mood,t=0,tear=0,frost=0}={}){
+  let pl='';for(let i=0;i<6;i++){const a=Math.PI*(.18+.64*i/5);pl+=`<path d="M${-150*Math.cos(a)} ${-120*Math.sin(a)+14} q${10} ${30} ${-6} ${46}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" opacity=".55"/>`;}
+  const tr=tear>0?`<path d="M30 ${-60} l${30*tear} ${26*tear} l${-18*tear} ${24*tear} l${34*tear} ${30*tear}" fill="none" ${S}/>`+G(`<circle r="26" fill="#C9433A" ${S}/><circle cx="34" cy="20" r="20" fill="#5E9E4A" ${S}/>`,80,-10+60*tear,0,tear+.001):'';
+  const body=`<path d="M-170 40 Q-170 -130 0 -140 Q170 -130 170 40 Q0 76 -170 40 Z" fill="${frost?'#F1F7FA':'#FBF3E2'}" ${S}/>`+pl+tr;
+  const f=mood?G(face(0,-10,mood,t),0,0,0,.52,0,-10):'';
+  const fr=frost?`<path d="M-120 -60 l14 0 M-113 -67 l0 14" stroke="#5D9CC0" stroke-width="6" stroke-linecap="round"/><path d="M110 -40 l14 0 M117 -47 l0 14" stroke="#5D9CC0" stroke-width="6" stroke-linecap="round"/>`:'';
+  return G(body+f+fr,x,y,r,s);
+}
+// 식탁 장면 배경: 벽 + 원근 식탁(y 560~980)
+function diningTable(wall='#F3DDB0',wood='#C98B5A'){
+  return `<rect width="1080" height="1920" fill="${wall}"/><rect y="980" width="1080" height="940" fill="#8C5A3C"/><path d="M90 560 H990 L1080 980 H0 Z" fill="${wood}" ${S}/><path d="M0 980 H1080 V1030 H0 Z" fill="#9C6440" ${S}/>`;
+}
+// 매트: 둥근 사각, (x,y) 가운데, lift 0~1 들어 올림(기울어짐)
+function mat(x=540,y=780,w=720,h=300,r=0,s=1,c='#9ED3EC'){ return G(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="40" fill="${c}" ${S}/><rect x="${-w/2+30}" y="${-h/2+30}" width="${w-60}" height="${h-60}" rx="26" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="26 18"/>`,x,y,r,s); }
+// 밀가루 구름: p 0~1 퍼짐
+function flourCloud(x,y,p,t=0){ if(p<=0)return ''; let o='';for(let i=0;i<11;i++){const a=i*0.571+.3,d=(60+i%4*40)*p;o+=`<circle cx="${x+Math.cos(a)*d*2.2}" cy="${y+Math.sin(a)*d*.9-60*p}" r="${(50+i%3*22)*(.4+p*.8)}" fill="#FFFFFF" stroke="${INK}" stroke-width="6" opacity="${.95-.25*p}"/>`;}return o; }
