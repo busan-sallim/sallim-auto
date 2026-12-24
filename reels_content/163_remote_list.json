@@ -1,0 +1,52 @@
+{
+  "tag": "생활",
+  "hook": "리모컨, 물티슈로 닦죠?",
+  "title": "리모컨 닦는 4가지",
+  "subtitle": "틈으로 물이 스며요",
+  "slides": [
+    {
+      "head": "배터리부터 빼기",
+      "body": "닦기 전에 배터리를 빼요. 전기가 통하는 채로 닦으면 고장 날 수 있어요."
+    },
+    {
+      "head": "천에 묻혀 닦기",
+      "body": "물을 바로 뿌리면 버튼 틈으로 스며요. 천에 묻혀 꼭 짠 뒤 닦아요."
+    },
+    {
+      "head": "틈은 면봉으로",
+      "body": "버튼 사이 때는 면봉으로 살살. 이쑤시개는 고무를 찢을 수 있어요."
+    },
+    {
+      "head": "알코올은 불 조심",
+      "body": "소독용 에탄올은 불 근처에서 쓰지 않고, 다 마른 뒤 배터리를 넣어요."
+    }
+  ],
+  "caption": "리모컨을 젖은 물티슈로 바로 닦으면 버튼 틈으로 물이 스며 고장 날 수 있어요.\n배터리 빼기, 천에 묻혀 꼭 짜기, 틈은 면봉, 알코올은 불 조심.\n다 마른 뒤 배터리를 넣어요.\n\n💬 댓글에 '리모컨' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "리모컨청소",
+    "생활살림",
+    "청소꿀팁",
+    "살림꿀팁"
+  ],
+  "photos": [
+    "tv remote control",
+    "removing batteries remote",
+    "wiping remote cloth",
+    "cotton swab buttons",
+    "alcohol cloth cleaning"
+  ],
+  "source": "058_remote_clean",
+  "link": "https://link.coupang.com/a/jsVauI5ccK",
+  "product": "소독용 에탄올 (쿠팡 검색 결과)",
+  "comment_keyword": "리모컨",
+  "review": {
+    "date": "2026-12-24",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드(source) 사실 범위 안, 4대 기준 통과·안전 문구 포함(전기·불·세제 섞기), 링크는 원본 카드의 기존 파트너스 링크(주제 일치)",
+    "hash": "6324cac42db582e4"
+  }
+}
