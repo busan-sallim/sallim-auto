@@ -161,3 +161,48 @@ function diningTable(wall='#F3DDB0',wood='#C98B5A'){
 function mat(x=540,y=780,w=720,h=300,r=0,s=1,c='#9ED3EC'){ return G(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="40" fill="${c}" ${S}/><rect x="${-w/2+30}" y="${-h/2+30}" width="${w-60}" height="${h-60}" rx="26" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="26 18"/>`,x,y,r,s); }
 // 밀가루 구름: p 0~1 퍼짐
 function flourCloud(x,y,p,t=0){ if(p<=0)return ''; let o='';for(let i=0;i<11;i++){const a=i*0.571+.3,d=(60+i%4*40)*p;o+=`<circle cx="${x+Math.cos(a)*d*2.2}" cy="${y+Math.sin(a)*d*.9-60*p}" r="${(50+i%3*22)*(.4+p*.8)}" fill="#FFFFFF" stroke="${INK}" stroke-width="6" opacity="${.95-.25*p}"/>`;}return o; }
+// ── 전기 안전 (2026-12-25) ──
+// 거실 배경: 벽(y<980) + 걸레받이 + 바닥
+function room(wall='#E9DCC4',floor='#B98A5E'){
+  return `<rect width="1080" height="1920" fill="${wall}"/><rect y="900" width="1080" height="1020" fill="${floor}"/><rect y="880" width="1080" height="34" fill="#F7F2E8" ${S}/>`;
+}
+// 벽 콘센트: (x,y) 가운데, 둥근 구멍 2개. mood 얼굴(작게)
+function outlet(x,y,s=1,mood,t=0){
+  const f=mood?G(face(0,-150,mood,t),0,0,0,.45,0,-150):'';
+  return G(`<rect x="-110" y="-130" width="220" height="260" rx="34" fill="${WHITE}" ${S}/><circle r="70" fill="#EEE8DD" stroke="${INK}" stroke-width="8"/><circle cx="-28" r="13" fill="${INK}"/><circle cx="28" r="13" fill="${INK}"/>`+f,x,y,0,s);
+}
+// 멀티탭: (x,y) 가운데, 길이 520. hot 0~1 빨개짐+열기, n 구멍 수, mood 얼굴
+function powerStrip({x=540,y=800,r=0,s=1,hot=0,mood,t=0,cord=true}={}){
+  const c=hot>0?`rgb(${255},${Math.round(255-130*hot)},${Math.round(255-150*hot)})`:WHITE;
+  let h='';for(let i=0;i<4;i++){const cx=-180+i*120;h+=`<circle cx="${cx}" cy="0" r="40" fill="#EEE8DD" stroke="${INK}" stroke-width="6"/><circle cx="${cx-14}" cy="0" r="7" fill="${INK}"/><circle cx="${cx+14}" cy="0" r="7" fill="${INK}"/>`;}
+  const cd=cord?`<path d="M260 0 Q340 0 360 60 T420 160" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>`:'';
+  let w='';if(hot>.2)for(let i=0;i<3;i++){const k=(t*1.2+i/3)%1;w+=`<path d="M${-140+i*140} ${-80-k*120} q20 -20 0 -40 q-20 -20 0 -40" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" opacity="${hot*(1-k)}"/>`;}
+  const f=mood?G(face(0,-150,mood,t),0,0,0,.5,0,-150):'';
+  return G(cd+`<rect x="-260" y="-70" width="520" height="140" rx="40" fill="${c}" ${S}/>`+h+w+f,x,y,r,s);
+}
+// 플러그: (x,y) = 몸통 가운데, 핀은 위쪽(-y). dust 0~1 핀 사이 먼지
+function plug(x,y,r=0,s=1,dust=0,cordLen=260){
+  const d=dust>0?`<g opacity="${dust}"><ellipse cx="0" cy="-92" rx="34" ry="16" fill="#9A958C" stroke="${INK}" stroke-width="5"/><ellipse cx="-22" cy="-108" rx="16" ry="10" fill="#B3ADA2"/><ellipse cx="20" cy="-104" rx="14" ry="9" fill="#B3ADA2"/></g>`:'';
+  return G(`<path d="M0 70 V${70+cordLen}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><rect x="-30" y="-150" width="16" height="74" rx="8" fill="${STEEL}" stroke="${INK}" stroke-width="6"/><rect x="14" y="-150" width="16" height="74" rx="8" fill="${STEEL}" stroke="${INK}" stroke-width="6"/><path d="M-70 -80 H70 V40 Q70 74 36 74 H-36 Q-70 74 -70 40 Z" fill="#F7F2E8" ${S}/>`+d,x,y,r,s);
+}
+// 전기히터: (x,y) 가운데 몸통 400x460. on 0~1 주황 불빛, mood 얼굴
+function heater({x=540,y=640,s=1,on=1,mood,t=0}={}){
+  let b='';for(let i=0;i<4;i++)b+=`<rect x="-140" y="${-150+i*70}" width="280" height="30" rx="15" fill="${on>0?'#F06A2B':'#8D8D8D'}" opacity="${.4+.6*on*(.8+.2*Math.sin(t*9+i))}" stroke="${INK}" stroke-width="6"/>`;
+  const f=mood?G(face(0,170,mood,t),0,0,0,.42,0,170):'';
+  return G(`<rect x="-200" y="-230" width="400" height="460" rx="50" fill="#DCE3E7" ${S}/><rect x="-170" y="-190" width="340" height="300" rx="24" fill="#4A4F55" ${S}/>`+b+`<rect x="-160" y="230" width="60" height="40" rx="10" fill="${INK}"/><rect x="100" y="230" width="60" height="40" rx="10" fill="${INK}"/>`+f,x,y,0,s);
+}
+// 불꽃 튐: (x,y), p 0~1
+function sparks(x,y,p,t=0){ if(p<=0)return ''; let o='';for(let i=0;i<9;i++){const a=i*0.7+t*3,d=40+120*p*(.6+.4*((i*37)%10)/10);
+  o+=G(`<path d="M0 -22 L8 -6 L24 0 L8 6 L0 22 L-8 6 L-24 0 L-8 -6 Z" fill="${i%2?MUS:'#FFD54A'}" stroke="${INK}" stroke-width="4"/>`,x+Math.cos(a)*d,y+Math.sin(a)*d*.8,0,1.2*(1-p*.5));}return o; }
+// 연기: p 0~1 진하기
+function smoke(x,y,p,t=0){ if(p<=0)return ''; let o='';for(let i=0;i<6;i++){const k=(t*.7+i/6)%1;o+=`<circle cx="${x+40*Math.sin(t*2+i)}" cy="${y-k*260}" r="${30+k*60}" fill="#8A8A8A" opacity="${p*.55*(1-k)}"/>`;}return o; }
+// 빨간 X 도장
+function bigX(x,y,p){ if(p<=0)return ''; return G(`<path d="M-150 -150 L150 150 M150 -150 L-150 150" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M-150 -150 L150 150 M150 -150 L-150 150" stroke="${RED}" stroke-width="40" stroke-linecap="round"/>`,x,y,0,back(p)+.001); }
+// 초록 동그라미 체크
+function okCheck(x,y,p,s=1){ if(p<=0)return ''; return G(`<circle r="110" fill="#5E9E4A" ${S}/><path d="M-50 0 L-12 40 L56 -40" fill="none" stroke="${WHITE}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`,x,y,0,(back(p)+.001)*s); }
+// 소화기(일반 그림): (x,y) 몸통 가운데
+function extinguisher(x,y,r=0,s=1,mood,t=0){
+  const f=mood?G(face(0,20,mood,t),0,0,0,.5,0,20):'';
+  return G(`<path d="M-30 -230 H40 L80 -200 H-30 Z" fill="${INK}"/><path d="M40 -215 Q130 -210 140 -120 L150 0" fill="none" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><rect x="-26" y="-270" width="52" height="60" rx="10" fill="${STEEL}" ${S}/><rect x="-110" y="-200" width="220" height="440" rx="70" fill="${RED}" ${S}/><rect x="-80" y="-60" width="160" height="120" rx="14" fill="${WHITE}" stroke="${INK}" stroke-width="7"/>`+f,x,y,r,s); }
+// 천(걸레): (x,y), 흔들림
+function cloth(x,y,r=0,s=1,c='#9ED3EC'){ return G(`<path d="M-120 -70 Q-60 -100 0 -76 Q70 -100 120 -66 L110 70 Q50 96 0 74 Q-60 96 -114 70 Z" fill="${c}" ${S}/><path d="M-80 -30 Q0 -10 80 -30 M-80 20 Q0 40 80 20" fill="none" stroke="${INK}" stroke-width="5" stroke-opacity=".4"/>`,x,y,r,s); }
