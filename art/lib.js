@@ -206,3 +206,18 @@ function extinguisher(x,y,r=0,s=1,mood,t=0){
   return G(`<path d="M-30 -230 H40 L80 -200 H-30 Z" fill="${INK}"/><path d="M40 -215 Q130 -210 140 -120 L150 0" fill="none" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><rect x="-26" y="-270" width="52" height="60" rx="10" fill="${STEEL}" ${S}/><rect x="-110" y="-200" width="220" height="440" rx="70" fill="${RED}" ${S}/><rect x="-80" y="-60" width="160" height="120" rx="14" fill="${WHITE}" stroke="${INK}" stroke-width="7"/>`+f,x,y,r,s); }
 // 천(걸레): (x,y), 흔들림
 function cloth(x,y,r=0,s=1,c='#9ED3EC'){ return G(`<path d="M-120 -70 Q-60 -100 0 -76 Q70 -100 120 -66 L110 70 Q50 96 0 74 Q-60 96 -114 70 Z" fill="${c}" ${S}/><path d="M-80 -30 Q0 -10 80 -30 M-80 20 Q0 40 80 20" fill="none" stroke="${INK}" stroke-width="5" stroke-opacity=".4"/>`,x,y,r,s); }
+// 159 건조기: 먼지 뭉치·먼지 필터·건조기(문 유리에 얼굴, 위 판에 필터 자리)
+function fluffBlob(x,y,s=1,c='#A39C92'){ if(s<=0)return ''; return G(`<path d="M-90 20 Q-110 -30 -60 -40 Q-50 -80 0 -70 Q40 -95 70 -50 Q115 -40 100 10 Q110 50 60 50 Q20 75 -20 55 Q-80 70 -90 20 Z" fill="${c}" ${S}/><path d="M-50 0 Q-20 -15 10 0 M20 20 Q45 10 65 25" fill="none" stroke="#7E776D" stroke-width="7" stroke-linecap="round"/>`,x,y,0,s); }
+function lintFilter(x,y,r=0,s=1,fluff=0,wet=0){
+  let mesh=''; for(let i=-80;i<=80;i+=32)mesh+=`<path d="M${i} -125 V125" stroke="#C9D3D8" stroke-width="6"/>`; for(let j=-110;j<=110;j+=32)mesh+=`<path d="M-95 ${j} H95" stroke="#C9D3D8" stroke-width="6"/>`;
+  const f=fluff>0?fluffBlob(0,-10,.6+fluff*.7)+(fluff>.5?fluffBlob(-30,70,.5*fluff)+fluffBlob(40,-80,.45*fluff):''):'';
+  const d=wet>0?`<g opacity="${wet}"><path d="M-40 150 Q-40 175 -52 190 Q-40 205 -28 190 Q-40 175 -40 150 Z" fill="#4FA3D1" ${S} stroke-width="6"/><path d="M45 150 Q45 172 35 186 Q45 200 56 186 Q45 172 45 150 Z" fill="#4FA3D1" ${S} stroke-width="6"/></g>`:'';
+  return G(`<rect x="-120" y="-160" width="240" height="320" rx="26" fill="${WHITE}" ${S}/><rect x="-60" y="-200" width="120" height="52" rx="18" fill="${MUS}" ${S}/>`+mesh+`<rect x="-100" y="-130" width="200" height="260" rx="14" fill="none" stroke="${INK}" stroke-width="8"/>`+f+d,x,y,r,s);
+}
+function dryer({x=540,y=650,s=1,mood='ok',t=0,fluff=0,slot='in',hot=0}={}){
+  const sl=slot==='empty'?`<rect x="-230" y="-276" width="200" height="56" rx="12" fill="#3A3A3A" ${S}/>`:`<rect x="-230" y="-276" width="200" height="56" rx="12" fill="${WHITE}" ${S}/><rect x="-170" y="-262" width="80" height="26" rx="10" fill="${MUS}" ${S} stroke-width="6"/>`;
+  const fl=fluff>0?fluffBlob(-130,-260,.35+fluff*.55)+(fluff>.4?fluffBlob(-60,-300,.3*fluff)+fluffBlob(-200,-300,.32*fluff):''):'';
+  const glass=hot>0?`<circle cy="60" r="160" fill="${RED}" opacity="${.45*hot}"/>`:'';
+  return G(`<rect x="-270" y="-300" width="540" height="600" rx="40" fill="#F4F6F7" ${S}/><path d="M-270 -200 H270" ${S}/><circle cx="200" cy="-250" r="24" fill="${RED}" ${S}/><rect x="60" y="-266" width="100" height="32" rx="12" fill="#9ED3EC" ${S}/>`+sl+fl
+   +`<circle cy="60" r="200" fill="#DDE6EA" ${S}/><circle cy="60" r="160" fill="#CFE3EE"/>`+glass+face(0,40,mood,t)+`<circle cy="60" r="160" fill="none" ${S}/>`,x,y,0,s);
+}
