@@ -6,7 +6,7 @@ const SCENES=[
  // 0 훅: 물티슈가 리모컨을 문지르자 물이 뚝뚝 버튼 틈으로, 지지직 불꽃
  t=>{const w=Math.sin(t*14),sp=P(t,.08,.5);
    return scene()+G(shake(remote({x:540,y:640,s:1.05,r:-8,mood:t<.1?'worry':'shock',t}),t,14*(1-P(t,.3,1.2))),0,0)
-     +wetWipe(560+80*w,560,-10+8*w,.9)+drops(t,560,640,560,900,7)+sparks(600,760,sp,t)+tagB('물이 줄줄!',820,330,340,P(t,.06,.25));},
+     +wetWipe(560+80*w,560,-10+8*w,.9)+drops(t,560,640,560,900,7)+sparks(600,760,sp,t)+tagB('물이 줄줄!',830,450,340,P(t,.06,.25));},
  // 1 물기가 버튼 틈으로: 확대된 버튼 틈으로 물방울이 쏙쏙, 리모컨 걱정 얼굴
  t=>{let d='';[0,1,2,3].forEach(i=>{const k=(t*1.1+i/4)%1;d+=`<path d="M0 -26 Q20 4 0 24 Q-20 4 0 -26 Z" fill="#4FA3D1" stroke="${INK}" stroke-width="5" transform="translate(${400+i*90} ${360+k*300}) scale(${1-k*.6})"/>`;});
    return scene()+remote({x:540,y:690,s:1.15,mood:'worry',t})+d+sparks(540,820,P(t,1.0,.5),t)+tagB('고장 위험',540,300,350,P(t,.9,.3));},
