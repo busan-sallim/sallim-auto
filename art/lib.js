@@ -234,3 +234,23 @@ function sprayBottle(x,y,r=0,s=1){ return G(`<path d="M-40 -200 H60 L110 -170 V-
 function swab(x,y,r=0,s=1){ return G(`<rect x="-10" y="-200" width="20" height="400" rx="10" fill="${WHITE}" stroke="${INK}" stroke-width="7"/><ellipse cy="-210" rx="30" ry="46" fill="${WHITE}" ${S}/><ellipse cy="210" rx="30" ry="46" fill="${WHITE}" ${S}/>`,x,y,r,s); }
 function toothpick(x,y,r=0,s=1){ return G(`<path d="M0 -230 L14 -170 V170 L0 230 L-14 170 V-170 Z" fill="#E3C08A" ${S}/>`,x,y,r,s); }
 function candle(x,y,t=0,s=1){ const f=1+.08*Math.sin(t*17); return G(`<rect x="-50" y="-120" width="100" height="240" rx="16" fill="${WHITE}" ${S}/><path d="M0 -120 V-150" ${S}/>`+G(`<path d="M0 -260 Q40 -200 30 -170 Q20 -140 0 -140 Q-20 -140 -30 -170 Q-40 -200 0 -260 Z" fill="${MUS}" stroke="${INK}" stroke-width="7"/><path d="M0 -210 Q16 -180 10 -165 Q0 -155 -10 -165 Q-16 -180 0 -210 Z" fill="#FFD54A"/>`,0,0,0,f,0,-150),x,y,0,s); }
+// 164 레인지후드: 후드(덮개에 얼굴, 아래 필터 자리)·후드 필터(금속 결, 기름때, 변색)·열기 물결
+// 후드: 가운데 x, 덮개 y 340~640 (s=1). filter 'in' | 'out'(빈 자리), heat 0~1 빨간 열기
+function rangeHood({x=540,y=0,s=1,mood='ok',t=0,filter='in',heat=0,grease=0}={}){
+  const slot=filter==='in'?`<rect x="-300" y="612" width="600" height="46" rx="10" fill="${STEEL}" ${S}/>`+[...Array(9)].map((_,i)=>`<path d="M${-270+i*68} 620 L${-240+i*68} 650" stroke="${INK}" stroke-width="5" stroke-opacity=".5"/>`).join('')
+    :`<rect x="-300" y="612" width="600" height="46" rx="10" fill="#3A3A3A" ${S}/>`;
+  const g=grease>0?[[-200,630],[-60,640],[90,628],[220,640]].map(([a,b],i)=>`<ellipse cx="${a}" cy="${b}" rx="${36+i%2*14}" ry="12" fill="#7A5A3A" opacity="${.8*grease}"/>`).join(''):'';
+  let h='';if(heat>0)for(let i=0;i<4;i++){const k=(t*.8+i/4)%1,hx=-210+i*140;h+=`<path d="M${hx} ${780-k*90} q20 -30 0 -60 q-20 -30 0 -60" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round" opacity="${heat*(1-k)}"/>`;}
+  return G(`<rect x="-110" y="-20" width="220" height="380" fill="#D9DEE1" ${S}/><path d="M-250 340 H250 L370 610 H-370 Z" fill="#EEF1F2" ${S}/><path d="M-370 610 H370 V664 H-370 Z" fill="#D9DEE1" ${S}/>`+slot+g
+    +G(face(0,470,mood,t),0,0,0,.62,0,470)+h,x,y,0,s);
+}
+// 후드 필터: 가운데 (0,0), x -210~210 y -140~140. grease 0~1 기름때, dark 0~1 변색(거뭇한 얼룩), mood 주면 작은 얼굴
+function hoodFilter(x,y,r=0,s=1,{grease=0,dark=0,mood,t=0,shine=0}={}){
+  let slat='';for(let i=-170;i<=170;i+=34)slat+=`<path d="M${i-14} -110 L${i+14} 110" stroke="#9AA5AC" stroke-width="9" stroke-linecap="round"/>`;
+  const gr=grease>0?[[-120,-50,60],[40,-70,50],[130,40,64],[-60,60,56],[60,90,40]].map(([a,b,rr])=>`<ellipse cx="${a}" cy="${b}" rx="${rr}" ry="${rr*.7}" fill="#8A5A2B" opacity="${.75*grease}"/>`).join(''):'';
+  const dk=dark>0?[[-120,30,80],[100,10,90],[0,80,60],[-30,-10,50]].map(([a,b,rr])=>`<ellipse cx="${a}" cy="${b}" rx="${rr}" ry="${rr*.75}" fill="#2A2E31" opacity="${.92*dark}"/>`).join(''):'';
+  const fc=mood?`<rect x="-80" y="-128" width="160" height="92" rx="30" fill="${WHITE}" stroke="${INK}" stroke-width="6"/>`+G(face(0,-92,mood,t),0,0,0,.36,0,-92):'';
+  const sh=shine>0?`<path d="M-160 -100 L-90 -100 L-150 100 L-220 100 Z" fill="#fff" opacity="${.5*shine}"/>`:'';
+  return G(`<rect x="-210" y="-140" width="420" height="280" rx="22" fill="#C9D1D6" ${S}/><rect x="-180" y="-112" width="360" height="224" rx="10" fill="#B4BEC4" stroke="${INK}" stroke-width="7"/>`+slat+gr+dk+sh
+    +`<rect x="-40" y="104" width="80" height="26" rx="10" fill="${INK}"/>`+fc,x,y,r,s);
+}
