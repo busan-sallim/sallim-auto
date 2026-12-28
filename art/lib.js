@@ -254,3 +254,16 @@ function hoodFilter(x,y,r=0,s=1,{grease=0,dark=0,mood,t=0,shine=0}={}){
   return G(`<rect x="-210" y="-140" width="420" height="280" rx="22" fill="#C9D1D6" ${S}/><rect x="-180" y="-112" width="360" height="224" rx="10" fill="#B4BEC4" stroke="${INK}" stroke-width="7"/>`+slat+gr+dk+sh
     +`<rect x="-40" y="104" width="80" height="26" rx="10" fill="${INK}"/>`+fc,x,y,r,s);
 }
+// 165 스텐 싱크대: 싱크(앞면에 얼굴, 수전)·스펀지
+// 싱크: 개수대 x 200~880 y 620~960 (s=1). stain 0~1 갈색 얼룩, spots 0~1 하얀 물때, scratch 0~1 흠집, shine 0~1, water 0~1 수전 물줄기
+function sink({x=540,y=0,s=1,mood='ok',t=0,stain=0,spots=0,scratch=0,shine=0,water=0}={}){
+  const st=stain>0?[[-200,780],[-40,860],[150,800],[60,720],[-140,900]].map(([a,b],i)=>`<ellipse cx="${a}" cy="${b}" rx="${44+i%3*16}" ry="${26+i%2*8}" fill="#9A5B2A" opacity="${.8*stain}"/>`).join(''):'';
+  const sp=spots>0?[[-230,700],[-110,740],[10,690],[200,740],[260,880],[-250,860],[120,900]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="16" fill="#FFFFFF" stroke="#C9D1D6" stroke-width="4" opacity="${spots}"/>`).join(''):'';
+  const sc=scratch>0?[[-220,700,-120,760],[-60,820,60,760],[120,880,240,820],[-180,880,-80,840]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}" stroke="#6E777C" stroke-width="6" stroke-linecap="round" opacity="${scratch}"/>`).join(''):'';
+  const sh=shine>0?`<path d="M-250 660 L-180 660 L-240 940 L-310 940 Z" fill="#fff" opacity="${.55*shine}"/>`:'';
+  const w=water>0?`<path d="M316 450 Q${330-10*Math.sin(t*20)} 600 ${330-10*Math.sin(t*20)} 760 L346 760 Q340 600 344 450 Z" fill="#9ED3EC" opacity="${water}" stroke="${INK}" stroke-width="5"/>`:'';
+  return G(`<rect x="-400" y="600" width="800" height="40" rx="12" fill="#D9DEE1" ${S}/><path d="M-340 630 H340 L300 940 Q296 965 270 965 H-270 Q-296 965 -300 940 Z" fill="#C9D1D6" ${S}/>`+st+sp+sc+sh
+   +`<rect x="200" y="540" width="70" height="80" rx="14" fill="${STEEL}" ${S}/><path d="M235 540 V420 Q235 380 275 380 H300 Q330 380 330 410 V440" fill="none" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M235 540 V420 Q235 380 275 380 H300 Q330 380 330 410 V440" fill="none" stroke="${STEEL}" stroke-width="24" stroke-linecap="round"/>`
+   +w+G(face(0,790,mood,t),0,0,0,.6,0,790),x,y,0,s);
+}
+function sponge(x,y,r=0,s=1){ return G(`<rect x="-120" y="-60" width="240" height="70" rx="18" fill="#F4C430" ${S}/><rect x="-120" y="0" width="240" height="56" rx="16" fill="#5E9E4A" ${S}/>`+[[-70,-30],[0,-20],[60,-34],[-30,-40],[90,-18]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#D9A81E"/>`).join(''),x,y,r,s); }
