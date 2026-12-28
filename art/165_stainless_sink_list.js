@@ -7,10 +7,10 @@ const SCENES=[
  // 0 훅: 락스가 콸콸 → 싱크대에 갈색 얼룩이 번지며 깜짝
  t=>{const st=P(t,.15,.6);
    return scene()+sink({mood:st>.1?'shock':'worry',t,stain:st})+bottle(['락스'],'#F2F0C9',260,420,-70,.7)+pour(360,470,520,760,1-P(t,1.2,.3),t)
-     +burst(540,800,P(t,.3,.45))+tagB('얼룩 번짐!',800,330,380,P(t,.35,.25));},
+     +burst(540,800,P(t,.3,.45))+tagB('얼룩 번짐!',800,520,380,P(t,.35,.25));},
  // 1 오래 두면 얼룩·녹: 시계가 돌수록 얼룩 진해지고 걱정 얼굴
  t=>{const p=P(t,.1,1.3);
-   return scene()+shake(sink({mood:'worry',t,stain:.5+.5*p}),t,5*(1-P(t,0,.5)))+clock(260,380,p,.55)+tagB('녹 주의',800,360,300,P(t,.8,.3));},
+   return scene()+shake(sink({mood:'worry',t,stain:.5+.5*p}),t,5*(1-P(t,0,.5)))+clock(260,380,p,.55)+tagB('녹 주의',800,500,300,P(t,.8,.3));},
  // 2 1번 바로 헹구기: 수전에서 물이 쏴 → 얼룩이 씻겨 사라짐 → 체크
  t=>{const r=P(t,.3,1.0);
    return scene()+sink({mood:r>.6?'ok':'worry',t,stain:1-r,water:P(t,.05,.2)})+drops(t,700,700,560,900,6,'#4FA3D1')+(r>=1?okCheck(260,380,P(t,1.35,.3),.6):tagB('바로 헹굼',260,380,340,P(t,.2,.3),BLUE,INK));},
