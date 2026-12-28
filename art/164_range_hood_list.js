@@ -20,7 +20,7 @@ const SCENES=[
  t=>{const cool=P(t,.05,.8),pull=out(P(t,.9,.6));
    return scene()+rangeHood({mood:cool<1?'worry':'ok',t,heat:1-cool,filter:pull>.05?'out':'in'})
      +(pull>.05?hoodFilter(540,lerp(635,860,pull),0,lerp(1.4,.9,pull)*.5+.3,{grease:1,t}):'')
-     +(pull>.05?glove(lerp(700,760,pull),lerp(780,1000,pull),-10,.7):'')
+     +(pull>.05?glove(lerp(700,760,pull),lerp(700,830,pull),-10,.6):'')
      +(cool<1?clock(860,800,cool,.55):okCheck(860,800,P(t,.85,.3),.6));},
  // 4 2번 따뜻한 물에 주방세제: 대야에 따뜻한 물 + 세제 쭉 → 거품 몽글
  t=>{const fill=P(t,.05,.7),soap=P(t,.5,.6);
