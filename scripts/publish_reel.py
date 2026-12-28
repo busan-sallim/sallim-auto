@@ -65,7 +65,15 @@ def save(d: dict):
 #   근거: 릴스 도달 글당 약 110명 = 카드(약 9명)의 12배, 6주째 글당 도달은 그대로라 '올리는 수'가 팔로워 유입을 정함
 # 2026-12-21 클로드 운영 결정: 하루 2개 → 1개. 공식 통계로 7일 도달 1,088명 중 1,073명이 팔로워 아닌 사람인데
 #   프로필 방문 1번·팔로우 0, 3초 안에 넘김 약 82% → 막힌 곳은 '올리는 수'가 아니라 첫 3초. 준비 시간을 직접 그린 그림 릴스에 쓴다
-PER_DAY, GAP_HOURS = 1, 5
+# 2026-12-28 클로드 운영 결정: 다시 하루 2개. 그림 릴스로 3초 이탈 82→71%, 평균 시청 3.0→4.4초로 올랐는데
+#   글당 도달은 9주째 90~110명 천장 → 품질이 오른 지금은 '올리는 수'가 비팔로워 도달·프로필 방문을 늘리는 길.
+#   단, 두 번째는 승인 영상이 2개 이상 남아 있을 때만(다음 날 몫 1개는 꼭 남김 → 대기 0개로 실패 메일 안 남)
+PER_DAY, GAP_HOURS = 2, 5
+
+
+def ready_count() -> int:
+    d = load()
+    return sum(1 for k in d["approved"] if not d["posts"].get(k, {}).get("instagram"))
 
 
 def made_today() -> bool:
@@ -75,6 +83,8 @@ def made_today() -> bool:
         return True
     if not todays:
         return False
+    if ready_count() < 2:  # 두 번째를 올리면 내일 몫이 없음 → 오늘은 1개로 끝
+        return True
     last = max((r.get("at") or 0) for r in todays)
     if not last:  # 시각 기록이 없던 예전 기록: 저녁 6시 이후에만 두 번째를 올림
         return datetime.datetime.now(ZoneInfo("Asia/Seoul")).hour < 18

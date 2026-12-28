@@ -46,6 +46,7 @@ jobs:
         run: |
           git config user.name "sallim-bot"
           git config user.email "sallim-bot@users.noreply.github.com"
+          [ -f stats/viral.md ] || { echo "열쇠(FB_TOKEN) 없음 - 저장할 결과 없음"; exit 0; }
           git add stats/viral.md stats/viral.json
           git commit -m "터진 릴스: $(TZ=Asia/Seoul date +%F)" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
