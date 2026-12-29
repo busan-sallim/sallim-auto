@@ -1,4 +1,3 @@
-161_closet_mold_list
+162_sesame_oil_list
 pick=0=a,1=a,2=a,3=a,4=a,5=a,6=a,7=a,8=a
 final
-# 다시 2: 대사 0 (눅눅하죠→녹룩하죠로 들림, 앞에 "다" 붙임)
