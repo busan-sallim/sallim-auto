@@ -267,3 +267,67 @@ function sink({x=540,y=0,s=1,mood='ok',t=0,stain=0,spots=0,scratch=0,shine=0,wat
    +w+G(face(0,790,mood,t),0,0,0,.6,0,790),x,y,0,s);
 }
 function sponge(x,y,r=0,s=1){ return G(`<rect x="-120" y="-60" width="240" height="70" rx="18" fill="#F4C430" ${S}/><rect x="-120" y="0" width="240" height="56" rx="16" fill="#5E9E4A" ${S}/>`+[[-70,-30],[0,-20],[60,-34],[-30,-40],[90,-18]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#D9A81E"/>`).join(''),x,y,r,s); }
+// ── 옷장 (2026-12-29, 161 옷장 곰팡이): (x,y)=바닥 가운데, 몸통 폭 460·높이 560. open 0~1 문 열림, inner=안쪽(로컬 좌표, 봉 y -490), mold 0~1 왼쪽 곰팡이 점, wet 0~1 물방울
+function wardrobe({x=540,y=900,s=1,open=0,mood,t=0,mold=0,wet=0,inner=''}={}){
+  const W=230,H=560; let o=`<rect x="${-W-14}" y="${-H-34}" width="${2*W+28}" height="44" rx="12" fill="#A9744F" ${S}/><rect x="${-W}" y="${-H}" width="${2*W}" height="${H}" fill="#C98F62" ${S}/>`;
+  o+=`<rect x="${-W+16}" y="${-H+16}" width="${2*W-32}" height="${H-32}" fill="#5E4231"/><path d="M${-W+30} ${-H+70} H${W-30}" stroke="${STEEL}" stroke-width="14" stroke-linecap="round"/>`+inner;
+  const dw=W*(1-.86*open);
+  if(dw>4){ o+=`<rect x="${-W}" y="${-H}" width="${dw}" height="${H}" fill="#D9A274" ${S}/><rect x="${W-dw}" y="${-H}" width="${dw}" height="${H}" fill="#D9A274" ${S}/>`;
+    if(open<.3) o+=`<circle cx="-28" cy="${-H*.36}" r="12" fill="${INK}"/><circle cx="28" cy="${-H*.36}" r="12" fill="${INK}"/>`; }
+  o+=`<rect x="${-W+20}" y="0" width="44" height="24" fill="${INK}"/><rect x="${W-64}" y="0" width="44" height="24" fill="${INK}"/>`;
+  for(let i=0;i<14;i++){ if(i/14>=mold)break; o+=`<circle cx="${-W+26+(i*53)%120}" cy="${-H+60+(i*97)%460}" r="${12+i%3*9}" fill="#5F7254" opacity=".85"/><circle cx="${-W+44+(i*71)%110}" cy="${-H+90+(i*131)%430}" r="6" fill="#4A5A40"/>`; }
+  if(wet>0) for(let i=0;i<5;i++) o+=G(`<path d="M0 -26 Q20 0 0 17 Q-20 0 0 -26 Z" fill="#4FA3D1" stroke="${INK}" stroke-width="5"/>`,-W+20+(i%2)*40,-H+100+i*95+((t*60+i*30)%40)*wet,0,wet);
+  if(mood&&open<.3) o+=G(face(0,0,mood,t),0,-H*.62,0,.72);
+  return G(o,x,y,0,s);
+}
+// 옷걸이 셔츠: (x,y)=옷걸이 고리 아래, 폭 280·길이 260. sq 가로 눌림, damp 0~1 덜 마름(얼룩+물방울)
+function shirt(x,y,s=1,c='#9ED3EC',{mood,t=0,damp=0,sq=1}={}){
+  let o=`<path d="M0 -6 Q0 -46 22 -46 Q42 -46 42 -28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-104 32 L0 -8 L104 32" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`;
+  let b=`<path d="M-42 0 L-112 40 L-142 122 L-98 138 L-80 98 L-80 262 H80 V98 L98 138 L142 122 L112 40 L42 0 Q0 30 -42 0 Z" fill="${c}" ${S}/>`;
+  if(damp>0) b+=`<ellipse cx="-30" cy="170" rx="44" ry="56" fill="#3D6E8A" opacity="${.35*damp}"/><ellipse cx="40" cy="220" rx="34" ry="30" fill="#3D6E8A" opacity="${.35*damp}"/>`;
+  if(mood) b+=G(face(0,0,mood,t),0,150,0,.42);
+  o+=`<g transform="scale(${sq} 1)">${b}</g>`;
+  if(damp>0) o+=drops(t,-40,270,40,380,Math.round(3*damp));
+  return G(o,x,y,0,s);
+}
+// 제습제 통: (x,y)=바닥 가운데, 폭 200·높이 300. level 0~1 고인 물, mood 얼굴
+function dehum(x,y,s=1,level=0,mood,t=0){
+  let o=`<path d="M-100 -300 H100 V-20 Q100 0 80 0 H-80 Q-100 0 -100 -20 Z" fill="#EAF6FB" ${S}/>`;
+  if(level>0){const h=260*level,w=6*Math.sin(t*5); o+=`<path d="M-88 ${-h+w} Q0 ${-h-12-w} 88 ${-h+w} V-22 Q88 -12 76 -12 H-76 Q-88 -12 -88 -22 Z" fill="#7DB7D6" opacity=".9"/>`;}
+  o+=`<rect x="-112" y="-330" width="224" height="50" rx="12" fill="#3E8FD0" ${S}/><rect x="-70" y="-200" width="140" height="70" rx="10" fill="${WHITE}" stroke="${INK}" stroke-width="6"/>`+txt('제습제',0,-150,40);
+  if(mood) o+=G(face(0,0,mood,t),0,-70,0,.42);
+  return G(o,x,y,0,s);
+}
+// 해 뜬 창문: (x,y) 가운데, 300x360. open 0~1 오른쪽 창이 열림
+function sunWindow(x,y,open=0,t=0){
+  const sx=open*130; let o=`<rect x="-160" y="-190" width="320" height="380" rx="10" fill="#FFFFFF" ${S}/><rect x="-140" y="-170" width="280" height="340" fill="#BFE4F5"/>`;
+  o+=G(`<circle r="54" fill="${MUS}" ${S}/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M${Math.cos(i*Math.PI/4)*74} ${Math.sin(i*Math.PI/4)*74} L${Math.cos(i*Math.PI/4)*100} ${Math.sin(i*Math.PI/4)*100}" stroke="${MUS}" stroke-width="12" stroke-linecap="round"/>`).join(''),60,-80,t*40);
+  o+=`<rect x="-140" y="-170" width="140" height="340" fill="#DFF2FA" fill-opacity=".55" stroke="${INK}" stroke-width="10"/><rect x="${0+sx}" y="-170" width="140" height="340" fill="#DFF2FA" fill-opacity=".55" stroke="${INK}" stroke-width="10"/>`;
+  return G(o,x,y);
+}
+// 바람 줄: x0→x1 방향으로 흐르는 선 n개
+function wind(t,x0,y0,x1,n=4,c=WHITE){ let o=''; for(let i=0;i<n;i++){const k=(t*.9+i/n)%1,x=lerp(x0,x1,k),y=y0+i*60+12*Math.sin(t*5+i); const d=x1<x0?1:-1;
+  o+=`<path d="M${x} ${y} q${d*60} -24 ${d*120} 0 t${d*120} 0" fill="none" stroke="${INK}" stroke-width="20" stroke-linecap="round" opacity="${Math.sin(k*Math.PI)}"/><path d="M${x} ${y} q${d*60} -24 ${d*120} 0 t${d*120} 0" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity="${Math.sin(k*Math.PI)}"/>`;} return o; }
+// 차가운 바깥벽(왼쪽 띠 x 0~170): cold 0~1 파랗게 + 눈송이, wet 0~1 물방울이 흘러내림
+function coldWall(cold=0,wet=0,t=0){
+  let o=`<rect x="-20" y="-20" width="190" height="940" fill="#D8C7AC" ${S}/>`;
+  if(cold>0) o+=`<rect x="0" y="0" width="160" height="900" fill="#A9D3EA" opacity="${.85*cold}"/>`+[[80,180],[60,420],[100,660]].map(([x,y])=>snow(x,y,cold*1.3)).join('');
+  if(wet>0) o+=drops(t,90,120,90,860,Math.round(6*wet));
+  return o;
+}
+// 냄새 줄(초록 물결): 상한 냄새·산패 표시. n줄, (x,y)에서 위로 h만큼
+function stink(n,t,x=540,y=560,spread=160,h=260,c='#8DBB4C'){ let o='';
+  for(let i=0;i<n;i++){const k=(t*.8+i/n)%1,xx=x+spread*(i/(n-1||1)-.5)+16*Math.sin(t*4+i*2),yy=y-k*h,a=Math.sin(k*Math.PI);
+    o+=`<path d="M${xx} ${yy} q-30 -30 0 -60 t0 -60" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" opacity="${a}"/><path d="M${xx} ${yy} q-30 -30 0 -60 t0 -60" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity="${a}"/>`;}
+  return o; }
+// 기름병 (2026-12-29, 162 들기름·참기름): bottle 에 얼굴·뿌연 정도(cloud 0~1)·뚜껑 열림(cap 0~1)
+function oilBottle(label,color,x,y,s=1,{mood,t=0,cloud=0,r=0}={}){
+  let o=bottle([label],color,0,0,0,1);
+  if(cloud>0) o+=`<path d="M-100 100 H100 V170 Q100 192 80 192 H-80 Q-100 192 -100 170 Z" fill="#F4EEDD" opacity="${.85*cloud}"/><path d="M-100 -110 H100 V-70 H-100 Z" fill="#F4EEDD" opacity="${.7*cloud}"/>`;
+  if(mood) o+=G(face(0,0,mood,t),0,138,0,.4);
+  return G(o,x,y,r,s);
+}
+// 서늘한 수납장: (x,y) 가운데 480x520, open 0~1 문(왼쪽) 열림, inner 안쪽
+function cupboard(x,y,open=1,inner=''){ const w=240*(1-.85*open);
+  return G(`<rect x="-240" y="-260" width="480" height="520" rx="14" fill="#C98F62" ${S}/><rect x="-220" y="-240" width="440" height="480" fill="#6B4A36"/><path d="M-220 40 H220" stroke="#A9744F" stroke-width="16"/>`+inner
+    +`<rect x="-240" y="-260" width="${w}" height="520" rx="14" fill="#D9A274" ${S}/>`,x,y); }
