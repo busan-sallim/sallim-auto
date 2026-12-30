@@ -331,3 +331,26 @@ function oilBottle(label,color,x,y,s=1,{mood,t=0,cloud=0,r=0}={}){
 function cupboard(x,y,open=1,inner=''){ const w=240*(1-.85*open);
   return G(`<rect x="-240" y="-260" width="480" height="520" rx="14" fill="#C98F62" ${S}/><rect x="-220" y="-240" width="440" height="480" fill="#6B4A36"/><path d="M-220 40 H220" stroke="#A9744F" stroke-width="16"/>`+inner
     +`<rect x="-240" y="-260" width="${w}" height="520" rx="14" fill="#D9A274" ${S}/>`,x,y); }
+// 도마: 가운데 (x,y) 폭 760
+function board(x=540,y=900){ return G(`<rect x="-380" y="-50" width="760" height="110" rx="26" fill="#D9A86C" ${S}/><path d="M-330 0 H300" stroke="${INK}" stroke-width="5" stroke-opacity=".25"/><circle cx="330" cy="5" r="18" fill="#8C5A3C" ${S}/>`,x,y); }
+// 양파: 가운데 (x,y), cut 0~1 잘린 정도(오른쪽부터 썬 조각), cry 0~1 눈물, cold 0~1 서리, root 뿌리 강조
+function onion({x=540,y=760,s=1,mood='ok',t=0,cut=0,cry=0,cold=0,root=0}={}){
+  let o=`<path d="M0 -190 Q30 -150 24 -120 Q170 -90 180 30 Q180 160 0 170 Q-180 160 -180 30 Q-170 -90 -24 -120 Q-30 -150 0 -190 Z" fill="${cold>0?'#F1E6F5':'#E9C9EE'}" ${S}/>`
+   +`<path d="M-60 -100 Q-110 20 -40 160 M60 -100 Q110 20 40 160 M0 -118 V168" fill="none" stroke="#B57CC0" stroke-width="7"/>`
+   +`<path d="M-30 170 L-44 214 M0 172 L0 222 M30 170 L44 214" stroke="${root>0?RED:'#8C5A3C'}" stroke-width="${10+8*root}" stroke-linecap="round"/>`;
+  if(root>0)o+=`<circle cx="0" cy="196" r="${70+10*Math.sin(t*8)}" fill="none" stroke="${RED}" stroke-width="10" stroke-dasharray="22 16" opacity="${root}"/>`;
+  if(cold>0)for(let i=0;i<6;i++)o+=snow(-130+i*52,-40+((i*67)%150),.55*cold);
+  o+=`<g transform="translate(0 -30) scale(.72)">${face(0,0,mood,t)}</g>`;
+  if(cry>0)for(let i=0;i<2;i++){const k=(t*1.4+i*.5)%1;o+=[-52,52].map(ex=>`<path d="M${ex} ${-10+k*150} q14 22 0 32 q-14 -10 0 -32 Z" fill="#4FA3D1" stroke="${INK}" stroke-width="4" opacity="${cry*(1-k*.6)}"/>`).join('');}
+  for(let i=0;i<Math.floor(cut*5);i++)o+=`<rect x="${200+i*34}" y="30" width="24" height="140" rx="10" fill="#F4E6F7" stroke="${INK}" stroke-width="6"/>`;
+  return G(o,x,y,0,s);
+}
+// 칼: 손잡이 끝 기준 (x,y), 회전 r. dull=1 이면 날이 둥글고 이빨 빠짐
+function knife(x,y,r=0,s=1,dull=0){ const edge=dull?`<path d="M40 30 Q120 46 200 38 Q260 44 330 26" fill="none" stroke="#7B858B" stroke-width="10" stroke-dasharray="26 14"/>`:`<path d="M40 30 L340 30" stroke="#FFFFFF" stroke-width="6"/>`;
+  return G(`<rect x="-150" y="-24" width="180" height="52" rx="22" fill="#5B3A29" ${S}/><path d="M30 -30 H300 Q370 -20 380 30 H30 Z" fill="${STEEL}" ${S}/>`+edge,x,y,r,s); }
+// 수동 다지기(뚜껑 있는 통): 가운데 (x,y), spin 날 회전
+function chopper(x,y,s=1,spin=0,fill=0){ let bits='';for(let i=0;i<12;i++)bits+=`<rect x="${-120+(i*53)%240}" y="${120-((i*37)%90)}" width="26" height="18" rx="6" fill="#F4E6F7" stroke="${INK}" stroke-width="4" opacity="${fill}"/>`;
+  return G(`<rect x="-170" y="-120" width="340" height="300" rx="40" fill="#E8F4FA" fill-opacity=".85" ${S}/>`+bits+G(`<path d="M0 0 L130 -20 L120 10 Z M0 0 L-130 20 L-120 -10 Z" fill="${STEEL}" stroke="${INK}" stroke-width="6"/>`,0,40,spin)+`<path d="M0 -120 V40" ${S}/><rect x="-190" y="-180" width="380" height="70" rx="30" fill="#5E9E4A" ${S}/><rect x="-40" y="-260" width="80" height="90" rx="20" fill="${MUS}" ${S}/>`,x,y,0,s); }
+// 설거지 솔
+function dishBrush(x,y,r=0,s=1){ let b='';for(let i=0;i<9;i++)b+=`<path d="M${-60+i*15} 60 L${-64+i*16} 110" stroke="${MUS}" stroke-width="10" stroke-linecap="round"/>`;
+  return G(`<rect x="-24" y="-200" width="48" height="230" rx="22" fill="#7DB7D6" ${S}/><rect x="-80" y="20" width="160" height="50" rx="20" fill="${WHITE}" ${S}/>`+b,x,y,r,s); }
