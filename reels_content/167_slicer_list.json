@@ -1,0 +1,52 @@
+{
+  "tag": "안전",
+  "hook": "채칼 끝에서 손 베여요",
+  "title": "채칼 안전 4가지",
+  "subtitle": "끝까지 밀면 위험해요",
+  "slides": [
+    {
+      "head": "끝까지 밀지 않기",
+      "body": "재료가 작아지면 손이 날에 가까워져요."
+    },
+    {
+      "head": "보호대 쓰기",
+      "body": "재료를 보호대에 꽂아 밀고 끝은 칼로 썰어요."
+    },
+    {
+      "head": "젖은 행주 깔기",
+      "body": "채칼이 덜 미끄러져요."
+    },
+    {
+      "head": "씻을 땐 솔로",
+      "body": "날을 손으로 문지르지 않아요."
+    }
+  ],
+  "caption": "채칼은 끝부분에서 손을 다치기 쉬워요.\n보호대, 젖은 행주, 솔로 씻기만 지켜요.\n\n💬 댓글에 '채칼' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "채칼",
+    "주방안전",
+    "요리팁",
+    "살림팁"
+  ],
+  "photos": [
+    "vegetable slicer",
+    "mandoline slicer guard",
+    "wet towel under cutting board",
+    "washing slicer brush",
+    "kitchen tools storage"
+  ],
+  "source": "077_slicer_safety",
+  "link": "https://link.coupang.com/a/jsVcfy1EjI",
+  "product": "채칼 손 보호대 (쿠팡 검색 결과)",
+  "comment_keyword": "채칼",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "a9192c2eddcd2e7b"
+  }
+}

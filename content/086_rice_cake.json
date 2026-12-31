@@ -1,0 +1,53 @@
+{
+  "tag": "주방",
+  "title": "가래떡, 냉장고에 넣으면 금방 딱딱해져요",
+  "cover_title": "떡국 떡이 딱딱하게 굳죠?",
+  "subtitle": "나눠서 얼리면 말랑하게 먹어요",
+  "slides": [
+    {
+      "head": "냉장이 더 빨리 굳어요",
+      "body": "떡은 냉장고 온도에서 더 빨리 딱딱해져요. 바로 못 먹을 떡은 얼려요."
+    },
+    {
+      "head": "한 번 먹을 만큼",
+      "body": "한 끼 분량씩 나눠 밀폐용기나 지퍼백에 담아요. 꺼낼 때 다 녹일 필요가 없어요."
+    },
+    {
+      "head": "공기 빼고 냉동",
+      "body": "공기가 닿으면 겉이 말라요. 꽉 닫아 냉동실에 넣어요."
+    },
+    {
+      "head": "물에 담가 녹이기",
+      "body": "떡국 떡은 찬물에 잠시 담갔다 쓰면 덜 부서져요. 냉동 떡도 그대로 끓여도 돼요."
+    }
+  ],
+  "caption": "떡국 떡, 냉장고에 넣어 두면 오히려 금방 굳어요.\n한 번 먹을 만큼 나눠 얼리면 돼요.\n\n💬 떡국 떡, 사 두면 다 드세요?\n저장해두고 필요할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "떡보관",
+    "냉동보관",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/jsU6wN7Qmy",
+  "photo": "korean rice cake",
+  "photos": [
+    "korean rice cake",
+    "rice cake fridge",
+    "food storage container",
+    "freezer bags",
+    "rice cake soup"
+  ],
+  "cover_query": "korean rice cake",
+  "role": "관심",
+  "product": "반찬 밀폐용기 (쿠팡 검색 결과)",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "4대 기준 확인: 공공기관·제조사 안내 범위(동파·기름화재·전기장판 안전 문구, 락스 혼합 경고), 과장 없음, 링크는 기존 파트너스 링크 중 주제 일치, 신원 노출 없음",
+    "hash": "c20d9728be986df7"
+  }
+}

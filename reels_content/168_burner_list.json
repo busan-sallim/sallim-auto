@@ -1,0 +1,52 @@
+{
+  "tag": "주방",
+  "hook": "가스불이 빨갛게 나요?",
+  "title": "화구 닦는 4가지",
+  "subtitle": "구멍이 막혔을 수 있어요",
+  "slides": [
+    {
+      "head": "밸브 잠그고 식히기",
+      "body": "가스 밸브를 잠그고 완전히 식힌 뒤 시작해요."
+    },
+    {
+      "head": "버너 캡 불리기",
+      "body": "주방세제 푼 미지근한 물에 불려요."
+    },
+    {
+      "head": "구멍은 솔로",
+      "body": "이쑤시개는 부러져 끼면 더 막혀요."
+    },
+    {
+      "head": "다 말리고 끼우기",
+      "body": "물기가 남으면 불이 잘 안 붙어요."
+    }
+  ],
+  "caption": "가스불이 빨갛거나 들쭉날쭉하면 화구를 보세요.\n닦아도 그대로면 가스 점검을 받아요.\n\n💬 댓글에 '화구' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "가스레인지청소",
+    "주방청소",
+    "청소",
+    "살림팁"
+  ],
+  "photos": [
+    "gas stove flame",
+    "gas valve",
+    "burner cap soaking",
+    "brush cleaning burner",
+    "dry burner parts"
+  ],
+  "source": "084_burner_holes",
+  "link": "https://link.coupang.com/a/jsVaNJya9Q",
+  "product": "주방 청소솔 (쿠팡 검색 결과)",
+  "comment_keyword": "화구",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "8e2267b1254eb903"
+  }
+}

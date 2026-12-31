@@ -1,0 +1,53 @@
+{
+  "tag": "주방",
+  "title": "플라스틱 도마 얼룩, 세게 문지르면 흠집만 나요",
+  "cover_title": "도마에 김치 물 들었죠?",
+  "subtitle": "따뜻한 물에 불리면 옅어져요",
+  "slides": [
+    {
+      "head": "따뜻한 물에 풀기",
+      "body": "대야에 따뜻한 물을 받고 과탄산소다를 풀어요. 뜨거운 물은 플라스틱이 휠 수 있어요."
+    },
+    {
+      "head": "담가 두기",
+      "body": "얼룩진 도마를 30분쯤 담가 둬요. 물 들기 시작한 얼룩일수록 잘 빠져요."
+    },
+    {
+      "head": "헹구고 말리기",
+      "body": "부드러운 솔로 닦고 물로 충분히 헹군 뒤 세워서 말려요."
+    },
+    {
+      "head": "주의할 점",
+      "body": "나무 도마엔 쓰지 않아요. 고무장갑을 끼고 환기하고, 락스 같은 염소계 세제와 섞지 않아요."
+    }
+  ],
+  "caption": "플라스틱 도마에 든 김치 물, 세게 문지르면 흠집에 더 껴요.\n따뜻한 물에 과탄산소다를 풀어 담가 두면 옅어져요.\n\n💬 도마는 몇 개로 나눠 쓰세요?\n저장해두고 필요할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "도마세척",
+    "과탄산소다",
+    "주방살림",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/h55b9hu3DU",
+  "photo": "stained plastic cutting board",
+  "photos": [
+    "stained plastic cutting board",
+    "warm water basin",
+    "soaking cutting board",
+    "brush rinsing board",
+    "rubber gloves cleaning"
+  ],
+  "cover_query": "plastic cutting board",
+  "role": "관심",
+  "product": "과탄산소다",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "4대 기준 확인: 공공기관·제조사 안내 범위(동파·기름화재·전기장판 안전 문구, 락스 혼합 경고), 과장 없음, 링크는 기존 파트너스 링크 중 주제 일치, 신원 노출 없음",
+    "hash": "ddbdbed74caa76c6"
+  }
+}

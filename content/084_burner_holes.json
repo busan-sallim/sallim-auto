@@ -1,0 +1,53 @@
+{
+  "tag": "주방",
+  "title": "가스레인지 불꽃이 들쭉날쭉하면 화구를 봐요",
+  "cover_title": "가스불이 빨갛고 고르지 않죠?",
+  "subtitle": "화구 닦으면 다시 고르게 나와요",
+  "slides": [
+    {
+      "head": "밸브 잠그고 식히기",
+      "body": "가스 밸브를 잠그고 화구가 완전히 식은 뒤 시작해요."
+    },
+    {
+      "head": "버너 캡 불리기",
+      "body": "화구 위 뚜껑을 빼서 주방세제 푼 미지근한 물에 불려요."
+    },
+    {
+      "head": "구멍은 솔로",
+      "body": "불꽃 나오는 구멍은 가는 솔로 닦아요. 이쑤시개가 부러져 끼면 더 막혀요."
+    },
+    {
+      "head": "다 말리고 끼우기",
+      "body": "물기가 남으면 불이 잘 안 붙어요. 완전히 말린 뒤 제자리에 맞춰 끼워요."
+    }
+  ],
+  "caption": "가스레인지 불꽃이 빨갛거나 들쭉날쭉하면 화구 구멍이 막혔을 수 있어요.\n식힌 뒤 불려서 솔로 닦고, 다 말려 끼워요.\n닦아도 그대로면 가스 점검을 받아요.\n\n💬 가스레인지 화구, 빼서 닦아 보셨어요?\n저장해두고 필요할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "가스레인지청소",
+    "주방청소",
+    "청소",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/jsVaNJya9Q",
+  "photo": "gas stove flame",
+  "photos": [
+    "gas stove flame",
+    "gas valve",
+    "burner cap soaking",
+    "brush cleaning burner",
+    "dry burner parts"
+  ],
+  "cover_query": "gas stove burner",
+  "role": "전문",
+  "product": "주방 청소솔 (쿠팡 검색 결과)",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "4대 기준 확인: 공공기관·제조사 안내 범위(동파·기름화재·전기장판 안전 문구, 락스 혼합 경고), 과장 없음, 링크는 기존 파트너스 링크 중 주제 일치, 신원 노출 없음",
+    "hash": "aadb0c15d2d17ead"
+  }
+}

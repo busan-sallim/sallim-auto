@@ -1,0 +1,52 @@
+{
+  "tag": "주방",
+  "hook": "텀블러 쉰내, 여기서 나요",
+  "title": "텀블러 냄새 잡는 4가지",
+  "subtitle": "패킹을 빼 보세요",
+  "slides": [
+    {
+      "head": "패킹 분리하기",
+      "body": "뚜껑 안쪽 고무 패킹을 살살 빼요."
+    },
+    {
+      "head": "솔로 홈 닦기",
+      "body": "가는 솔에 주방세제를 묻혀 닦아요."
+    },
+    {
+      "head": "냄새엔 베이킹소다",
+      "body": "미지근한 물에 풀어 잠시 담가요."
+    },
+    {
+      "head": "다 말리고 조립",
+      "body": "물기가 남으면 냄새가 다시 나요."
+    }
+  ],
+  "caption": "텀블러 냄새, 뚜껑 패킹에서 나는 경우가 많아요.\n빼서 씻고 다 말린 뒤 끼워요.\n\n💬 댓글에 '텀블러' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "텀블러세척",
+    "주방살림",
+    "설거지",
+    "살림팁"
+  ],
+  "photos": [
+    "tumbler lid",
+    "rubber gasket lid",
+    "bottle brush cleaning",
+    "baking soda water",
+    "drying tumbler parts"
+  ],
+  "source": "076_tumbler_gasket",
+  "link": "https://link.coupang.com/a/jsVcyj3LkO",
+  "product": "텀블러 세척솔 (쿠팡 검색 결과)",
+  "comment_keyword": "텀블러",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "69faea74c0f00d87"
+  }
+}

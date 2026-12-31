@@ -1,0 +1,53 @@
+{
+  "tag": "생활",
+  "title": "휴대폰 화면, 물티슈로 닦으면 안 좋아요",
+  "cover_title": "휴대폰 화면 기름 자국 많죠?",
+  "subtitle": "천에 묻혀 살살, 금방 깨끗해요",
+  "slides": [
+    {
+      "head": "전원 끄고 시작",
+      "body": "닦기 전에 화면을 끄고 충전선을 빼요. 얼룩도 더 잘 보여요."
+    },
+    {
+      "head": "마른 천 먼저",
+      "body": "부드러운 극세사 천으로 먼저 살살 닦아요. 웬만한 손자국은 이걸로 지워져요."
+    },
+    {
+      "head": "알코올은 천에만",
+      "body": "손때가 심하면 소독용 에탄올을 천에 조금 묻혀 닦아요. 화면에 직접 뿌리지 않아요."
+    },
+    {
+      "head": "구멍엔 물기 금지",
+      "body": "충전 단자나 스피커 구멍에 물기가 들어가지 않게 해요. 락스 같은 표백제는 쓰지 않아요."
+    }
+  ],
+  "caption": "휴대폰 화면 손자국, 물티슈로 쓱 닦으면 물기가 구멍에 들어갈 수 있어요.\n마른 천 먼저, 심하면 에탄올을 천에 조금만 묻혀요.\n\n💬 휴대폰 화면, 하루에 몇 번 닦으세요?\n저장해두고 필요할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "휴대폰청소",
+    "생활살림",
+    "청소",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/jsVauI5ccK",
+  "photo": "smartphone screen smudge",
+  "photos": [
+    "smartphone screen smudge",
+    "phone turned off",
+    "microfiber cloth phone",
+    "alcohol on cloth",
+    "phone charging port"
+  ],
+  "cover_query": "smartphone screen",
+  "role": "관심",
+  "product": "소독용 에탄올 (쿠팡 검색 결과)",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "4대 기준 확인: 공공기관·제조사 안내 범위(동파·기름화재·전기장판 안전 문구, 락스 혼합 경고), 과장 없음, 링크는 기존 파트너스 링크 중 주제 일치, 신원 노출 없음",
+    "hash": "dca6cf4b428ebeff"
+  }
+}

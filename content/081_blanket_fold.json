@@ -1,0 +1,53 @@
+{
+  "tag": "안전",
+  "title": "전기장판 접어서 쓰면 열이 갇혀요",
+  "cover_title": "전기장판 접어 둔 채 켜죠?",
+  "subtitle": "펴서 쓰면 더 안전해요",
+  "slides": [
+    {
+      "head": "접지 말고 펴기",
+      "body": "접힌 채 켜면 접힌 곳에 열이 몰리고 속 열선이 상할 수 있어요. 펴서 써요."
+    },
+    {
+      "head": "무거운 것 올리지 않기",
+      "body": "두꺼운 이불을 여러 겹 덮거나 무거운 물건을 올려 두면 열이 빠지지 않아요."
+    },
+    {
+      "head": "타이머 쓰기",
+      "body": "잘 때는 온도를 낮추고 타이머를 맞춰요. 외출할 땐 전원을 꺼요."
+    },
+    {
+      "head": "보관은 둥글게",
+      "body": "쓰지 않을 땐 접지 말고 둥글게 말아 보관해요. 겉이 탔거나 냄새가 나면 쓰지 않아요."
+    }
+  ],
+  "caption": "전기장판, 접어 둔 채 켜면 열이 한곳에 갇혀요.\n펴서 쓰고, 이불은 너무 두껍게 겹치지 말고, 타이머를 맞춰요.\n\n💬 전기장판 켜고 주무세요?\n저장해두고 필요할 때 꺼내 보세요 🧺",
+  "hashtags": [
+    "전기장판",
+    "겨울안전",
+    "화재예방",
+    "살림팁"
+  ],
+  "link": "https://link.coupang.com/a/jingARUBgG",
+  "photo": "electric blanket bed",
+  "photos": [
+    "electric blanket bed",
+    "folded blanket",
+    "heavy duvet stack",
+    "timer dial",
+    "rolled blanket storage"
+  ],
+  "cover_query": "electric blanket",
+  "role": "전문",
+  "product": "타이머 있는 전기장판 (쿠팡 검색 결과)",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "4대 기준 확인: 공공기관·제조사 안내 범위(동파·기름화재·전기장판 안전 문구, 락스 혼합 경고), 과장 없음, 링크는 기존 파트너스 링크 중 주제 일치, 신원 노출 없음",
+    "hash": "d194a77a2da0ccfe"
+  }
+}

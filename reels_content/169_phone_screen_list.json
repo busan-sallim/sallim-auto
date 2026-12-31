@@ -1,0 +1,52 @@
+{
+  "tag": "생활",
+  "hook": "폰 화면, 물티슈로 닦죠?",
+  "title": "폰 화면 닦는 4가지",
+  "subtitle": "구멍에 물기 들어가요",
+  "slides": [
+    {
+      "head": "전원 끄고 시작",
+      "body": "화면을 끄고 충전선을 빼요."
+    },
+    {
+      "head": "마른 천 먼저",
+      "body": "부드러운 극세사 천으로 살살 닦아요."
+    },
+    {
+      "head": "알코올은 천에만",
+      "body": "소독용 에탄올을 천에 조금 묻혀요. 화면에 직접 뿌리지 않아요."
+    },
+    {
+      "head": "구멍엔 물기 금지",
+      "body": "락스 같은 표백제는 쓰지 않아요."
+    }
+  ],
+  "caption": "휴대폰 화면, 물티슈로 닦으면 물기가 구멍에 들어갈 수 있어요.\n마른 천 먼저, 심하면 에탄올을 천에만.\n\n💬 댓글에 '폰' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "휴대폰청소",
+    "생활살림",
+    "청소",
+    "살림팁"
+  ],
+  "photos": [
+    "smartphone screen smudge",
+    "phone turned off",
+    "microfiber cloth phone",
+    "alcohol on cloth",
+    "phone charging port"
+  ],
+  "source": "079_phone_screen",
+  "link": "https://link.coupang.com/a/jsVauI5ccK",
+  "product": "소독용 에탄올 (쿠팡 검색 결과)",
+  "comment_keyword": "폰",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "64d87145ba104728"
+  }
+}

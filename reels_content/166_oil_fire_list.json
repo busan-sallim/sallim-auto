@@ -1,0 +1,52 @@
+{
+  "tag": "안전",
+  "hook": "기름 불에 물? 큰일 나요",
+  "title": "기름 불 끄는 4가지",
+  "subtitle": "물은 불을 키워요",
+  "slides": [
+    {
+      "head": "물은 절대 금지",
+      "body": "불붙은 기름에 물을 부으면 기름이 튀며 불이 번질 수 있어요."
+    },
+    {
+      "head": "가스 먼저 끄기",
+      "body": "옆에서 손을 뻗어 가스 불부터 꺼요."
+    },
+    {
+      "head": "뚜껑으로 덮기",
+      "body": "큰 뚜껑을 옆에서 밀듯이 덮어 공기를 막아요."
+    },
+    {
+      "head": "주방용 소화기",
+      "body": "K급 소화기를 주방 가까이. 불이 커지면 대피하고 119."
+    }
+  ],
+  "caption": "기름에 불이 붙으면 물이 가장 위험해요.\n가스 끄기, 뚜껑 덮기, 주방용 소화기, 커지면 대피.\n\n💬 댓글에 '불' 남겨 주시면 링크 번호 알려 드릴게요",
+  "hashtags": [
+    "주방안전",
+    "화재예방",
+    "소화기",
+    "살림팁"
+  ],
+  "photos": [
+    "pan on fire kitchen",
+    "oil fire flames",
+    "turning off gas stove",
+    "pot lid",
+    "kitchen fire extinguisher"
+  ],
+  "source": "075_oil_fire",
+  "link": "https://link.coupang.com/a/jsU7CEjdiS",
+  "product": "가정용 소화기 (쿠팡 검색 결과)",
+  "comment_keyword": "불",
+  "review": {
+    "date": "2026-12-31",
+    "by": "claude",
+    "real_method": "통과",
+    "legal": "통과",
+    "safe": "통과",
+    "common_practice": "통과",
+    "note": "리스트형 릴스, 검수된 카드 내용 범위(출처 source), 4대 기준 통과·안전 문구 포함·링크 기존 파트너스 링크 중 주제 일치",
+    "hash": "7687e5bdf08754f5"
+  }
+}
