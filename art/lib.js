@@ -354,3 +354,16 @@ function chopper(x,y,s=1,spin=0,fill=0){ let bits='';for(let i=0;i<12;i++)bits+=
 // 설거지 솔
 function dishBrush(x,y,r=0,s=1){ let b='';for(let i=0;i<9;i++)b+=`<path d="M${-60+i*15} 60 L${-64+i*16} 110" stroke="${MUS}" stroke-width="10" stroke-linecap="round"/>`;
   return G(`<rect x="-24" y="-200" width="48" height="230" rx="22" fill="#7DB7D6" ${S}/><rect x="-80" y="20" width="160" height="50" rx="20" fill="${WHITE}" ${S}/>`+b,x,y,r,s); }
+// 머그컵(157): 가운데 기준, 몸통 x -170~170 y -200~210. stain·scratch·paste 0~1
+function mug(x,y,s=1,{mood,t=0,stain=0,scratch=0,paste=0,color=WHITE,r=0}={}){
+  let o=`<path d="M160 -120 Q300 -120 300 0 Q300 120 160 120" fill="none" stroke="${INK}" stroke-width="60" stroke-linecap="round"/><path d="M160 -120 Q300 -120 300 0 Q300 120 160 120" fill="none" stroke="${color}" stroke-width="34" stroke-linecap="round"/>`;
+  o+=`<path d="M-170 -200 H170 V140 Q170 210 100 210 H-100 Q-170 210 -170 140 Z" fill="${color}" ${S}/>`;
+  if(stain>0)o+=`<g opacity="${stain}"><path d="M-160 -150 Q0 -118 160 -150" fill="none" stroke="#8B5A2B" stroke-width="26"/>`+[[-120,-40],[-40,-70],[70,-20],[130,-90]].map(([a,b])=>`<path d="M${a} -140 Q${a+8} ${(b-140)/2} ${a} ${b}" stroke="#9C6A3A" stroke-width="16" stroke-linecap="round" fill="none"/>`).join('')+`<circle cx="-90" cy="120" r="22" fill="#A97543"/><circle cx="110" cy="150" r="16" fill="#A97543"/></g>`;
+  if(scratch>0)o+=`<g opacity="${scratch}" stroke="#7C868D" stroke-width="7" stroke-linecap="round">`+[[-140,40,-50,0],[-110,90,-10,50],[20,70,120,30],[40,140,140,100]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}"/>`).join('')+`</g>`;
+  if(paste>0)o+=G(`<path d="M-120 -130 Q-150 -170 -90 -165 Q-40 -195 10 -160 Q70 -190 110 -150 Q160 -140 130 -100 Q150 -60 90 -70 Q30 -50 -20 -80 Q-90 -60 -110 -95 Q-160 -100 -120 -130 Z" fill="#FBFBF5" stroke="#C9C2B0" stroke-width="6"/>`,0,0,0,paste+.001);
+  o+=`<ellipse cx="0" cy="-200" rx="170" ry="34" fill="#6B3A1E" ${S}/>`;
+  if(mood)o+=G(face(0,40,mood,t),0,0,0,.85);
+  return G(o,x,y,r,s);
+}
+// 베이킹소다 상자(일반 명칭 글자만)
+function sodaBox(x,y,r=0,s=1){ return G(`<rect x="-120" y="-170" width="240" height="320" rx="18" fill="#FFFFFF" ${S}/><rect x="-120" y="-60" width="240" height="110" fill="${BLUE}" stroke="${INK}" stroke-width="8"/>`+txt('베이킹',0,-10,54)+txt('소다',0,44,54),x,y,r,s); }
