@@ -17,7 +17,7 @@ const SCENES=[
  // 0 훅: 냄비에서 기름 불이 확 + 냄비 깜짝 + 물컵이 다가옴
  t=>{const f=.55+.5*out(P(t,0,.35));
    return scene()+shake(pot({mood:'shock',t,color:'#555B61'}),t,6)+fire(540,600,f,t)+burst(540,520,P(t,.05,.45))
-     +cup(880,lerp(300,420,out(P(t,.2,.6))),lerp(0,-35,P(t,.6,.6)),.9)+tagB('물?',880,220,200,P(t,.5,.3),BLUE,INK);},
+     +cup(880,lerp(300,420,out(P(t,.2,.6))),lerp(0,-35,P(t,.6,.6)),.9)+tagB('물?',230,420,200,P(t,.5,.3),BLUE,INK);},
  // 1 물이 닿는 순간 불이 확 번짐 + 기름 방울 튐
  t=>{const hit=P(t,.55,.5);
    return scene()+pot({mood:'shock',t,color:'#555B61'})+fire(540,600,.9+.6*out(hit),t)+splat(hit,t)
@@ -28,7 +28,7 @@ const SCENES=[
  // 3 2번 옆에서 손을 뻗어 가스 불부터 끄기: 손잡이가 돌아가고 아래 가스 불이 꺼짐
  t=>{const k=out(P(t,.4,.5));
    return scene()+flame(1-k,t)+pot({mood:'worry',t,color:'#555B61'})+fire(540,600,.8-.2*k,t)
-     +G(knob(0,0,lerp(0,-90,k)),540,1005,0,.9)+arrow(lerp(120,330,out(P(t,.1,.4))),1005,0,.8)
+     +`<rect x="800" y="800" width="180" height="160" rx="24" fill="#4A4F55" ${S}/>`+G(knob(0,0,lerp(0,-90,k)),890,880,0,1.1)+arrow(890,lerp(560,700,out(P(t,.1,.4))),90,.7)
      +tagB('2. 가스 먼저',540,240,400,P(t,.2,.3),MUS,INK);},
  // 4 3번 큰 뚜껑을 옆에서 밀듯이 덮기
  t=>{const p=out(P(t,.2,.9));
@@ -39,9 +39,9 @@ const SCENES=[
      +arrow(180,420,20,.6,BLUE)+arrow(900,420,160,.6,BLUE)+bigX(180,420,P(t,.3,.3)*.5)+bigX(900,420,P(t,.4,.3)*.5)
      +okCheck(540,330,P(t,.8,.3),.6),
  // 6 4번 주방용 K급 소화기를 가까이
- t=>{const p=back(P(t,.1,.4));
+ t=>{const p=back(P(t,0,.3));
    return scene()+G(pot({mood:'ok',t,color:'#555B61'})+lid(),-140,0,0,.8,540,866)
-     +G(extinguisher(0,0,0,1,'ok',t)+txt('K',0,-110,90,WHITE),830,lerp(1300,720,p))+tagB('4. K급 소화기',540,240,460,P(t,.3,.3),MUS,INK);},
+     +G(extinguisher(0,0,0,1,'ok',t)+txt('K',0,-110,90,WHITE),830,lerp(1000,720,p))+tagB('4. K급 소화기',540,240,460,P(t,.3,.3),MUS,INK);},
  // 7 불이 커지면 대피·119: 큰 불 + 문 쪽 화살표 + 119 전화
  t=>{const p=P(t,.3,.4);
    return scene()+G(pot({mood:'shock',t,color:'#555B61'}),-160,0,0,.8,540,866)+fire(430,660,1.1,t)
